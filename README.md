@@ -2,7 +2,7 @@
 
 A resumable research harness for molecular optimization against human thrombin (F2). The Strategy Planner assigns parents and search modes, the Molecular Designer proposes structures, and the controller validates with RDKit, predicts with ChemProp, selects candidates, and docks them with DOCKSTRING. Round analysis and optional Critic feedback inform the next plan. Scores are computational research outputs.
 
-**Team** Jonathan Yu, Nathan Ye, John Han, and Jinyi Lu.
+**Team** Nathan Ye, Jonathan Yu, John Han, and Jinyi Lu.
 
 ## Local setup
 
