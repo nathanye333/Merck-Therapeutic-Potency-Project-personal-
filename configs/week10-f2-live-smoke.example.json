@@ -1,0 +1,129 @@
+{
+  "mode": "team",
+  "round": {
+    "run_id": "week10_f2_live_smoke",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 2,
+    "docking_budget": 3,
+    "docking_batch_size": 1,
+    "docking_budget_scope": "run",
+    "dock_seed_baseline": true,
+    "seed": 974528263,
+    "seeds": [
+      "COc1cccc(Nc2ncnc3ccccc23)c1"
+    ]
+  },
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 200,
+    "max_mw": 500,
+    "max_heavy_atoms": 36,
+    "max_rotatable_bonds": 8
+  },
+  "generation": {
+    "model": "qwen3-small",
+    "max_attempts": 1,
+    "max_output_tokens": 2000,
+    "temperature": 0.3,
+    "max_workers": 1,
+    "use_designer_memory": true
+  },
+  "scoring": {
+    "model_path": "../models/chemprop_f2_full_4096_d01_v1/best.pt",
+    "metadata_path": "../models/chemprop_f2_metadata.json",
+    "prediction_column": "F2",
+    "timeout_seconds": 120
+  },
+  "docking": {
+    "pH": 7.4,
+    "num_cpus": 1,
+    "max_workers": 1,
+    "timeout_seconds": 180
+  },
+  "selection": {
+    "weights": {
+      "potency": 1.0,
+      "diversity": 0.0,
+      "novelty": 0.0
+    },
+    "max_similarity": 0.99,
+    "max_per_scaffold": 1,
+    "mode_allocation": {
+      "local": 1.0
+    },
+    "exclude_reference_members": false,
+    "require_dockable": true,
+    "check_embedding": true,
+    "embedding_timeout_seconds": 10
+  },
+  "analysis": {
+    "elite_size": 1,
+    "elite_score_threshold": -100.0,
+    "require_novel": false
+  },
+  "planner": {
+    "enabled": true,
+    "model": "qwen3-small",
+    "max_attempts": 1,
+    "use_llm": true,
+    "max_rounds": 2,
+    "n_workers": 2,
+    "n_per_worker": 1,
+    "enable_thinking": false,
+    "reasoning_effort": "low",
+    "use_previous_critic": false,
+    "use_experiment_memory": true,
+    "objective": "integration_smoke",
+    "objective_prompt": "Two-round integration smoke test. Prefer balanced stance and unchanged knobs. Give concise per-worker chemistry instructions. The local worker should make one modest substituent edit of its assigned parent while preserving its core, distinct from any prior children. The explore worker should propose one distinct, simple scaffold. All generation tools are disabled. The smoke configuration keeps the original parent by excluding elite promotion, solely to exercise parent-specific Memory in round two.",
+    "plateau_reseed": false,
+    "crossover_enabled": false,
+    "enum_edits_enabled": false,
+    "brics_replace_enabled": false,
+    "mmp_edits_enabled": false,
+    "scaffold_hop_enabled": false,
+    "pose_filter_enabled": false,
+    "rxn_explore_enabled": false,
+    "ga_mutate_enabled": false,
+    "backtrack_archive": false,
+    "global_backtrack": false,
+    "campaign_mode_enabled": false,
+    "enum_grow_me_dock_slots": 0,
+    "max_locals_on_leader_scaffold": 2
+  },
+  "evaluation": {
+    "method": "exploratory_pareto",
+    "critic_interval": 1,
+    "use_trend_memory": true,
+    "context": {
+      "history_rounds": 2,
+      "neighbors_per_molecule": 0,
+      "max_chars": 20000,
+      "structural_history": true,
+      "current_structural_outcomes": true
+    },
+    "critic": {
+      "model": "qwen3-small",
+      "max_attempts": 1,
+      "enable_thinking": false,
+      "reasoning_effort": "low",
+      "max_output_tokens": 4000
+    },
+    "investigation": {
+      "max_hops": 1,
+      "max_total_tokens": 400000,
+      "max_hop_output_tokens": 512,
+      "max_input_bytes": 100000,
+      "max_audit_input_bytes": 150000,
+      "critic_timeout_seconds": 180,
+      "audit_timeout_seconds": 180,
+      "auditor": {
+        "model": "qwen3-small",
+        "max_attempts": 1,
+        "enable_thinking": false,
+        "reasoning_effort": "low",
+        "max_output_tokens": 4000
+      }
+    }
+  }
+}

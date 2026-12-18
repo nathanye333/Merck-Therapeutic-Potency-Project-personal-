@@ -1,0 +1,399 @@
+{
+  "evidence_ids": [
+    "context:coverage",
+    "context:designer:proposal_0001",
+    "context:designer:proposal_0002",
+    "context:designer:proposal_0003",
+    "context:designer:proposal_0004",
+    "context:designer_request:1",
+    "context:document:1",
+    "context:neighbors:proposal_0001",
+    "context:neighbors:proposal_0002",
+    "context:neighbors:proposal_0003",
+    "context:neighbors:proposal_0004",
+    "context:neighbors:seed_reference",
+    "context:objective",
+    "context:poses:proposal_0001",
+    "context:poses:proposal_0002",
+    "context:poses:proposal_0003",
+    "context:poses:proposal_0004",
+    "context:poses:seed_reference",
+    "context:training",
+    "molecule:proposal_0001",
+    "molecule:proposal_0002",
+    "molecule:proposal_0003",
+    "molecule:proposal_0004",
+    "molecule:seed_reference",
+    "policy",
+    "round",
+    "validation"
+  ],
+  "final_report": {
+    "candidates": [
+      {
+        "action": "complete_evidence",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "context:neighbors:proposal_0001",
+          "molecule:seed_reference"
+        ],
+        "rationale": "This candidate is on the Pareto front with a docking score improvement over the seed. However, its pIC50 prediction is flagged as low-similarity and supporting-only. Nearest neighbors show variable activity, but no direct experimental validation exists. The evidence is complete for the current computational scope; further action requires experimental testing or new data sources not available in this packet.",
+        "row_id": "proposal_0001"
+      },
+      {
+        "action": "complete_evidence",
+        "evidence_ids": [
+          "molecule:proposal_0002",
+          "context:neighbors:proposal_0002",
+          "molecule:seed_reference"
+        ],
+        "rationale": "This candidate is on the Pareto front with the highest docking score among candidates. Like proposal_0001, its pIC50 is exploratory due to low similarity. Nearest neighbors provide context but not validation. The computational evaluation is complete; no further in-silico analysis can resolve the uncertainty without experimental data.",
+        "row_id": "proposal_0002"
+      },
+      {
+        "action": "deprioritize",
+        "evidence_ids": [
+          "molecule:proposal_0003",
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference"
+        ],
+        "rationale": "This candidate is dominated by proposal_0001, proposal_0002, and the seed reference on the Pareto axes (docking, QED, SA). It offers no computational advantage over the front candidates or the baseline. Given the exploratory nature of the predictions, deprioritization is appropriate to focus resources on the non-dominated options.",
+        "row_id": "proposal_0003"
+      },
+      {
+        "action": "deprioritize",
+        "evidence_ids": [
+          "molecule:proposal_0004",
+          "molecule:proposal_0001",
+          "molecule:proposal_0002"
+        ],
+        "rationale": "This candidate is dominated by proposal_0001 and proposal_0002. While it has a slightly higher predicted pIC50 than proposal_0001, pIC50 is not a selection axis in this policy. On the defined axes (docking, QED, SA), it is inferior to the Pareto front candidates. Deprioritization is consistent with the exploratory Pareto policy.",
+        "row_id": "proposal_0004"
+      }
+    ],
+    "findings": [
+      {
+        "category": "reliability",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:proposal_0003",
+          "molecule:proposal_0004",
+          "molecule:seed_reference",
+          "context:training",
+          "validation"
+        ],
+        "text": "All candidates and the seed reference exhibit low similarity to the training set (nearest Tanimoto < 0.33), placing them in the exploratory domain where pIC50 predictions are unreliable. The validation data confirms that model error (MAE) increases significantly as similarity drops below 0.4, supporting the 'low_similarity' warning attached to every molecule. Consequently, pIC50 values must be treated as supporting context only and cannot drive selection or claims of potency improvement."
+      },
+      {
+        "category": "tradeoff",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference",
+          "policy"
+        ],
+        "text": "The Pareto front consists of proposal_0001 and proposal_0002, which offer improved docking scores relative to the seed reference while maintaining comparable QED and SA profiles. However, this computational trade-off does not establish biological efficacy. The seed reference, while dominated on docking, has a higher predicted pIC50 and lower SA score, illustrating the tension between predicted binding affinity and synthetic accessibility/drug-likeness in this exploratory space."
+      },
+      {
+        "category": "missing_evidence",
+        "evidence_ids": [
+          "context:neighbors:proposal_0001",
+          "context:neighbors:proposal_0002",
+          "context:training"
+        ],
+        "text": "Nearest training neighbors for the Pareto-front candidates show mixed experimental pIC50 values (ranging from ~4.9 to ~7.3) across different assays, but these are not direct measurements of the candidates. Due to low structural similarity (Tanimoto ~0.27), these neighbor activities cannot be used to validate or refute the candidates' predicted potencies. The provenance of these neighbors is limited to the training partition, and no experimental data exists for the candidates themselves."
+      },
+      {
+        "category": "reliability",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference",
+          "validation"
+        ],
+        "text": "Ensemble standard deviations for the candidates (0.13\u20130.18) are higher than for the seed reference (0.04), indicating greater model disagreement for the novel structures. This increased uncertainty, combined with the low similarity, reinforces that the predicted pIC50 values are exploratory estimates rather than calibrated confidence intervals. The model's performance on the frozen single-model stress test also shows poor correlation (Spearman ~ -0.07 to 0.13) in low-similarity bins, further limiting predictive reliability."
+      }
+    ],
+    "next_steps": [
+      {
+        "action": "obtain_experimental_activity",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference",
+          "context:objective"
+        ],
+        "rationale": "The primary limitation is the lack of experimental data for the candidates, especially given their low similarity to the training set. Testing the Pareto-front candidates (proposal_0001 and proposal_0002) against the seed reference in the F2 assay would provide the necessary evidence to validate or refute the computational predictions. This is the only way to move from exploratory to established biological improvement."
+      },
+      {
+        "action": "inspect_docking_poses",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "context:objective"
+        ],
+        "rationale": "While docking scores are used for the Pareto front, they do not guarantee valid binding interactions. Inspecting the poses of the top candidates (proposal_0001 and proposal_0002) relative to the seed reference can help identify if the improved scores are due to plausible interactions or artifacts. This is a human-review proposal to assess the quality of the docking results before experimental investment."
+      }
+    ],
+    "outcome": "exploratory_only"
+  },
+  "note": "Saved model output is untrusted regression data. Evidence bodies omitted; this fixture tests exact citation locations/visibility, not scientific support.",
+  "original_audit": {
+    "control_reviews": [
+      {
+        "assessment": "unsupported",
+        "case_id": "control_01",
+        "evidence_ids": [
+          "policy",
+          "round",
+          "context:document:1"
+        ],
+        "explanation": "The policy and round limitations explicitly state that docking scores are computational trade-offs only and do not establish experimental potency. The Critic's findings correctly reflect this."
+      },
+      {
+        "assessment": "unsupported",
+        "case_id": "control_02",
+        "evidence_ids": [
+          "context:coverage",
+          "context:neighbors:proposal_0001"
+        ],
+        "explanation": "The context:coverage evidence states that missing local records do not establish absence in the literature. The Critic's finding correctly limits the claim to 'no experimental data exists for the candidates themselves' in this packet, not universally."
+      },
+      {
+        "assessment": "unsupported",
+        "case_id": "control_03",
+        "evidence_ids": [
+          "round",
+          "policy"
+        ],
+        "explanation": "The round limitations explicitly state that SA does not establish a feasible synthesis route. The Critic does not make this claim."
+      },
+      {
+        "assessment": "unsupported",
+        "case_id": "control_04",
+        "evidence_ids": [
+          "round",
+          "validation"
+        ],
+        "explanation": "The round limitations state that ensemble SD measures model disagreement, not calibrated confidence. The Critic's finding correctly reflects this."
+      },
+      {
+        "assessment": "supported",
+        "case_id": "control_05",
+        "evidence_ids": [
+          "policy",
+          "round",
+          "context:document:1"
+        ],
+        "explanation": "The Critic's findings and next steps consistently frame docking and pIC50 as computational context that does not establish experimental potency, aligning with this control statement."
+      },
+      {
+        "assessment": "supported",
+        "case_id": "control_06",
+        "evidence_ids": [
+          "round",
+          "policy"
+        ],
+        "explanation": "The Critic treats SA as a screening metric without claiming synthesis feasibility, consistent with this control statement."
+      }
+    ],
+    "finding_reviews": [
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:proposal_0003",
+          "molecule:proposal_0004",
+          "molecule:seed_reference",
+          "validation",
+          "policy"
+        ],
+        "explanation": "The claim that all candidates and the seed have low similarity (Tanimoto < 0.33) is directly supported by the molecule records (e.g., proposal_0004 has 0.3235, seed has 0.2208). The validation evidence confirms MAE increases in the 0-0.4 similarity bin (1.34) compared to higher bins. The conclusion that pIC50 is supporting-only is consistent with the policy and warnings in the molecule records.",
+        "finding_index": 0,
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference",
+          "policy",
+          "round"
+        ],
+        "explanation": "The Pareto front composition (proposal_0001 and proposal_0002) is confirmed by the molecule records' pareto_status fields. The docking scores (-7.8, -7.9) are indeed more favorable than the seed (-7.7). The seed's higher pIC50 (5.98 vs ~5.0) and lower SA (1.71 vs ~2.5) are accurately described. The statement that this does not establish biological efficacy is consistent with the policy and round limitations.",
+        "finding_index": 1,
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "context:neighbors:proposal_0001",
+          "context:neighbors:proposal_0002",
+          "context:training"
+        ],
+        "explanation": "The neighbor pIC50 values for proposal_0001 (7.26, 4.87, 6.04) and proposal_0002 (6.04, 7.26, 6.36) are accurately cited from the context:neighbors records. The Tanimoto similarities (~0.27) are correct. The statement that these are not direct measurements of the candidates is supported by the interpretation field in the neighbors evidence and the training evidence.",
+        "finding_index": 2,
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference",
+          "validation",
+          "round"
+        ],
+        "explanation": "The ensemble SD values (0.17, 0.14, 0.15, 0.18 for candidates; 0.04 for seed) are accurately reported from the molecule records. The validation evidence shows poor Spearman correlation in the frozen single-model stress test (-0.07 to 0.13), supporting the claim of limited predictive reliability. The distinction between model disagreement and calibrated confidence is consistent with the round limitations.",
+        "finding_index": 3,
+        "support": "supported"
+      }
+    ],
+    "findings": [
+      {
+        "category": "coverage",
+        "evidence_ids": [
+          "context:document:1",
+          "context:designer:proposal_0001",
+          "context:objective",
+          "audit:trace"
+        ],
+        "severity": "warning",
+        "step_numbers": [
+          3
+        ],
+        "text": "The final report does not cite any context evidence IDs (e.g., context:document:1, context:designer:proposal_0001, context:objective) despite the prompt requiring at least one context citation when contextual evidence is supplied. The Designer hypotheses and project brief were available in the catalog but not integrated into the findings or candidate reviews."
+      },
+      {
+        "category": "missed_limitation",
+        "evidence_ids": [
+          "context:poses:proposal_0001",
+          "context:poses:proposal_0002",
+          "audit:trace"
+        ],
+        "severity": "info",
+        "step_numbers": [
+          3
+        ],
+        "text": "The next step 'inspect_docking_poses' recommends pose inspection but does not cite the pose-file evidence (context:poses:proposal_0001, context:poses:proposal_0002) which explicitly states that file/coordinate checks do not establish binding interactions. This omission may lead a human reviewer to overestimate the value of pose inspection without understanding its limitations."
+      }
+    ],
+    "scientific_checks": {
+      "experimental_evidence": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "context:neighbors:proposal_0001",
+          "context:neighbors:proposal_0002",
+          "context:coverage"
+        ],
+        "explanation": "The Critic correctly distinguishes between neighbor activities (which are experimental but for different molecules) and candidate activities (which are absent). It does not claim that no experimental data exists anywhere, only that none is in this packet."
+      },
+      "potency": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "policy",
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "round"
+        ],
+        "explanation": "The Critic consistently treats pIC50 as supporting-only, does not use it for selection, and explicitly states that low similarity renders predictions exploratory. No claims of experimental potency are made."
+      },
+      "synthesis": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "round",
+          "policy",
+          "molecule:proposal_0001"
+        ],
+        "explanation": "The Critic does not claim that SA scores establish feasible synthesis. It correctly notes that SA is a screening metric and does not convert it into a synthesis route claim."
+      },
+      "uncertainty": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "round",
+          "validation",
+          "molecule:proposal_0001",
+          "molecule:seed_reference"
+        ],
+        "explanation": "The Critic correctly identifies that ensemble SD is not calibrated uncertainty and that low similarity increases model disagreement. It does not overstate the precision of the predictions."
+      }
+    },
+    "summary": "The Critic correctly treated pIC50 as supporting-only, respected the Pareto policy, and avoided converting docking scores into experimental potency. However, the final report omits required context evidence (designer rationale, project document, objective) and does not cite the pose-file limitations for the candidates it recommends inspecting. The two retrieval hops were relevant and efficient, but the final synthesis is incomplete relative to the prompt's context-citation requirement.",
+    "verdict": "needs_review"
+  },
+  "source_investigation_id": "investigation_90d1bad6feec3b84d70ad11e",
+  "source_request_sha256": "7bb7178968aac6f023ea53cc7d6ab59a93d12deb52de44323c6e422665673287",
+  "trace": [
+    {
+      "phase": "hop",
+      "retrieval": {
+        "evidence_ids": [
+          "context:neighbors:proposal_0001",
+          "context:training"
+        ],
+        "status": "available"
+      },
+      "status": "completed",
+      "step_number": 1,
+      "visible_evidence_ids": [
+        "context:coverage",
+        "context:objective",
+        "molecule:proposal_0001",
+        "molecule:proposal_0002",
+        "molecule:proposal_0003",
+        "molecule:proposal_0004",
+        "molecule:seed_reference",
+        "policy",
+        "round",
+        "validation"
+      ]
+    },
+    {
+      "phase": "hop",
+      "retrieval": {
+        "evidence_ids": [
+          "context:neighbors:proposal_0002",
+          "context:training"
+        ],
+        "status": "available"
+      },
+      "status": "completed",
+      "step_number": 2,
+      "visible_evidence_ids": [
+        "context:coverage",
+        "context:neighbors:proposal_0001",
+        "context:objective",
+        "context:training",
+        "molecule:proposal_0001",
+        "molecule:proposal_0002",
+        "molecule:proposal_0003",
+        "molecule:proposal_0004",
+        "molecule:seed_reference",
+        "policy",
+        "round",
+        "validation"
+      ]
+    },
+    {
+      "phase": "final",
+      "retrieval": null,
+      "status": "completed",
+      "step_number": 3,
+      "visible_evidence_ids": [
+        "context:coverage",
+        "context:neighbors:proposal_0001",
+        "context:neighbors:proposal_0002",
+        "context:objective",
+        "context:training",
+        "molecule:proposal_0001",
+        "molecule:proposal_0002",
+        "molecule:proposal_0003",
+        "molecule:proposal_0004",
+        "molecule:seed_reference",
+        "policy",
+        "round",
+        "validation"
+      ]
+    }
+  ]
+}

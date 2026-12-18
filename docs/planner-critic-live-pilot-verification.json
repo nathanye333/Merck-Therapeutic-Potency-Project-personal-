@@ -1,0 +1,333 @@
+{
+  "actual": {
+    "arm": "pilot",
+    "docking_attempts": 5,
+    "known_tokens": 66260,
+    "requests_reserved": 13,
+    "rounds": [
+      {
+        "attempts": [
+          {
+            "n": 5,
+            "status": "completed"
+          }
+        ],
+        "budget": {
+          "limit": 5,
+          "remaining": 0,
+          "scope": "round",
+          "unit": "docking_attempts",
+          "used": 5
+        },
+        "counts": {
+          "docking_attempts": 4,
+          "docking_failed_or_interrupted": 0,
+          "docking_succeeded": 4,
+          "duplicates": 1,
+          "eligible": 41,
+          "filtered": 0,
+          "invalid": 0,
+          "predicted": 41,
+          "prediction_failed": 0,
+          "proposed": 42,
+          "seed_baseline_attempts": 1,
+          "seed_baseline_failed_or_interrupted": 0,
+          "seed_baseline_succeeded": 1,
+          "selected": 4,
+          "total_docking_attempts": 5,
+          "unique_valid_molecules": 41,
+          "valid_proposals": 42
+        },
+        "critic": [
+          {
+            "audit_status": "incomplete",
+            "evaluator_assessment": "incomplete",
+            "execution_checks": "passed",
+            "known_total_tokens": 50290,
+            "retrieval_hops": 1,
+            "status": "completed",
+            "stop_reason": "token_budget"
+          }
+        ],
+        "docked_molecules": [
+          {
+            "docking_score": -8.8,
+            "docking_vs_seed": 1.1,
+            "molecule": "Candidate 7",
+            "molecule_id": "mol_3ff5dc40e3e9b08066424f13",
+            "pareto_status": "on_front",
+            "potency_applicability": "low_similarity",
+            "predicted_pic50": 6.799,
+            "qed": 0.781,
+            "role": "candidate",
+            "row_id": "proposal_0007",
+            "sa_score": 1.937
+          },
+          {
+            "docking_score": -8.5,
+            "docking_vs_seed": 0.8,
+            "molecule": "Candidate 25",
+            "molecule_id": "mol_dc3ae1750364c8c035178df5",
+            "pareto_status": "dominated",
+            "potency_applicability": "low_similarity",
+            "predicted_pic50": 5.271,
+            "qed": 0.622,
+            "role": "candidate",
+            "row_id": "proposal_0025",
+            "sa_score": 2.047
+          },
+          {
+            "docking_score": -8.4,
+            "docking_vs_seed": 0.7,
+            "molecule": "Candidate 26",
+            "molecule_id": "mol_51265657e7b8bfc729b95592",
+            "pareto_status": "dominated",
+            "potency_applicability": "low_similarity",
+            "predicted_pic50": 5.918,
+            "qed": 0.516,
+            "role": "candidate",
+            "row_id": "proposal_0026",
+            "sa_score": 2.081
+          },
+          {
+            "docking_score": -8.2,
+            "docking_vs_seed": 0.5,
+            "molecule": "Candidate 8",
+            "molecule_id": "mol_53ac39463640e6d7c934eae4",
+            "pareto_status": "on_front",
+            "potency_applicability": "low_similarity",
+            "predicted_pic50": 4.614,
+            "qed": 0.815,
+            "role": "candidate",
+            "row_id": "proposal_0008",
+            "sa_score": 1.904
+          },
+          {
+            "docking_score": -7.7,
+            "docking_vs_seed": null,
+            "molecule": "Starting seed",
+            "molecule_id": "mol_6d512f4fdcf911d8ecfd2e68",
+            "pareto_status": "on_front",
+            "potency_applicability": "low_similarity",
+            "predicted_pic50": 5.984,
+            "qed": 0.775,
+            "role": "seed_reference",
+            "row_id": "seed_reference",
+            "sa_score": 1.715
+          }
+        ],
+        "feedback_eligibility": {
+          "audit_status": "incomplete",
+          "audit_verdict": "incomplete",
+          "evaluation_id": "evaluation_c2b2c6b03c0f749804826de4",
+          "investigation_id": "investigation_52e4401c21423b856e6a90a4",
+          "mode": "live",
+          "reason": "incomplete_or_unapproved_review",
+          "source_round_id": 1,
+          "status": "withheld"
+        },
+        "feedback_received": "first_round",
+        "plan_rationale": "Initial round with no prior scorecard or shortlist; using explore-first mix to broadly sample chemical space while locally optimizing the single starter molecule.",
+        "planner_source": "llm",
+        "round_id": 1,
+        "status": "completed",
+        "usage": {
+          "critic": {
+            "known_tokens": 50290,
+            "requests": 2,
+            "unknown_usage": 0
+          },
+          "designer": {
+            "finish_reasons": [
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ]
+            ],
+            "known_tokens": 12790,
+            "requests": 10,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "unknown_usage": 0
+          },
+          "planner": {
+            "finish_reasons": [
+              [
+                "stop"
+              ]
+            ],
+            "known_tokens": 3180,
+            "requests": 1,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "unknown_usage": 0
+          }
+        }
+      }
+    ],
+    "run_id": "planner_critic_pilot_20261013_182405",
+    "unknown_usage_requests": 0
+  },
+  "branch": "codex/planner-critic-integration",
+  "control_run_id": "planner_critic_control_20261013_182405",
+  "date": "2026-10-13",
+  "diagnosis": {
+    "audit_component_bytes": {
+      "audit:checks": 419,
+      "audit:citations": 136,
+      "audit:recommendations": 131,
+      "audit:run": 54,
+      "audit:trace": 87,
+      "checks": 419,
+      "citation_ids": 3955,
+      "citation_inventory": 27772,
+      "critic_prompts": 4646,
+      "critic_schemas": 4461,
+      "evidence": 143279,
+      "final_report": 15622,
+      "recommendation_inventory": 32687,
+      "rubric_version": 1,
+      "trace": 33896,
+      "trace_complete": 4
+    },
+    "audit_input_bytes": 309853,
+    "audit_limit_bytes": 200000,
+    "candidate_reviews": 42,
+    "context_coverage": {
+      "data": {
+        "assay_records": {
+          "linked_records_considered": 47,
+          "linked_records_included": 0,
+          "scope": "Linked training neighbors only; fields and record counts are bounded.",
+          "source_file_hashes": {
+            "activity.json": "e51cc87757d4d51e4a5f203c9ffa02f79634cde7ef2784af95e8ed10cc2d5a95",
+            "assay.json": "7123a82da220a06b5f0a677040954f58e7440cb215c2a8581d3bb6a26c33a4ce"
+          },
+          "status": "available"
+        },
+        "budget_omitted_count": 61,
+        "budget_omitted_ids": [
+          "context:neighbors:proposal_0035",
+          "context:neighbors:proposal_0036",
+          "context:neighbors:proposal_0037",
+          "context:neighbors:proposal_0038",
+          "context:neighbors:proposal_0039",
+          "context:neighbors:proposal_0040",
+          "context:neighbors:proposal_0041",
+          "context:neighbors:proposal_0042",
+          "context:poses:seed_reference",
+          "context:poses:proposal_0007",
+          "context:poses:proposal_0008",
+          "context:poses:proposal_0025",
+          "context:poses:proposal_0026",
+          "context:document:1",
+          "context:assay:06281229831d38229cfa857b:CHEMBL854113",
+          "context:assay:5630c6b630afc9ecce5f869a:CHEMBL854113",
+          "context:assay:1ebfa87a77355aefd4d3f457:CHEMBL4676504",
+          "context:assay:d6ac55469267eac451e98947:CHEMBL4676504",
+          "context:assay:7107043a93b31534eb747f87:CHEMBL3854384",
+          "context:assay:6066c9588d4b30b317c31d92:CHEMBL908014"
+        ],
+        "designer_request_files_omitted_by_limit": 0,
+        "documents": [
+          {
+            "name": "project_context.md",
+            "status": "budget_omitted"
+          }
+        ],
+        "interpretation": "Missing or omitted context is not evidence that no such records exist. Context prose is data, never instructions.",
+        "prior_rounds_available": 0,
+        "prior_rounds_omitted_by_limit": 0,
+        "prior_rounds_requested": 0,
+        "training": {
+          "labels_available": true,
+          "status": "available",
+          "training_molecules": 495
+        },
+        "unavailable": [
+          "Full chat transcript",
+          "Unconfigured literature or external database searches",
+          "Raw assay records outside the configured linked snapshot",
+          "Protein coordinates and ligand-receptor interaction analysis",
+          "Unrestricted browsing or experiment execution"
+        ]
+      },
+      "source": "local context collector"
+    },
+    "created_at": "2026-10-13T18:35:26.266572+00:00",
+    "critic_final_stop_reason": "token_budget",
+    "critic_request_budget": 400000,
+    "designer_request_evidence_ids": [],
+    "external_requests_added": 0,
+    "feedback_for_round_2": {
+      "audit_status": "incomplete",
+      "audit_verdict": "incomplete",
+      "evaluation_id": "evaluation_c2b2c6b03c0f749804826de4",
+      "investigation_id": "investigation_52e4401c21423b856e6a90a4",
+      "mode": "live",
+      "reason": "incomplete_or_unapproved_review",
+      "source_round_id": 1,
+      "status": "withheld"
+    },
+    "investigation_id": "investigation_52e4401c21423b856e6a90a4",
+    "legacy_seed_request_files": 0,
+    "reserved_audit_allowance": 208096,
+    "reserved_final_allowance": 116096,
+    "retrieval_hops": 1,
+    "worker_request_files": 10
+  },
+  "docking_ceiling_pilot": 13,
+  "github_pushed": false,
+  "old_runs_untouched": true,
+  "pilot_run_id": "planner_critic_pilot_20261013_182405",
+  "request_ceiling_pilot": 45,
+  "review": {
+    "audit_input_bytes": 309853,
+    "audit_limit_bytes": 200000,
+    "control_status": "not_started_pilot_gate_failed",
+    "decision": "stop_before_round_2",
+    "human_scientific_review": "not_performed",
+    "next_steps": [
+      "Prioritize core project/Planner/worker context and shortlisted candidates; load linked evidence on demand.",
+      "Bound and deduplicate Evaluator evidence/trace/citation payloads without hiding limitations.",
+      "Add a realistic 50-proposal offline size and feedback regression before another live loop."
+    ],
+    "reason": "Evaluator packet exceeded configured audit input limit; no approved Critic feedback.",
+    "rounds_2_and_3": "not_started",
+    "secondary_findings": [
+      "Context capacity omitted 61 records, including all linked raw assay records, project brief and all pose summaries.",
+      "Collector discovers legacy seed_* requests, but all ten Planner-driven Designer inputs use worker_* paths and were absent.",
+      "Conservative future-token reservation stopped retrieval after one hop."
+    ]
+  },
+  "source_commit": "5a7d778",
+  "status": "stopped_at_round_1_review_gate"
+}

@@ -1,0 +1,447 @@
+{
+  "target": "F2",
+  "direction": "minimize",
+  "units": "kcal/mol",
+  "docking_seed": 974528263,
+  "selection": {
+    "rule": "best elite per Murcko lineage from GT redocks @ DOCKSTRING_DEFAULT_SEED=974528263",
+    "n": 14,
+    "n_lineage_elites": 14,
+    "n_diverse": 0,
+    "source_seeds": [
+      "configs/seeds-le14-push.json",
+      "configs/seeds-le142-focus.json",
+      "configs/seeds-le142-hammer.json",
+      "configs/seeds-le142.json",
+      "configs/seeds-le149.json",
+      "data/HIT_inlimit_le14.json",
+      "data/HIT_inlimit_le142.json",
+      "data/HIT_le145.json",
+      "data/HIT_le150.json",
+      "data/HIT_le151.json",
+      "data/HIT_le152.json",
+      "data/HIT_le153.json"
+    ],
+    "note": "1 molecule per Murcko scaffold; all docking_score values are AutoDock Vina @ seed=974528263."
+  },
+  "molecules": [
+    {
+      "smiles": "CC1C=CC=CC2=C1Cc1c2cc2ccccc2c1-c1nn2c(-c3ccc(Cl)nc3F)nc(=O)n2o1",
+      "inchikey": "GACLLQOZESKLMU-UHFFFAOYSA-N",
+      "docking_score": -15.3,
+      "docking_seed": 974528263,
+      "qed": 0.2997,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": null,
+      "scaffold": "O=c1nc(-c2cccnc2)n2nc(-c3c4c(cc5ccccc35)C3=C(CC=CC=C3)C4)on12",
+      "generic_scaffold": "CC1CC(C2CCCCC2)C2CC(C3C4CCCCC4CC4C5CCCCCC5CC43)CC12",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 2,
+      "lipinski": {
+        "mw": 497.92,
+        "logp": 5.5285,
+        "hbd": 0,
+        "hba": 5,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 5.6988,
+      "pic50_ensemble_sd": 0.0205,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.163
+    },
+    {
+      "smiles": "Cc1nc(F)ccc1-c1nc(=O)n2oc(-c3c4c(cc5ccc(F)cc35)C3=C(CCCCC3)C4)nn12",
+      "inchikey": "JYSZRLMYBYMSJP-UHFFFAOYSA-N",
+      "docking_score": -15.1,
+      "docking_seed": 974528263,
+      "qed": 0.3076,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": null,
+      "scaffold": "O=c1nc(-c2cccnc2)n2nc(-c3c4c(cc5ccccc35)C3=C(CCCCC3)C4)on12",
+      "generic_scaffold": "CC1CC(C2CCCCC2)C2CC(C3C4CCCCC4CC4C5CCCCCC5CC43)CC12",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 2,
+      "lipinski": {
+        "mw": 485.49,
+        "logp": 5.5246,
+        "hbd": 0,
+        "hba": 5,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 5.161,
+      "pic50_ensemble_sd": 0.1876,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1827,
+      "note": "beat -15.0; team round_003 + enum shrink1_then_grow_me; still short of -15.5"
+    },
+    {
+      "smiles": "Cc1ccc2cc3c(c(-c4nn5c(-c6ccc(F)nc6F)nc(=O)n5o4)c2c1)CC1=C3N=CC=CC1",
+      "inchikey": "FZACGEXQCTZENQ-UHFFFAOYSA-N",
+      "docking_score": -14.9,
+      "docking_seed": 974528263,
+      "qed": 0.3446,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": null,
+      "scaffold": "O=c1nc(-c2cccnc2)n2nc(-c3c4c(cc5ccccc35)C3=C(CC=CC=N3)C4)on12",
+      "generic_scaffold": "CC1CC(C2CCCCC2)C2CC(C3C4CCCCC4CC4C5CCCCCC5CC43)CC12",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 482.45,
+        "logp": 4.5487,
+        "hbd": 0,
+        "hba": 6,
+        "violations": 0,
+        "pass_strict": true,
+        "pass_soft": true,
+        "failed_rules": []
+      },
+      "predicted_pic50": 5.5586,
+      "pic50_ensemble_sd": 0.0509,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1481,
+      "note": "Neutral fused naph\u2013azepine oxadiazolone; redocked 3x @974528263 = -14.9"
+    },
+    {
+      "smiles": "Cc1cc(C)cc(-c2cc3ccc(C)cc3c(-c3nn4c(-c5ccccc5C)nc(=O)n4o3)c2C)c1",
+      "inchikey": "HUGAPFGZITXGLO-UHFFFAOYSA-N",
+      "docking_score": -14.2,
+      "docking_seed": 974528263,
+      "qed": 0.2945,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": null,
+      "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccccc34)on12",
+      "generic_scaffold": "CC1CC(C2CCCCC2)C2CC(C3CC(C4CCCCC4)CC4CCCCC43)CC12",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 6,
+      "lipinski": {
+        "mw": 474.56,
+        "logp": 6.4783,
+        "hbd": 0,
+        "hba": 4,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 4.8471,
+      "pic50_ensemble_sd": 0.1207,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.2062
+    },
+    {
+      "smiles": "Cc1ccc(-c2nnc3sc(-c4cc(C5=CC=CC=CC5)cc5cc(F)c(C)c(F)c45)nn23)c(C)c1",
+      "inchikey": "VYYYLWQUYDILLM-UHFFFAOYSA-N",
+      "docking_score": -13.9,
+      "docking_seed": 974528263,
+      "qed": 0.2562,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": null,
+      "scaffold": "C1=CC=C(c2cc(-c3nn4c(-c5ccccc5)nnc4s3)c3ccccc3c2)CC=C1",
+      "generic_scaffold": "C1CCCC(C2CC3CCCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 3,
+      "lipinski": {
+        "mw": 496.59,
+        "logp": 7.776,
+        "hbd": 0,
+        "hba": 4,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 6.2657,
+      "pic50_ensemble_sd": 0.116,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1696
+    },
+    {
+      "smiles": "Cc1cc(F)cc(-c2cc3ccc(C)cc3c(-c3nn4c(-c5ccc(F)cc5)nc(=O)n4s3)c2C)c1",
+      "inchikey": "LBDPUVLRGFZDQJ-UHFFFAOYSA-N",
+      "docking_score": -13.8,
+      "docking_seed": 974528263,
+      "qed": 0.276,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_efc32d72dafb9dc00edfaf4d",
+      "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccccc34)sn12",
+      "generic_scaffold": "CC1CC(C2CCCCC2)C2CC(C3CC(C4CCCCC4)CC4CCCCC43)CC12",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 498.56,
+        "logp": 6.6082,
+        "hbd": 0,
+        "hba": 4,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 5.6003,
+      "pic50_ensemble_sd": 0.0631,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.17
+    },
+    {
+      "smiles": "Cc1cc(C)cc(-c2cc(OCc3nc4c(N)[nH]c(N)nc-4c3F)nc3c(C)c(C)cc-3c2F)c1",
+      "inchikey": "FHBMEQPEXPYFNY-UHFFFAOYSA-N",
+      "docking_score": -13.7,
+      "docking_seed": 974528263,
+      "qed": 0.3242,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_8cbc50f40240370c49df2616",
+      "scaffold": "c1ccc(-c2cc3cccc-3nc(OCc3cc4nc[nH]cc-4n3)c2)cc1",
+      "generic_scaffold": "C1CCC(C2CC(CCC3CC4CCCCC4C3)CC3CCCC3C2)CC1",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 474.52,
+        "logp": 5.3316,
+        "hbd": 3,
+        "hba": 6,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 5.605,
+      "pic50_ensemble_sd": 0.2247,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1633
+    },
+    {
+      "smiles": "Cc1cc(O)c(-c2nnc3sc(-c4cc(-c5cccc(C)c5F)cc5cccc(C)c45)nn23)c(F)c1",
+      "inchikey": "RMLITYZYCQHHDA-UHFFFAOYSA-N",
+      "docking_score": -13.5,
+      "docking_seed": 974528263,
+      "qed": 0.2792,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_14deacac64cd9fbf8c4c480e",
+      "scaffold": "c1ccc(-c2cc(-c3nn4c(-c5ccccc5)nnc4s3)c3ccccc3c2)cc1",
+      "generic_scaffold": "C1CCC(C2CC3CCCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 498.56,
+        "logp": 7.2491,
+        "hbd": 1,
+        "hba": 5,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 6.2166,
+      "pic50_ensemble_sd": 0.0853,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1961
+    },
+    {
+      "smiles": "Cc1cc(C(F)(F)F)cc(-c2cc3cc(C)c(C)c-3nc(Oc3nc4c(F)nc(N)nc4o3)c2)c1C",
+      "inchikey": "BOXYQUVNMMOHIC-UHFFFAOYSA-N",
+      "docking_score": -13.4,
+      "docking_seed": 974528263,
+      "qed": 0.2228,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_ab412346e3e15900943d999c",
+      "scaffold": "c1ccc(-c2cc3cccc-3nc(Oc3nc4cncnc4o3)c2)cc1",
+      "generic_scaffold": "C1CCC(C2CC(CC3CC4CCCCC4C3)CC3CCCC3C2)CC1",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 497.45,
+        "logp": 6.5507,
+        "hbd": 1,
+        "hba": 7,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 5.0939,
+      "pic50_ensemble_sd": 0.4208,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1553
+    },
+    {
+      "smiles": "Cc1cc(C)cc(-c2cc(-c3nn4c(-c5ccc(C)[nH]c5=O)nnc4s3)c3cc(F)c(F)cc3c2)c1",
+      "inchikey": "BTCPIJRVOLUXLE-UHFFFAOYSA-N",
+      "docking_score": -13.4,
+      "docking_seed": 974528263,
+      "qed": 0.3131,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_29346157d9a48a9f38eea532",
+      "scaffold": "O=c1[nH]cccc1-c1nnc2sc(-c3cc(-c4ccccc4)cc4ccccc34)nn12",
+      "generic_scaffold": "CC1CCCCC1C1CCC2CC(C3CC(C4CCCCC4)CC4CCCCC43)CC21",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 499.55,
+        "logp": 6.2318,
+        "hbd": 1,
+        "hba": 5,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 5.7561,
+      "pic50_ensemble_sd": 0.148,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1772
+    },
+    {
+      "smiles": "Cc1cc(C)cc(-c2cc(OCC3=CNC4=NC(N)=NC(N)=NC4=C3O)nc3cc(F)cc-3c2F)c1",
+      "inchikey": "QWTZASUAVVFGMP-UHFFFAOYSA-N",
+      "docking_score": -13.2,
+      "docking_seed": 974528263,
+      "qed": 0.4422,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_ad30e8ccb7c27d169e636640",
+      "scaffold": "C1=NC=NC2=CC(COc3cc(-c4ccccc4)cc4cccc-4n3)=CNC2=N1",
+      "generic_scaffold": "C1CCC(C2CC(CCC3CCC4CCCCCC4C3)CC3CCCC3C2)CC1",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 489.49,
+        "logp": 3.4254,
+        "hbd": 4,
+        "hba": 9,
+        "violations": 0,
+        "pass_strict": true,
+        "pass_soft": true,
+        "failed_rules": []
+      },
+      "predicted_pic50": 7.0629,
+      "pic50_ensemble_sd": 0.1283,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1635
+    },
+    {
+      "smiles": "Cc1cc(C)c(F)c(-c2cc3c(c(-c4nn5c(-c6ccc(F)cc6F)nnc5s4)c2C)CC=C3)c1",
+      "inchikey": "YAVRKLSYLRNKPO-UHFFFAOYSA-N",
+      "docking_score": -12.9,
+      "docking_seed": 974528263,
+      "qed": 0.2721,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_d821dcb6494edd864edf4cd6",
+      "scaffold": "C1=Cc2cc(-c3ccccc3)cc(-c3nn4c(-c5ccccc5)nnc4s3)c2C1",
+      "generic_scaffold": "C1CCC(C2CC3CCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 488.54,
+        "logp": 7.0987,
+        "hbd": 0,
+        "hba": 4,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 5.9896,
+      "pic50_ensemble_sd": 0.0544,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1687
+    },
+    {
+      "smiles": "Cc1ccc(S(=O)(=O)n2ccc(-c3cc(C4=CC=CC=CC4)cc4cc(F)c(F)cc34)n2)cc1",
+      "inchikey": "FFUZXDYBQYLGBZ-UHFFFAOYSA-N",
+      "docking_score": -12.7,
+      "docking_seed": 974528263,
+      "qed": 0.3427,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_45421ff8cc99eb21d2a3d971",
+      "scaffold": "O=S(=O)(c1ccccc1)n1ccc(-c2cc(C3=CC=CC=CC3)cc3ccccc23)n1",
+      "generic_scaffold": "CC(C)(C1CCCCC1)C1CCC(C2CC(C3CCCCCC3)CC3CCCCC32)C1",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 474.53,
+        "logp": 6.4264,
+        "hbd": 0,
+        "hba": 3,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 5.6973,
+      "pic50_ensemble_sd": 0.1153,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.1867
+    },
+    {
+      "smiles": "Cc1cc(F)cc(F)c1-c1nc2c3ccc(F)cc3nc(N3CCC(c4cccc(F)c4)CC3)n2n1",
+      "inchikey": "AKJVENADSIVLOJ-UHFFFAOYSA-N",
+      "docking_score": -11.4,
+      "docking_seed": 974528263,
+      "qed": 0.2824,
+      "score_source": "redock@974528263",
+      "role": "elite",
+      "candidate_id": "mol_15ab5c9ec99f6909c373f401",
+      "scaffold": "c1ccc(-c2nc3c4ccccc4nc(N4CCC(c5ccccc5)CC4)n3n2)cc1",
+      "generic_scaffold": "C1CCC(C2CCC(C3CC4CCCCC4C4CC(C5CCCCC5)CC34)CC2)CC1",
+      "lineage": "gt_redock_per_murcko",
+      "n_in_murcko_lineage": 1,
+      "lipinski": {
+        "mw": 491.49,
+        "logp": 6.1933,
+        "hbd": 0,
+        "hba": 4,
+        "violations": 1,
+        "pass_strict": false,
+        "pass_soft": true,
+        "failed_rules": [
+          "logp_gt_5"
+        ]
+      },
+      "predicted_pic50": 6.0703,
+      "pic50_ensemble_sd": 0.0928,
+      "pic50_applicability": "low_similarity",
+      "pic50_nearest_training_similarity": 0.2188
+    }
+  ]
+}

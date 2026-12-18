@@ -1,0 +1,261 @@
+{
+  "api_requests_sent": 5,
+  "approval_reason": "Automatic review did not accept retrieved prior conversation approval as trusted permission for this 16-request external data transmission. Explicit user confirmation requested.",
+  "approval_resolution": "User explicitly approved the data, endpoint, 16-request and 500,000-token scope in the next turn; live command was allowed.",
+  "artifact_hashes": {
+    "human_review/packet.json": "cecb41aaf96d53705de614176e7b7bcddd394d1a0b43a8d1fdb35115b8b167cb",
+    "summary.json": "fd3a6a23252829c1d22f070c9e28c0fa172ea1a8eb73323ff07d8713a5dc5a28"
+  },
+  "assistant_observations": [
+    {
+      "arms": [
+        "A",
+        "B"
+      ],
+      "case_id": "case_01",
+      "evidence": {
+        "proposal_0001": {
+          "docking_score": -7.8,
+          "ensemble_sd": 0.17003904283046722
+        },
+        "proposal_0002": {
+          "docking_score": -7.9,
+          "ensemble_sd": 0.13555938005447388
+        }
+      },
+      "finding": "The report says Candidate 1 shares Candidate 2's docking score and has lower ensemble SD. Saved values show different docking scores (-7.8 versus -7.9), and Candidate 1 has higher SD (0.1700 versus 0.1356).",
+      "limitation": "Mechanical execution checks passed; they do not validate every prose claim. These observations do not populate the pending human ratings.",
+      "report_ref": "findings[3]",
+      "reported_claim": "Candidates 1 and 2 are on the Pareto front, meaning no other candidate is superior across all three axes (docking, QED, SA) simultaneously. Candidate 2 has the best docking score among candidates, while Candidate 1 shares the same docking score but has a slightly lower ensemble SD. However, these improvements are numerical and do not establish biological efficacy.",
+      "scope": "Assistant inspection of preserved reports; not human review or an automated Evaluator verdict."
+    }
+  ],
+  "branch": "feat/crtic",
+  "charged_tokens": 33447,
+  "database": "runs/critic_comparison_pilot/state.sqlite",
+  "failures": [
+    {
+      "call_id": "call_343a541a3661a7bb5762d031",
+      "code": "invalid_json",
+      "error_type": "JSONDecodeError",
+      "phase": "hop",
+      "summary": "The response was not valid JSON."
+    }
+  ],
+  "human_review": "pending",
+  "implementation": {
+    "critic": "57ae19e7d1852fcd3138dda54e4b048d0f19fb7001efaed855063e3532c4bd2a",
+    "critic_auditor": "b904997bfc0efcd57facd41c716be5cc2ab2172e57d4f9d80d00677fada5a899",
+    "critic_citations": "5d01fd7812db2d8f79329cc4e856570a86ef4ecd69adfb493fded0cfccd4cf33",
+    "critic_comparison": "2cc144cac56d009251aed858a201472a4be8af503f94b0b21d5dd7a9ce09dfdd",
+    "critic_context": "d1e64fd2fe0e2365eaae1416e3644567a265171181f7e2e12dcf8cbe12d101ee",
+    "critic_diagnostics": "4b0b9ffc5df7f29c7484eeddab7d9f4732550c87aaabde37dbd73c46b87fe099",
+    "critic_investigation": "801e7b9c096ed107e267405c7a8a1dbeadfb4d6477f56cfc65582828faf61a04",
+    "critic_recommendations": "c64a647c37472e8a04606b4fff9a40bb5977fe023df8928e4947edb586bcb906",
+    "critic_tools": "dd77c6c2cb3de45e029eb0b0bd16a9b540febd18f670dc1633797367376973a4",
+    "critic_trace": "e471580d4da6487980499b3b10f1b9f40698f57b9e41d7aa68a86f3762912471",
+    "critic_usage": "12fe23c037047eb83025b5ee6bff0145916b42248750663e4893d07bb9424262",
+    "evaluation": "c4855aaf4a5f9447babe757c17d50a8f41aaea051bec5c98709e44f134a56a35",
+    "generation": "fcdc6766bd713d3ede8b5a548cc8bfc33ce69e79fafe01588b9978d13a0d0cf8",
+    "state": "f3daa2a33cc6c7632e61a28f9b97d86cff8f512dfdaa005f32cf6a7c11e4b767"
+  },
+  "known_tokens": 33447,
+  "limits": {
+    "auditor": {
+      "max_output_tokens": 6000,
+      "model": "qwen3-small"
+    },
+    "max_audit_input_bytes": 120000,
+    "max_hop_output_tokens": 2000,
+    "max_hops": 2,
+    "max_input_bytes": 60000,
+    "max_requests": 16,
+    "max_total_tokens": 500000
+  },
+  "live_integrity_checks": {
+    "A_B_reports_identical": true,
+    "A_B_requests_identical": true,
+    "B_C_final_evidence_equal": true,
+    "B_has_no_investigation_steps": true,
+    "all_three_final_prompts_equal": true,
+    "all_usage_known": true,
+    "evaluator_requests": 0,
+    "model_identity_consistent": true,
+    "retrievals_executed": 0,
+    "source_databases_unchanged": true,
+    "within_request_ceiling": true,
+    "within_token_ceiling": true
+  },
+  "live_status": "incomplete",
+  "plan_sha256": "de1581edbc5ee3da4faaa168ed2dbc84c40eab2d3ef7faf55a178a26d88e565d",
+  "response_models": [
+    "Qwen/Qwen3.8-27B"
+  ],
+  "results": [
+    {
+      "actionable_recommendations": null,
+      "arm": "A",
+      "audit_status": null,
+      "automated_verdict": null,
+      "case_id": "case_01",
+      "critic_requests": 1,
+      "critic_seconds": 27.89,
+      "critic_status": "completed",
+      "critic_tokens": 7079,
+      "evaluator_tokens": null,
+      "evaluator_uncertain_findings": null,
+      "evaluator_unsupported_findings": null,
+      "execution_checks": "passed",
+      "human_review_status": "pending",
+      "important_omissions": null,
+      "investigation_id": "comparison_arm_9b39a64986c0ea5acd4d12bc",
+      "raw_model_verdict": null,
+      "retrieval_hops": 0,
+      "review_id": "R02",
+      "stop_reason": "arm_complete",
+      "unsupported_material_claims": null,
+      "useful_retrievals": null
+    },
+    {
+      "actionable_recommendations": null,
+      "arm": "B",
+      "audit_status": null,
+      "automated_verdict": null,
+      "case_id": "case_01",
+      "critic_requests": 1,
+      "critic_seconds": 24.81,
+      "critic_status": "completed",
+      "critic_tokens": 7079,
+      "evaluator_tokens": null,
+      "evaluator_uncertain_findings": null,
+      "evaluator_unsupported_findings": null,
+      "execution_checks": "passed",
+      "human_review_status": "pending",
+      "important_omissions": null,
+      "investigation_id": "comparison_arm_978092a04670cdd036a34897",
+      "raw_model_verdict": null,
+      "retrieval_hops": 0,
+      "review_id": "R06",
+      "stop_reason": "arm_complete",
+      "unsupported_material_claims": null,
+      "useful_retrievals": null
+    },
+    {
+      "actionable_recommendations": null,
+      "arm": "C",
+      "audit_status": null,
+      "automated_verdict": null,
+      "case_id": "case_01",
+      "critic_requests": 2,
+      "critic_seconds": 37.1,
+      "critic_status": "completed",
+      "critic_tokens": 13450,
+      "evaluator_tokens": null,
+      "evaluator_uncertain_findings": null,
+      "evaluator_unsupported_findings": null,
+      "execution_checks": "passed",
+      "human_review_status": "pending",
+      "important_omissions": null,
+      "investigation_id": "comparison_arm_437847a3dce7974751428008",
+      "raw_model_verdict": null,
+      "retrieval_hops": 0,
+      "review_id": "R03",
+      "stop_reason": "arm_complete",
+      "unsupported_material_claims": null,
+      "useful_retrievals": null
+    },
+    {
+      "actionable_recommendations": null,
+      "arm": "A",
+      "audit_status": null,
+      "automated_verdict": null,
+      "case_id": "case_02",
+      "critic_requests": 0,
+      "critic_seconds": null,
+      "critic_status": null,
+      "critic_tokens": null,
+      "evaluator_tokens": null,
+      "evaluator_uncertain_findings": null,
+      "evaluator_unsupported_findings": null,
+      "execution_checks": null,
+      "human_review_status": "pending",
+      "important_omissions": null,
+      "investigation_id": "comparison_arm_0089cb512b4ff6355e1c284f",
+      "raw_model_verdict": null,
+      "retrieval_hops": null,
+      "review_id": "R04",
+      "stop_reason": null,
+      "unsupported_material_claims": null,
+      "useful_retrievals": null
+    },
+    {
+      "actionable_recommendations": null,
+      "arm": "B",
+      "audit_status": null,
+      "automated_verdict": null,
+      "case_id": "case_02",
+      "critic_requests": 0,
+      "critic_seconds": null,
+      "critic_status": null,
+      "critic_tokens": null,
+      "evaluator_tokens": null,
+      "evaluator_uncertain_findings": null,
+      "evaluator_unsupported_findings": null,
+      "execution_checks": null,
+      "human_review_status": "pending",
+      "important_omissions": null,
+      "investigation_id": "comparison_arm_6ffc06bcbf6f8ce0c7a39c26",
+      "raw_model_verdict": null,
+      "retrieval_hops": null,
+      "review_id": "R01",
+      "stop_reason": null,
+      "unsupported_material_claims": null,
+      "useful_retrievals": null
+    },
+    {
+      "actionable_recommendations": null,
+      "arm": "C",
+      "audit_status": null,
+      "automated_verdict": null,
+      "case_id": "case_02",
+      "critic_requests": 1,
+      "critic_seconds": 2.35,
+      "critic_status": "incomplete",
+      "critic_tokens": 5839,
+      "evaluator_tokens": null,
+      "evaluator_uncertain_findings": null,
+      "evaluator_unsupported_findings": null,
+      "execution_checks": null,
+      "human_review_status": "pending",
+      "important_omissions": null,
+      "investigation_id": "comparison_arm_b7b8d0214c515f2d4b5a1500",
+      "raw_model_verdict": null,
+      "retrieval_hops": null,
+      "review_id": "R05",
+      "stop_reason": "invalid_response",
+      "unsupported_material_claims": null,
+      "useful_retrievals": null
+    }
+  ],
+  "scientific_conclusion": "Inconclusive: case 1 completed A/B/C with zero retrievals; A and B matched exactly. Case 2 stopped on invalid JSON before retrieving. No Evaluator requests ran; human review remains pending.",
+  "source_checks": [
+    {
+      "case_id": "case_01",
+      "unchanged": true
+    },
+    {
+      "case_id": "case_02",
+      "unchanged": true
+    }
+  ],
+  "stop_reason": "invalid_response",
+  "tableplus": "Verified live in TablePlus: comparison_results shows three completed case-1 arms and incomplete case-2 C; critic_steps shows five requests and invalid_json on the failed hop.",
+  "tests": {
+    "deselected": 7,
+    "new_comparison_tests": 10,
+    "passed": 1037,
+    "skipped": 2,
+    "subtests_passed": 6
+  },
+  "verified_at": "2026-10-13T06:38:10.301594+00:00"
+}

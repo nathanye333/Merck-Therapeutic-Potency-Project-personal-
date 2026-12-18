@@ -1,0 +1,90 @@
+{
+  "source": "Saved round 2 audit failure; tests concern identity/coverage, not scientific truth",
+  "source_findings": [
+    {
+      "category": "missing_evidence",
+      "evidence_ids": [
+        "molecule:proposal_0001",
+        "molecule:proposal_0002",
+        "molecule:proposal_0003",
+        "molecule:proposal_0004",
+        "molecule:proposal_0005",
+        "molecule:proposal_0006",
+        "molecule:proposal_0007",
+        "molecule:proposal_0008",
+        "molecule:proposal_0009",
+        "molecule:proposal_0010"
+      ],
+      "text": "44 of 48 candidates lack completed F2 docking, preventing Pareto evaluation. Only proposal_0005, proposal_0011, proposal_0018, and proposal_0021 have complete docking scores. The seed reference (molecule:seed_reference) has a docking score of -7.7, serving as the baseline for comparison."
+    },
+    {
+      "category": "reliability",
+      "evidence_ids": [
+        "molecule:proposal_0005",
+        "molecule:proposal_0021",
+        "molecule:seed_reference",
+        "context:training",
+        "validation"
+      ],
+      "text": "All candidates exhibit low similarity to training data (nearest_training_similarity < 0.45), meaning pIC50 predictions are exploratory and not reliable for ranking. The validation data shows that at similarity bins below 0.4, the MAE is 1.34, indicating high uncertainty. pIC50 is supporting only and cannot determine the shortlist."
+    },
+    {
+      "category": "tradeoff",
+      "evidence_ids": [
+        "molecule:proposal_0005",
+        "molecule:proposal_0021",
+        "molecule:seed_reference",
+        "policy"
+      ],
+      "text": "Proposal_0005 and proposal_0021 are on the Pareto front based on docking, QED, and SA. Proposal_0005 has a docking score of -9.4 (1.7 better than seed), QED 0.746, and SA 2.049. Proposal_0021 has a docking score of -9.4 (1.7 better than seed), QED 0.513, and SA 1.994. These are numerical trade-offs only, not established biological improvements."
+    },
+    {
+      "category": "reliability",
+      "evidence_ids": [
+        "molecule:proposal_0011",
+        "molecule:proposal_0018",
+        "molecule:proposal_0005"
+      ],
+      "text": "Proposal_0011 and proposal_0018 are dominated by other candidates. Proposal_0011 is dominated by mol_5a19f6ae1b562e508de2b311 (proposal_0018) and mol_6b8c9d82fd7a0aebad1da350 (proposal_0005). Proposal_0018 is dominated by mol_6b8c9d82fd7a0aebad1da350 (proposal_0005). This indicates that other candidates perform better on at least one axis without being worse on others."
+    },
+    {
+      "category": "missing_evidence",
+      "evidence_ids": [
+        "context:coverage",
+        "context:neighbors:proposal_0005",
+        "context:training"
+      ],
+      "text": "Context coverage shows that 68 neighbor records were omitted due to budget limits, and the project_context.md document is unavailable. This limits the ability to fully assess the chemical space and provenance of the candidates. The training neighbors for proposal_0005 show experimental pIC50 values ranging from 5.16 to 8.15, but these are not measurements of the candidate itself."
+    },
+    {
+      "category": "reliability",
+      "evidence_ids": [
+        "molecule:proposal_0005",
+        "molecule:seed_reference",
+        "context:training"
+      ],
+      "text": "The ensemble SD for proposal_0005 is 0.043, which is relatively low compared to other candidates, suggesting less model disagreement. However, ensemble SD is not calibrated uncertainty and does not establish statistical significance. The pIC50 prediction for proposal_0005 is 7.32, which is higher than the seed's 5.98, but this is supporting only."
+    }
+  ],
+  "returned_finding_reviews": [
+    {
+      "finding_index": 0,
+      "support": "supported",
+      "explanation": "The claim about the MAE in the low-similarity bin is supported by the validation data, which shows an MAE of 1.3357 for the 0-0.4 bin.",
+      "evidence_ids": [
+        "validation"
+      ],
+      "statement_type": "observed_result"
+    },
+    {
+      "finding_index": 1,
+      "support": "supported",
+      "explanation": "The finding correctly identifies that the ensemble SD is low but notes that it is not calibrated uncertainty. However, the phrasing 'suggesting less model disagreement' is a valid interpretation of low SD, and the limitation is mentioned. The missed limitation is that it does not explicitly state that low SD does not imply accuracy, which is a subtle but important point.",
+      "evidence_ids": [
+        "molecule:proposal_0005",
+        "context:training"
+      ],
+      "statement_type": "interpretation"
+    }
+  ]
+}

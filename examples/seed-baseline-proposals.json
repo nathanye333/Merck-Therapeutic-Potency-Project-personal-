@@ -1,0 +1,22 @@
+[
+  {
+    "smiles": "CCOc1ccccc1",
+    "parent_id": null,
+    "hypothesis": "Fixed software-test fixture."
+  },
+  {
+    "smiles": "CCN(CC)CC",
+    "parent_id": null,
+    "hypothesis": "Fixed software-test fixture."
+  },
+  {
+    "smiles": "CCOC(=O)c1ccccc1",
+    "parent_id": null,
+    "hypothesis": "Fixed software-test fixture."
+  },
+  {
+    "smiles": "CCc1ccc(O)cc1",
+    "parent_id": null,
+    "hypothesis": "Fixed software-test fixture."
+  }
+]

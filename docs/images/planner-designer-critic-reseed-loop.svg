@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#1e3a5f"/>
+    </marker>
+    <marker id="arrGold" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#b45309"/>
+    </marker>
+    <marker id="arrDash" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#92400e"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#f8fafc"/>
+
+  <text x="960" y="52" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="34" font-weight="700" fill="#0f172a">Planner � Designer � Critic Loop</text>
+  <text x="960" y="88" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="17" fill="#475569">Parallel workers � explore/exploit mix � plateau reseed from DOCKSTRING</text>
+
+  <!-- HIGHLIGHTED RESEED TOOL -->
+  <g filter="url(#sh)">
+    <rect x="48" y="118" width="430" height="250" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="4"/>
+  </g>
+  <rect x="48" y="118" width="430" height="44" rx="16" fill="#f59e0b"/>
+  <rect x="48" y="140" width="430" height="22" fill="#f59e0b"/>
+  <text x="263" y="148" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="18" font-weight="700" fill="#78350f"> TOOL: pick_dockstring_seeds</text>
+  <text x="68" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#92400e">Trigger: rounds_since_improvement e 2</text>
+  <text x="68" y="220" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#78350f">" unused DOCKSTRING parents</text>
+  <text x="68" y="246" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#78350f">" far from current elites</text>
+  <text x="68" y="272" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#78350f">" exclude starters + prior reseeds</text>
+  <text x="68" y="298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#78350f">" rotated by round � plateau_reseed.json</text>
+  <text x="68" y="340" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#b45309">shortlist � Planner assigns to DIVERSE / EXPLORE</text>
+
+  <!-- Arrow tool � planner -->
+  <line x1="263" y1="368" x2="263" y2="400" stroke="#b45309" stroke-width="3.5" marker-end="url(#arrGold)"/>
+
+  <!-- PLANNER -->
+  <g filter="url(#sh)">
+    <rect x="48" y="410" width="430" height="280" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  </g>
+  <text x="263" y="452" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="22" font-weight="700" fill="#1e3a8a">1. Strategy Planner</text>
+  <line x1="78" y1="470" x2="448" y2="470" stroke="#93c5fd" stroke-width="2"/>
+  <text x="78" y="510" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1e3a8a">" reads elites + scorecard</text>
+  <text x="78" y="542" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1e3a8a">" optional audited Critic notes</text>
+  <text x="78" y="574" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1e3a8a">" emits RoundSpec: 10 workers</text>
+  <text x="78" y="606" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1e3a8a">" allocates local / diverse / explore</text>
+  <rect x="98" y="630" width="330" height="40" rx="8" fill="#1d4ed8"/>
+  <text x="263" y="656" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="14" font-weight="700" fill="#fff">LOCAL workers still use run elites only</text>
+
+  <!-- Arrow planner � designer -->
+  <line x1="478" y1="550" x2="530" y2="550" stroke="#1e3a5f" stroke-width="4" marker-end="url(#arr)"/>
+
+  <!-- DESIGNER -->
+  <g filter="url(#sh)">
+    <rect x="540" y="200" width="520" height="490" rx="16" fill="#ecfdf5" stroke="#047857" stroke-width="3"/>
+  </g>
+  <text x="800" y="245" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="22" font-weight="700" fill="#065f46">2. Molecular Designer</text>
+  <text x="800" y="275" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="15" fill="#047857">10 parallel workers (concurrent)</text>
+
+  <rect x="570" y="300" width="460" height="78" rx="10" fill="#86efac" stroke="#166534" stroke-width="2"/>
+  <text x="800" y="332" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="700" fill="#14532d">LOCAL / EXPLOIT</text>
+  <text x="800" y="358" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="14" fill="#166534">SAR edits around run elites</text>
+
+  <rect x="570" y="395" width="460" height="90" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+  <text x="800" y="428" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="700" fill="#92400e">DIVERSE</text>
+  <text x="800" y="456" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="14" fill="#b45309">alt scaffolds � may use DOCKSTRING reseed parents</text>
+
+  <rect x="570" y="502" width="460" height="90" rx="10" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2.5"/>
+  <text x="800" y="535" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="700" fill="#5b21b6">EXPLORE</text>
+  <text x="800" y="563" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="14" fill="#6d28d9">broader proposals � may use DOCKSTRING reseed parents</text>
+
+  <text x="800" y="645" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="15" font-weight="600" fill="#065f46">~5 proposals / worker � batch of SMILES</text>
+
+  <!-- Arrow designer � eval -->
+  <line x1="1060" y1="445" x2="1115" y2="445" stroke="#1e3a5f" stroke-width="4" marker-end="url(#arr)"/>
+
+  <!-- CODE EVAL -->
+  <g filter="url(#sh)">
+    <rect x="1125" y="200" width="340" height="360" rx="16" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+  </g>
+  <text x="1295" y="245" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="20" font-weight="700" fill="#0f172a">3. Code evaluation</text>
+  <line x1="1155" y1="262" x2="1435" y2="262" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="1165" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#334155">1. Validate</text>
+  <text x="1165" y="335" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#334155">2. Filter</text>
+  <text x="1165" y="370" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#334155">3. ChemProp predict</text>
+  <text x="1165" y="405" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#334155">4. Select</text>
+  <text x="1165" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#c2410c">5. DOCKSTRING dock top-K</text>
+  <text x="1165" y="475" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#334155">6. Scorecard / elites archive</text>
+  <rect x="1160" y="500" width="270" height="36" rx="8" fill="#e2e8f0"/>
+  <text x="1295" y="524" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="13" font-weight="600" fill="#475569">updates rounds_since_improvement</text>
+
+  <!-- Arrow eval � critic -->
+  <line x1="1465" y1="380" x2="1520" y2="380" stroke="#1e3a5f" stroke-width="4" marker-end="url(#arr)"/>
+
+  <!-- CRITIC -->
+  <g filter="url(#sh)">
+    <rect x="1530" y="200" width="340" height="280" rx="16" fill="#ffe4e6" stroke="#be123c" stroke-width="3"/>
+  </g>
+  <text x="1700" y="250" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="22" font-weight="700" fill="#9f1239">4. Critic</text>
+  <text x="1700" y="280" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="14" fill="#be123c">(+ independent Evaluator)</text>
+  <line x1="1560" y1="298" x2="1840" y2="298" stroke="#fda4af" stroke-width="2"/>
+  <text x="1560" y="335" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#9f1239">" bounded evidence retrieval</text>
+  <text x="1560" y="368" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#9f1239">" audit gate on findings</text>
+  <rect x="1570" y="400" width="260" height="48" rx="8" fill="#be123c"/>
+  <text x="1700" y="430" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="13" font-weight="700" fill="#fff">feedback withheld if audit fails</text>
+
+  <!-- Plateau trigger from scorecard up to reseed tool -->
+  <path d="M1295,560 C1295,720 263,720 263,368" fill="none" stroke="#d97706" stroke-width="3"
+        stroke-dasharray="10 7" marker-end="url(#arrGold)"/>
+  <text x="780" y="745" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="14" font-weight="700" fill="#b45309">plateau signal � open pick_dockstring_seeds</text>
+
+  <!-- Main feedback loop -->
+  <path d="M1700,480 L1700,820 L263,820 L263,690" fill="none" stroke="#92400e" stroke-width="3.5"
+        stroke-dasharray="12 8" marker-end="url(#arrDash)"/>
+  <text x="980" y="855" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="16" font-weight="700" fill="#92400e">next round feedback: elites � scorecard � approved Critic notes only</text>
+
+  <text x="960" y="940" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="18" font-weight="700" fill="#0f172a">Code owns scoring &amp; state � agents propose / plan / interpret</text>
+  <text x="960" y="980" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="14" fill="#64748b">On plateau, Planner tool returns a DOCKSTRING parent shortlist for diverse/explore; local workers stay on run elites</text>
+  <text x="960" y="1020" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="13" fill="#94a3b8">Illustrative mix often ~50% local / 30% diverse / 20% explore; Planner adapts (e.g. more explore after plateau)</text>
+</svg>

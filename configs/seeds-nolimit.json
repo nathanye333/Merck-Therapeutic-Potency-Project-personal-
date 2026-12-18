@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "target": "F2",
+  "note": "No-limits starter portfolio: includes oversize salvage \u2264\u221214 hits plus diverse near-hits. Legacy in_limit flag is MW\u2264500/HA\u226436/rot\u22648.",
+  "created_at": "2026-10-28T19:13:42.550403+00:00",
+  "roles": {
+    "elite": [
+      {
+        "smiles": "Cc1cc2c(F)c(-c3cc(F)cc(C)c3F)cc(-c3nn4c(-c5ccc(F)cc5)nc(=O)n4s3)c2cc1C(F)(F)F",
+        "score": -14.1,
+        "score_source": "salvage_team_f2_beat_vina_hard_bfebed856988_round_017",
+        "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccccc34)sn12",
+        "role": "elite",
+        "mw": 588.508,
+        "heavy_atoms": 41,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "Cc1ccc(-c2nnc3sc(-c4cc(C5=CC=CC=CC5)cc5cc(F)c(F)c(F)c45)nn23)c(F)c1",
+        "score": -13.7,
+        "score_source": "salvage_team_f2_beat_vina_hard_11554d4b8b6c_round_027",
+        "scaffold": "C1=CC=C(c2cc(-c3nn4c(-c5ccccc5)nnc4s3)c3ccccc3c2)CC=C1",
+        "role": "elite",
+        "mw": 504.512,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "Cc1cccc(-c2cc(-c3nn4c(-c5ccc(Cl)cc5N)nnc4s3)c3cc(F)c(F)cc3c2F)c1",
+        "score": -13.7,
+        "score_source": "salvage_team_f2_beat_vina_hard_44b95aee49b7_round_026",
+        "scaffold": "c1ccc(-c2cc(-c3nn4c(-c5ccccc5)nnc4s3)c3ccccc3c2)cc1",
+        "role": "elite",
+        "mw": 521.955,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "Cc1ccc(-c2nnc3sc(-c4cc(-c5cccc(C(F)(F)F)c5)cc5cc(F)c(F)cc45)nn23)c(=O)[nH]1",
+        "score": -13.6,
+        "score_source": "salvage_team_f2_beat_vina_hard_bfebed856988_round_027",
+        "scaffold": "O=c1[nH]cccc1-c1nnc2sc(-c3cc(-c4ccccc4)cc4ccccc34)nn12",
+        "role": "elite",
+        "mw": 539.489,
+        "heavy_atoms": 38,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "CC1=CC=C(c2nnc3sc(-c4cc(C5=CC=CC=CC5)cc5cc(F)c(F)c(F)c45)nn23)C(=O)OC1",
+        "score": -13.5,
+        "score_source": "salvage_team_f2_beat_vina_hard_11554d4b8b6c_round_028",
+        "scaffold": "O=C1OCC=CC=C1c1nnc2sc(-c3cc(C4=CC=CC=CC4)cc4ccccc34)nn12",
+        "role": "elite",
+        "mw": 518.52,
+        "heavy_atoms": 37,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "CC(C)c1cc(F)cc(F)c1-c1nc2c3ccc(F)cc3nc(N3CCC(c4cccc(F)c4)CC3)n2n1",
+        "score": -13.5,
+        "score_source": "salvage_team_f2_beat_vina_hard_44b95aee49b7_round_008",
+        "scaffold": "c1ccc(-c2nc3c4ccccc4nc(N4CCC(c5ccccc5)CC4)n3n2)cc1",
+        "role": "elite",
+        "mw": 519.546,
+        "heavy_atoms": 38,
+        "rotatable_bonds": 4,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "Cc1ccc(-c2nnc3sc(-c4cc(C5=CC=CC=CC5)cc5cc(F)c(F)c(F)c45)nn23)c(=O)[nH]1",
+        "score": -13.5,
+        "score_source": "salvage_team_f2_beat_vina_hard_bfebed856988_round_025",
+        "scaffold": "O=c1[nH]cccc1-c1nnc2sc(-c3cc(C4=CC=CC=CC4)cc4ccccc34)nn12",
+        "role": "elite",
+        "mw": 503.509,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)(F)Cl)c1",
+        "score": -13.3,
+        "score_source": "salvage_team_f2_beat_vina_hard_41fc490e033e_round_002",
+        "scaffold": "c1ccc(-c2cc3cccc-3nc(OCc3cc4nc[nH]cc-4n3)c2)cc1",
+        "role": "elite",
+        "mw": 510.932,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 5,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "CC1=CC=C(c2nnc3sc(-c4cc5ccc(F)c-5nc(OCc5nc6c(N)[nH]c(N)nc-6c5O)c4)nn23)C(=O)NC1",
+        "score": -13.3,
+        "score_source": "salvage_team_f2_beat_vina_hard_bfebed856988_round_006",
+        "scaffold": "O=C1NCC=CC=C1c1nnc2sc(-c3cc4cccc-4nc(OCc4cc5nc[nH]cc-5n4)c3)nn12",
+        "role": "elite",
+        "mw": 585.585,
+        "heavy_atoms": 42,
+        "rotatable_bonds": 5,
+        "in_limit_legacy_mw500_ha36_rot8": false
+      },
+      {
+        "smiles": "Cc1cc(F)cc(-c2cc3ccc(C)cc3c(-c3nn4c(-c5ccc(F)cc5)nc(=O)n4o3)c2C)c1",
+        "score": -13.9,
+        "score_source": "salvage_team_f2_enum_hit_v1_982e57eedda3_round_007",
+        "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccccc34)on12",
+        "role": "elite",
+        "mw": 482.49,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": true
+      },
+      {
+        "smiles": "Cc1cc(C(F)(F)F)cc(-c2cc3cc(C)c(C)c-3nc(Oc3nc4c(N)nc(N)nc4o3)c2)c1C",
+        "score": -13.6,
+        "score_source": "salvage_team_f2_enum_hit_v1_982e57eedda3_round_004",
+        "scaffold": "c1ccc(-c2cc3cccc-3nc(Oc3nc4cncnc4o3)c2)cc1",
+        "role": "elite",
+        "mw": 494.477,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": true
+      },
+      {
+        "smiles": "Cc1c(C2=CC=CC=CC2)cc2cc(F)c(F)cc2c1C(=O)NC(=O)c1cccc(C(=N)N)c1F",
+        "score": -13.5,
+        "score_source": "salvage_team_f2_scaffold_escape_v1_d9e814097dc4_round_001",
+        "scaffold": "O=C(NC(=O)c1cc(C2=CC=CC=CC2)cc2ccccc12)c1ccccc1",
+        "role": "elite",
+        "mw": 475.47,
+        "heavy_atoms": 35,
+        "rotatable_bonds": 4,
+        "in_limit_legacy_mw500_ha36_rot8": true
+      }
+    ],
+    "diverse": [
+      {
+        "smiles": "Cc1cc(C)c(F)c(-c2cc3c(c(-c4nn5c(-c6ccc(F)cc6F)nnc5s4)c2C)CC=C3)c1",
+        "score": -12.9,
+        "score_source": "live_run_team_f2_enum_hit_v1_982e57eedda3_round_032",
+        "scaffold": "C1=Cc2cc(-c3ccccc3)cc(-c3nn4c(-c5ccccc5)nnc4s3)c2C1",
+        "role": "diverse",
+        "mw": 488.538,
+        "heavy_atoms": 35,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": null
+      },
+      {
+        "smiles": "Cc1ccc(S(=O)(=O)n2ccc(-c3cc(C4=CC=CC=CC4)cc4cc(F)c(F)cc34)n2)cc1",
+        "score": -12.8,
+        "score_source": "live_run_team_f2_beat_vina_brics_69a3509e508f_round_027",
+        "scaffold": "O=S(=O)(c1ccccc1)n1ccc(-c2cc(C3=CC=CC=CC3)cc3ccccc23)n1",
+        "role": "diverse",
+        "mw": 474.532,
+        "heavy_atoms": 34,
+        "rotatable_bonds": 4,
+        "in_limit_legacy_mw500_ha36_rot8": null
+      },
+      {
+        "smiles": "Nc1nc2cc(C(=O)OC(=O)c3cc(C4=CC=CC=CC4)cc4cc(F)c(F)cc34)nc-2c(N)[nH]1",
+        "score": -12.8,
+        "score_source": "live_run_team_f2_beat_vina_brics_69a3509e508f_round_020",
+        "scaffold": "O=C(OC(=O)c1cc(C2=CC=CC=CC2)cc2ccccc12)c1cc2nc[nH]cc-2n1",
+        "role": "diverse",
+        "mw": 473.439,
+        "heavy_atoms": 35,
+        "rotatable_bonds": 3,
+        "in_limit_legacy_mw500_ha36_rot8": null
+      }
+    ]
+  },
+  "parameters": {
+    "n_elite": 12,
+    "n_diverse": 3,
+    "accept": "nolimit_mw0_2000_ha150_rot50",
+    "limits": {
+      "min_mw": 0.0,
+      "max_mw": 2000.0,
+      "max_heavy_atoms": 150,
+      "max_rotatable_bonds": 50
+    }
+  }
+}

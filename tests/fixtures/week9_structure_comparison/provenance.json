@@ -1,0 +1,34 @@
+{
+  "R2_request.json": {
+    "source": "deliverables/after/R2_request.json",
+    "sha256": "4a2ee5ac444ae26154e2aba869104e7b4647b0791c4a47f358a61d5e0dbaf040"
+  },
+  "R2_historical_request.json": {
+    "source": "sources/archive/Week8_Integrated_Research/evidence/memory/live_run/round_002/planner_request.json",
+    "sha256": "04fa15e0e2fc9d3691f0e7e6d704eef72286ed418d439fa1a40e37c21e0c19d4"
+  },
+  "R2_historical_response.json": {
+    "source": "sources/archive/Week8_Integrated_Research/evidence/memory/live_run/round_002/planning/attempt_01/response.json",
+    "sha256": "be53455cf2d123ec4de9214703befd499e263b73001d2ae63bcce1705a11e641"
+  },
+  "R2_historical_plan.json": {
+    "source": "sources/archive/Week8_Integrated_Research/evidence/memory/live_run/round_002/round_spec.json",
+    "sha256": "27a6ef06866d9fa45573001dbfaaad6c9fd48c343544826e89ea8d7c8dfa8388"
+  },
+  "R3_request.json": {
+    "source": "deliverables/after/R3_request.json",
+    "sha256": "675957544abf5e2e7e3cfeb04cee0974aa414475609f4a57e7322c3aac787900"
+  },
+  "R3_historical_request.json": {
+    "source": "sources/archive/Week8_Integrated_Research/evidence/memory/live_run/round_003/planner_request.json",
+    "sha256": "91d9566d349ac3ffaba89654198d50e8612808c2ea0d6fc3a2fdf4ee700a3366"
+  },
+  "R3_historical_response.json": {
+    "source": "sources/archive/Week8_Integrated_Research/evidence/memory/live_run/round_003/planning/attempt_02/response.json",
+    "sha256": "670572b3c2e8b2a938b402c478cc13ede78935c4517f07312cf98f24bc63c937"
+  },
+  "R3_historical_plan.json": {
+    "source": "sources/archive/Week8_Integrated_Research/evidence/memory/live_run/round_003/round_spec.json",
+    "sha256": "9487399316b6e0d98ad2e44cb4b56eaedc5638c4bf8235a48efb9c39b2407e41"
+  }
+}

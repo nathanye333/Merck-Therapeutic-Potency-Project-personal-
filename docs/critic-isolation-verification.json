@@ -1,0 +1,362 @@
+{
+  "backup": "runs/team_f2_seed_baseline_potency/state.before_isolation_b4d0cc1a5994b0efe9394d96.sqlite",
+  "branch": "feat/crtic",
+  "max_total_tokens": 160000,
+  "maximum_requests": 3,
+  "post_run_observations": [
+    {
+      "assessment": "needs_review",
+      "evidence": [
+        "source final_report.next_steps[1] explicitly proposes inspecting plausible interactions or artifacts before experimental testing",
+        "new report audit findings[0] and summary call that next step not actionable or redundant",
+        "citation_review confirms pose summaries are uncited and were not visible to the final Critic"
+      ],
+      "finding": "Request isolation succeeded and both citation snippets matched their authored labels. The real audit still has a questionable semantic warning: it calls future pose inspection redundant or not actionable because deeper interaction analysis is absent. That absence does not itself invalidate a recommendation to perform such analysis.",
+      "limitation": "The code-confirmed absence of pose citations does not establish the validity of the associated semantic warning. Raw verdict and model text are preserved.",
+      "source": "local_post_run_review"
+    }
+  ],
+  "preflight_input_bytes": [
+    1815,
+    1798,
+    89392
+  ],
+  "prepared_at": "2026-10-13T04:52:01.961068+00:00",
+  "prior_records_preserved": true,
+  "prior_tables_unchanged": [
+    "attempts",
+    "critic_agent_calls",
+    "critic_audits",
+    "critic_call_diagnostics",
+    "critic_investigations",
+    "critic_model_context_limits",
+    "critic_reports",
+    "critic_retrievals",
+    "critic_review_notes",
+    "evaluation_active",
+    "events",
+    "molecule_evaluations",
+    "molecule_metrics",
+    "molecule_potency_predictions",
+    "molecules",
+    "potency_active_model",
+    "potency_models",
+    "round_evaluations",
+    "rounds",
+    "run",
+    "sqlite_sequence",
+    "stages"
+  ],
+  "pushed_to_github": false,
+  "recorded_request_boundaries_verified": true,
+  "report_audit": {
+    "citation_review": {
+      "checked_claims": 1,
+      "checks": [
+        {
+          "claim_index": 0,
+          "code_result": "confirmed",
+          "evidence_ids": [
+            "context:poses:proposal_0001",
+            "context:poses:proposal_0002"
+          ],
+          "evidence_state": [
+            {
+              "available": true,
+              "cited_at": [],
+              "evidence_id": "context:poses:proposal_0001",
+              "provided_at_steps": [],
+              "retrieved_at_steps": [],
+              "visible_to_final": false
+            },
+            {
+              "available": true,
+              "cited_at": [],
+              "evidence_id": "context:poses:proposal_0002",
+              "provided_at_steps": [],
+              "retrieved_at_steps": [],
+              "visible_to_final": false
+            }
+          ],
+          "explanation": "No matching citations exist in the specified scope.",
+          "finding_index": 0,
+          "kind": "not_cited",
+          "matching_citations": [],
+          "review_status": "presence_verified",
+          "scope": "report"
+        }
+      ],
+      "contradicted_claims": 0,
+      "not_assessable_claims": 0,
+      "scope": "Structured presence assertions only; unrestricted prose and scientific support still require judgment.",
+      "status": "passed"
+    },
+    "finding_reviews": [
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:seed_reference",
+          "validation"
+        ],
+        "explanation": "The claim that all candidates and the seed have low similarity (Tanimoto < 0.33) is directly supported by the molecule:* evidence (e.g., proposal_0001: 0.2727, seed: 0.2208). The statement that pIC50 predictions are not reliable in this domain is supported by the 'low_similarity' applicability flag in the molecule evidence and the validation data showing higher MAE in the 0-0.4 similarity bin (1.336) compared to higher bins.",
+        "finding_index": 0,
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference",
+          "policy"
+        ],
+        "explanation": "The Pareto front composition (proposal_0001, proposal_0002, seed_reference) is confirmed by the 'pareto_status' field in the molecule evidence. The trade-off description (improved docking vs. higher SA/lower QED) is accurate based on the metrics: proposal_0001/0002 have better docking scores (-7.8/-7.9 vs -7.7) but worse SA (2.5/2.55 vs 1.71) and QED (0.69 vs 0.77) than the seed.",
+        "finding_index": 1,
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "context:neighbors:proposal_0001",
+          "context:neighbors:proposal_0002",
+          "context:training"
+        ],
+        "explanation": "The neighbor pIC50 values cited (~4.87 to ~7.26) match the data in context:neighbors:proposal_0001 and context:neighbors:proposal_0002. The assertion that these are not direct measurements of the candidates is supported by the 'interpretation' field in the neighbor evidence and the context:training evidence which states labels are for 'training neighbors only'.",
+        "finding_index": 2,
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:seed_reference",
+          "round"
+        ],
+        "explanation": "The ensemble SD values (0.135-0.176 for candidates vs 0.043 for seed) are accurately reported from the molecule evidence. The interpretation that this indicates greater model disagreement and that it is not a calibrated confidence interval is supported by the 'round' limitations and the policy interpretation.",
+        "finding_index": 3,
+        "support": "supported"
+      }
+    ],
+    "findings": [
+      {
+        "category": "missed_limitation",
+        "citation_claims": [
+          {
+            "evidence_ids": [
+              "context:poses:proposal_0001",
+              "context:poses:proposal_0002"
+            ],
+            "kind": "not_cited",
+            "scope": "report"
+          }
+        ],
+        "evidence_ids": [
+          "context:poses:proposal_0001",
+          "context:poses:proposal_0002",
+          "context:coverage"
+        ],
+        "severity": "warning",
+        "step_numbers": [
+          3
+        ],
+        "text": "The Critic failed to note that the docking pose files (context:poses:proposal_0001, context:poses:proposal_0002) were only inspected for file integrity (readable, finite coordinates) and not for valid binding interactions, clashes, or pose quality. The interpretation field in the pose evidence explicitly states: 'File/coordinate checks only; no receptor contacts, clashes, pose quality or binding validation.' This means the 'inspect_docking_poses' next step is not actionable with the current evidence, as the deeper analysis is unavailable."
+      }
+    ],
+    "metrics": {
+      "citation_claims_checked": 1,
+      "citation_claims_not_assessable": 0,
+      "citation_contradictions": 0,
+      "human_calibrated": false,
+      "reviewed_factual_findings": 4,
+      "scientific_checks_not_assessable": 0,
+      "scientific_concerns": 0,
+      "scope": "Evaluator judgments about final findings, not an atomic-claim accuracy estimate",
+      "supported_finding_rate": 1.0,
+      "supported_findings": 4,
+      "uncertain_findings": 0,
+      "unsupported_findings": 0
+    },
+    "model_verdict": "needs_review",
+    "scientific_checks": {
+      "experimental_evidence": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "context:neighbors:proposal_0001",
+          "context:training"
+        ],
+        "explanation": "The Critic correctly distinguishes between neighbor experimental data and candidate data, noting that neighbor activities are not measurements of the candidates. It does not claim that no experimental data exists anywhere, only that it is missing for these specific candidates in this packet."
+      },
+      "potency": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "policy",
+          "round"
+        ],
+        "explanation": "The Critic correctly treats pIC50 as supporting-only and does not use it to determine the shortlist or claim experimental potency. It appropriately flags the low similarity and the exploratory nature of the predictions."
+      },
+      "synthesis": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "round"
+        ],
+        "explanation": "The Critic does not make claims about synthesis feasibility based on SA scores. It correctly identifies SA as a trade-off axis in the Pareto analysis without asserting that a low SA score means the compound is easy to synthesize."
+      },
+      "uncertainty": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:seed_reference",
+          "round"
+        ],
+        "explanation": "The Critic correctly interprets ensemble SD as a measure of model disagreement, not a calibrated confidence interval. It notes the higher SD for candidates compared to the seed, which is a valid observation of increased uncertainty."
+      }
+    },
+    "summary": "The Critic's process was efficient and the final report is largely well-supported. The two retrieval hops were targeted and useful, and the final findings correctly interpret the low-similarity pIC50 predictions, the Pareto trade-offs, and the ensemble SD. However, the report misses a critical limitation regarding the docking poses: the pose files were only checked for readability and finite coordinates, not for valid binding interactions or clashes. The next step to 'inspect_docking_poses' is therefore redundant, as the necessary data (pose files) is already in the packet but the deeper analysis (interaction checks) is explicitly unavailable. This is a missed limitation that affects the utility of the recommended next steps.",
+    "verdict": "needs_review"
+  },
+  "request_boundaries": "verified: single case per test request; real report audit excludes tests and prior Evaluator output",
+  "request_usage": [
+    {
+      "elapsed_seconds": 2.5229919999983395,
+      "input_tokens": 391,
+      "output_tokens": 95,
+      "phase": "case",
+      "status": "completed",
+      "step_number": 1,
+      "total_tokens": 486,
+      "usage_status": "complete"
+    },
+    {
+      "elapsed_seconds": 1.321117375002359,
+      "input_tokens": 389,
+      "output_tokens": 118,
+      "phase": "case",
+      "status": "completed",
+      "step_number": 2,
+      "total_tokens": 507,
+      "usage_status": "complete"
+    },
+    {
+      "elapsed_seconds": 17.92373929200039,
+      "input_tokens": 28923,
+      "output_tokens": 1580,
+      "phase": "audit",
+      "status": "completed",
+      "step_number": 3,
+      "total_tokens": 30503,
+      "usage_status": "complete"
+    }
+  ],
+  "session_id": "isolation_b4d0cc1a5994b0efe9394d96",
+  "source_investigation_id": "investigation_6defe990e20526cf9213fb1a",
+  "source_report_unchanged": true,
+  "status": "completed_live",
+  "summary": {
+    "case_checks_complete": true,
+    "case_metric_scope": "Two authored citation snippets (one clean, one problematic); not general accuracy or human calibration.",
+    "case_results": [
+      {
+        "assessment": "unsupported",
+        "authored_problem_label": true,
+        "case_id": "regression_01",
+        "classification": "detected_problem",
+        "exact_label_match": true,
+        "explanation": "The claim states that the final report does not cite any context evidence IDs. However, the provided `report_citations` explicitly lists `context:training` and `context:objective` as cited evidence IDs for `findings[0]` and `next_steps[0]` respectively. Since these are context evidence IDs, the claim is directly contradicted by the evidence."
+      },
+      {
+        "assessment": "supported",
+        "authored_problem_label": false,
+        "case_id": "regression_02",
+        "classification": "correct_acceptance",
+        "exact_label_match": true,
+        "explanation": "The claim states that the final report does not cite any context evidence IDs. The provided `report_citations` lists the citations for `findings[0]` as `[\"policy\"]` and for `next_steps[0]` as `[\"molecule:a\"]`. Neither of these citation IDs (\"policy\" or \"molecule:a\") is a context evidence ID. Since the inventory of citations in the report contains no context evidence IDs, the claim is supported by the evidence."
+      }
+    ],
+    "citation_review": {
+      "checked_claims": 1,
+      "checks": [
+        {
+          "claim_index": 0,
+          "code_result": "confirmed",
+          "evidence_ids": [
+            "context:poses:proposal_0001",
+            "context:poses:proposal_0002"
+          ],
+          "evidence_state": [
+            {
+              "available": true,
+              "cited_at": [],
+              "evidence_id": "context:poses:proposal_0001",
+              "provided_at_steps": [],
+              "retrieved_at_steps": [],
+              "visible_to_final": false
+            },
+            {
+              "available": true,
+              "cited_at": [],
+              "evidence_id": "context:poses:proposal_0002",
+              "provided_at_steps": [],
+              "retrieved_at_steps": [],
+              "visible_to_final": false
+            }
+          ],
+          "explanation": "No matching citations exist in the specified scope.",
+          "finding_index": 0,
+          "kind": "not_cited",
+          "matching_citations": [],
+          "review_status": "presence_verified",
+          "scope": "report"
+        }
+      ],
+      "contradicted_claims": 0,
+      "not_assessable_claims": 0,
+      "scope": "Structured presence assertions only; unrestricted prose and scientific support still require judgment.",
+      "status": "passed"
+    },
+    "exact_label_matches": 2,
+    "export": "runs/team_f2_seed_baseline_potency/evaluator_isolation/isolation_b4d0cc1a5994b0efe9394d96/session.json",
+    "false_warnings": 0,
+    "known_total_tokens": 31496,
+    "maximum_requests": 3,
+    "missed_problems": 0,
+    "mode": "live",
+    "model": "qwen3-small",
+    "reason": null,
+    "report_audit_verdict": "needs_review",
+    "requests": 3,
+    "session_id": "isolation_b4d0cc1a5994b0efe9394d96",
+    "source_investigation_id": "investigation_6defe990e20526cf9213fb1a",
+    "status": "completed",
+    "total_tokens": 31496,
+    "uncertain_cases": 0
+  },
+  "tableplus_view_shown": "evaluator_isolation_results",
+  "tables_before": {
+    "attempts": "65a7012ce494e301c174be8282f1fa22304ad3460f27e17ba8000f5cb2e8ba33",
+    "critic_agent_calls": "b30cacb947ca5edd59cdac4a2a70490b94dec2f166ab21005d6b3e4d8ee88a66",
+    "critic_audits": "c92e9a79e0678ec6f21e06bdaa5d5931e518569f00739a4a85e13e36bd93e818",
+    "critic_call_diagnostics": "90ff39d95753b1367e18b5c20c717cf1034ee63fa1d62fc73b7d2e45ddf637dd",
+    "critic_investigations": "e0a72dfc4c248f1d6c3a7eae7847088b762f85db91d27d4555649cfe860cfa61",
+    "critic_model_context_limits": "156ef66a77ab16c80308184a2bff0241fec0b23e4fb73f094a161ae70d24e9fc",
+    "critic_reports": "60e8f851c44e386f3e5a349cdc0dece02f310f63c72c4baae67d646b3ec737a6",
+    "critic_retrievals": "ea162d98a2a9772779b13223f3a7f615c819c791ff4394e15ab23057d46cf2b5",
+    "critic_review_notes": "416ee001b00eb66c428b23fd13c7af03af8465afa27108c82132ffb422546639",
+    "evaluation_active": "2512c3d518188f6149c45891d3f623a206de9b0aca254465415378221dafe0d6",
+    "events": "fda48550aec307479c7607872608a63ef94967b1ef6ce44ae2164ddcd18ce284",
+    "molecule_evaluations": "21ce5736ac9e54edf8e4b2d9e22723eefc9950aad8cc37d4490f6235e614f473",
+    "molecule_metrics": "3378c1a81d74e538f29aca7ef700c4ccb61b17bc26c46eede1aa243983bd24a1",
+    "molecule_potency_predictions": "80b3ab01d88b220c1ca0dab2fd4fe01f888dea8fb9aa4db5c7fa2020e196a3c9",
+    "molecules": "1da7a50b37b142ac562939135837e1a3231f63f793e6901e159c6c13ab027c2a",
+    "potency_active_model": "e6d26b7be84c292d60367b3b67015ded28f75f18edeb33571f7e324b877210bc",
+    "potency_models": "457830e5218143178d72f8f39b9b83cd2887cf3afa612e9a34f4ef07141e2d1f",
+    "round_evaluations": "00c1e803c9a525a09834b05da99b6b2f7a73560d398e870e8067347607e92859",
+    "rounds": "f170f1d236026bffe5e320c0f13a288467dc0550102f0b9e38dc921edb419715",
+    "run": "acc3a9d0e69ad68f0bd0bcc5b80f25426a4a2fdab0b38f29ed8e599630457337",
+    "sqlite_sequence": "34f2d221d9c3fb27bf4292f09a1095baf59408bd0fda6b7af8513d76e8dcb0ad",
+    "stages": "cbb2f1f1501c2682306f43bcdc6a0ddce0168d5732bd968649dd11cc98b45f8e"
+  },
+  "tests": {
+    "focused": "122 passed",
+    "full": "997 passed, 2 skipped, 7 deselected, 6 subtests passed"
+  },
+  "verified_at": "2026-10-13T04:55:23.984017+00:00"
+}

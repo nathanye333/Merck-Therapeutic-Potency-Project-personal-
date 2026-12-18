@@ -1,0 +1,118 @@
+{
+  "branch": "feat/crtic",
+  "github_push_performed": false,
+  "model_id": "f2_pic50_a893ffa8d8d325c28d8a",
+  "curated_structures": 707,
+  "split_sizes": {
+    "publication": {
+      "test": 106,
+      "train": 495,
+      "validation": 106
+    },
+    "scaffold": {
+      "test": 106,
+      "train": 495,
+      "validation": 106
+    }
+  },
+  "training_members": [
+    {
+      "epochs": 30,
+      "file": "finetuned_17.pt",
+      "frozen_encoder": false,
+      "seed": 17,
+      "sha256": "3f3b144171bf3dc37fe24a7dbb6ce595439711bebadc68aca3fb6f020b9b9224",
+      "validation_mae": 0.7338447166752646
+    },
+    {
+      "epochs": 18,
+      "file": "ensemble_29.pt",
+      "frozen_encoder": false,
+      "seed": 29,
+      "sha256": "875af4f5fc4cb2158e8ec84df6a4ddf5c31d5881d9e0518737665f86bbbb0f3b",
+      "validation_mae": 0.7685638947195357
+    },
+    {
+      "epochs": 28,
+      "file": "ensemble_43.pt",
+      "frozen_encoder": false,
+      "seed": 43,
+      "sha256": "5aa28b7206aa0b34a4460ec731f287326e6a27ca15414844190dc6cc268f290b",
+      "validation_mae": 0.7310561072013917
+    }
+  ],
+  "scaffold_test": {
+    "chemeleon_ensemble": {
+      "mae": 0.8488532953561181,
+      "n": 106,
+      "rmse": 1.0845638442164744,
+      "spearman": 0.662615789609554
+    },
+    "mean": {
+      "mae": 1.2788356293497725,
+      "n": 106,
+      "rmse": 1.4757810983933433,
+      "spearman": null
+    },
+    "nearest_neighbor": {
+      "mae": 0.9118812731496715,
+      "n": 106,
+      "rmse": 1.2565096268181415,
+      "spearman": 0.6614293875963114
+    },
+    "random_forest": {
+      "mae": 0.8114826236203545,
+      "n": 106,
+      "rmse": 1.0120155170428464,
+      "spearman": 0.6956022287796264
+    }
+  },
+  "publication_test": {
+    "chemeleon_frozen_single": {
+      "mae": 1.082083598434339,
+      "n": 106,
+      "rmse": 1.3402825501546525,
+      "spearman": -0.06771436952215781
+    },
+    "mean": {
+      "mae": 1.3772018872299363,
+      "n": 106,
+      "rmse": 1.5466555290615251,
+      "spearman": null
+    },
+    "nearest_neighbor": {
+      "mae": 1.3281296166449246,
+      "n": 106,
+      "rmse": 1.6218075188516616,
+      "spearman": 0.12654809336831724
+    },
+    "random_forest": {
+      "mae": 0.9401692997395138,
+      "n": 106,
+      "rmse": 1.1679082129001932,
+      "spearman": -0.089666813903248
+    }
+  },
+  "deployment_status": "research_only",
+  "current_molecules_all_low_similarity": true,
+  "regular_tests": {
+    "passed": 841,
+    "skipped": 2,
+    "deselected": 7,
+    "subtests_passed": 6
+  },
+  "native_potency_tests_passed": 1,
+  "cache_replay_computed": 0,
+  "potency_exports_byte_identical_after_replay": true,
+  "original_tables_preserved": 7,
+  "original_files_preserved": 13,
+  "sqlite_integrity": "ok",
+  "tableplus_refreshed_and_verified": true,
+  "versions": {
+    "chemprop": "2.3.1",
+    "numpy": "2.5.3",
+    "rdkit": "2026.3.6",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1"
+  }
+}

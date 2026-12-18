@@ -1,0 +1,190 @@
+{
+  "mode": "team",
+  "round": {
+    "run_id": "team_f2_le155_tools",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 200,
+    "docking_budget": 16,
+    "docking_batch_size": 16,
+    "seed": 974528263,
+    "seeds_file": "seeds-le155-hit.json",
+    "dock_seed_baseline": true,
+    "docking_budget_scope": "round"
+  },
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 200,
+    "max_mw": 500,
+    "max_heavy_atoms": 36,
+    "max_rotatable_bonds": 8
+  },
+  "generation": {
+    "model": "qwen3-small",
+    "search_mode": "diverse",
+    "max_attempts": 2,
+    "max_output_tokens": 6000,
+    "temperature": 0.75
+  },
+  "scoring": {
+    "model_path": "../models/chemprop_f2_full_cluster.ckpt",
+    "metadata_path": "../models/chemprop_f2_metadata.json",
+    "prediction_column": "F2",
+    "timeout_seconds": 300
+  },
+  "docking": {
+    "pH": 7.4,
+    "num_cpus": 1,
+    "timeout_seconds": 300,
+    "max_workers": 12,
+    "seed": 974528263
+  },
+  "selection": {
+    "weights": {
+      "potency": 0.35,
+      "diversity": 0.45,
+      "novelty": 0.2
+    },
+    "max_similarity": 0.9,
+    "max_per_scaffold": 2,
+    "scaffold_cap_modes": [
+      "explore"
+    ],
+    "mode_allocation": {
+      "local": 0.8,
+      "explore": 0.2
+    },
+    "exclude_reference_members": true,
+    "require_dockable": true,
+    "check_embedding": true
+  },
+  "dockstring_dataset": {
+    "path": "../data/dockstring-dataset.tsv",
+    "cluster_split_path": "../data/cluster_split.tsv",
+    "basin_index_path": "../data/f2_cluster_basins.jsonl",
+    "use_as_reference": true,
+    "reference_top_n": 20000
+  },
+  "analysis": {
+    "elite_size": 10,
+    "niche_similarity": 0.55,
+    "elite_max_per_scaffold": 1,
+    "elite_dataset_top_fraction": 0.01,
+    "success_score_threshold": -9.4,
+    "require_parent_improvement": false,
+    "require_novel": true,
+    "improvement_epsilon": 0.0,
+    "seed_scores_file": "seeds-le155-hit.json"
+  },
+  "potency": {
+    "model_dir": "../models/f2_pic50/experiment_v1"
+  },
+  "evaluation": {
+    "method": "exploratory_pareto",
+    "critic_interval": 5,
+    "critic_scorecard": {
+      "scorecard": "highlight",
+      "worst_k": 3,
+      "failed_k": 3,
+      "negative_vs_seed_k": 2
+    },
+    "context": {
+      "history_rounds": 2,
+      "neighbors_per_molecule": 3,
+      "max_chars": 40000,
+      "dataset_dir": "../models/f2_pic50/dataset_v1",
+      "documents": [
+        "../docs/critic-project-context.md"
+      ],
+      "assay_snapshot_dir": "../models/f2_pic50_data_audit"
+    },
+    "critic": {
+      "model": "qwen3-small",
+      "repair_model": "qwen3-small",
+      "max_attempts": 2,
+      "enable_thinking": true,
+      "reasoning_effort": "medium",
+      "max_output_tokens": 6000
+    },
+    "investigation": {
+      "max_hops": 1,
+      "max_total_tokens": 800000,
+      "max_hop_output_tokens": 2000,
+      "max_input_bytes": 100000,
+      "max_audit_input_bytes": 150000,
+      "critic_timeout_seconds": 600,
+      "audit_timeout_seconds": 600,
+      "auditor": {
+        "model": "qwen3-small",
+        "repair_model": "qwen3-small",
+        "max_attempts": 2,
+        "enable_thinking": false,
+        "reasoning_effort": "low",
+        "max_output_tokens": 6000
+      }
+    }
+  },
+  "planner": {
+    "enabled": true,
+    "model": "qwen3-small",
+    "reasoning_effort": "low",
+    "enable_thinking": false,
+    "max_attempts": 2,
+    "use_llm": true,
+    "max_rounds": 100,
+    "soft_threshold": -15.5,
+    "use_previous_critic": true,
+    "plateau_reseed": false,
+    "plateau_reseed_n": 4,
+    "plateau_reseed_max_similarity": 0.3,
+    "cluster_basin_reseed": false,
+    "max_tool_fraction": 0.9,
+    "crossover_enabled": true,
+    "crossover_n": 12,
+    "crossover_on_plateau_only": false,
+    "brics_replace_enabled": true,
+    "brics_replace_n": 20,
+    "mmp_edits_enabled": true,
+    "mmp_edits_n": 40,
+    "scaffold_hop_enabled": true,
+    "scaffold_hop_n": 12,
+    "pose_filter_enabled": false,
+    "rxn_explore_enabled": true,
+    "rxn_explore_n": 20,
+    "ga_mutate_enabled": true,
+    "ga_mutate_n": 40,
+    "niche_local_patience": 8,
+    "niche_max_similarity_to_leader": 0.6,
+    "max_locals_on_leader_scaffold": 8,
+    "objective": "strong_diverse_lineages",
+    "pose_reports": {
+      "enabled": true,
+      "max_chars": 600,
+      "include_parent_delta": true
+    },
+    "use_experiment_memory": true,
+    "backtrack_archive": true,
+    "backtrack_score_threshold": -12.8,
+    "backtrack_max_similarity": 0.55,
+    "backtrack_max_size": 32,
+    "backtrack_max_per_scaffold": 1,
+    "backtrack_prefer_on_plateau": true,
+    "backtrack_max_fraction": 0.35,
+    "global_backtrack": false,
+    "global_backtrack_path": "../data/f2_inlimit_near_hits_backtrack.json",
+    "global_backtrack_max_size": 96,
+    "campaign_mode_enabled": true,
+    "campaign_best_offset": 0.8,
+    "campaign_min_rsi": 2,
+    "campaign_enum_grow_me_dock_slots": 12,
+    "enum_edits_enabled": true,
+    "enum_edits_n": 80,
+    "enum_edits_on_plateau_only": false,
+    "enum_shrink_enabled": true,
+    "enum_grow_enabled": true,
+    "enum_grow_me_dock_slots": 12,
+    "objective_prompt": "In-limit HIT exploit @974528263 (MW\u2264500/HA\u226436/rot\u22648). Lead HIT_le151 Vina \u221215.1. Goal \u2264\u221215.5. Heavy tool spray (enum/MMP/GA/BRICS/rxn) on THIS Murcko; local SAR secondary. EXPLOIT \u2014 minimal escape. Potency first.",
+    "n_workers": 8,
+    "n_per_worker": 5
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "backup": "runs/team_f2_seed_baseline_potency/state.before_investigation.sqlite",
+  "branch": "feat/crtic",
+  "db_integrity": "ok",
+  "live_trial": {
+    "corrected_trial_result": "Two completed retrievals; final Critic rejected because it added seed_reference to candidate reviews. Independent Evaluator completed and assessed the process as incomplete.",
+    "final_local_fix": "Outbound final schema now enumerates candidate row IDs and sets exact candidate count; prompt explicitly excludes the seed. Regression tested; no additional live calls made after the six-call trial budget was exhausted.",
+    "human_calibrated": false,
+    "initial_failure": "Finalize had a non-null round selector; audit cited an unknown trace alias. Both responses were rejected and preserved.",
+    "requests": 6,
+    "runs": [
+      {
+        "audit_status": "incomplete",
+        "created_at": "2026-10-13T03:23:35.559407+00:00",
+        "critic_calls": 1,
+        "evaluation_id": "evaluation_f5c4431fcc038826444b8a50",
+        "evaluator_assessment": "incomplete",
+        "evaluator_calls": 1,
+        "execution_checks": "failed",
+        "investigation_id": "investigation_ce832d5022f666499f281060",
+        "known_total_tokens": 24808,
+        "mode": "live",
+        "retrieval_hops": 0,
+        "round_id": 1,
+        "status": "incomplete",
+        "stop_reason": "invalid_response",
+        "total_tokens": 24808
+      },
+      {
+        "audit_status": "completed",
+        "created_at": "2026-10-13T03:29:50.036672+00:00",
+        "critic_calls": 3,
+        "evaluation_id": "evaluation_f5c4431fcc038826444b8a50",
+        "evaluator_assessment": "incomplete",
+        "evaluator_calls": 1,
+        "execution_checks": "failed",
+        "investigation_id": "investigation_95c19b34df4fc7f37d595c15",
+        "known_total_tokens": 47457,
+        "mode": "live",
+        "retrieval_hops": 2,
+        "round_id": 1,
+        "status": "incomplete",
+        "stop_reason": "invalid_response",
+        "total_tokens": 47457
+      }
+    ],
+    "scientific_tables_unchanged": {
+      "attempts": true,
+      "events": true,
+      "molecule_metrics": true,
+      "molecule_potency_predictions": true,
+      "molecules": true,
+      "potency_active_model": true,
+      "potency_models": true,
+      "rounds": true,
+      "run": true,
+      "stages": true
+    },
+    "token_usage": [
+      {
+        "input_context_pct": 0.5682,
+        "input_tokens": 5682,
+        "investigation_id": "investigation_95c19b34df4fc7f37d595c15",
+        "output_tokens": 92,
+        "role": "critic",
+        "step_number": 1,
+        "total_tokens": 5774
+      },
+      {
+        "input_context_pct": 0.6992,
+        "input_tokens": 6992,
+        "investigation_id": "investigation_95c19b34df4fc7f37d595c15",
+        "output_tokens": 85,
+        "role": "critic",
+        "step_number": 2,
+        "total_tokens": 7077
+      },
+      {
+        "input_context_pct": 0.779,
+        "input_tokens": 7790,
+        "investigation_id": "investigation_95c19b34df4fc7f37d595c15",
+        "output_tokens": 1583,
+        "role": "critic",
+        "step_number": 3,
+        "total_tokens": 9373
+      },
+      {
+        "input_context_pct": 2.4643,
+        "input_tokens": 24643,
+        "investigation_id": "investigation_95c19b34df4fc7f37d595c15",
+        "output_tokens": 590,
+        "role": "evaluator",
+        "step_number": 4,
+        "total_tokens": 25233
+      },
+      {
+        "input_context_pct": 0.5576,
+        "input_tokens": 5576,
+        "investigation_id": "investigation_ce832d5022f666499f281060",
+        "output_tokens": 416,
+        "role": "critic",
+        "step_number": 1,
+        "total_tokens": 5992
+      },
+      {
+        "input_context_pct": 1.839,
+        "input_tokens": 18390,
+        "investigation_id": "investigation_ce832d5022f666499f281060",
+        "output_tokens": 426,
+        "role": "evaluator",
+        "step_number": 2,
+        "total_tokens": 18816
+      }
+    ],
+    "total_tokens": 72265
+  },
+  "offline_replay": {
+    "automatic_checks": {
+      "checked": [
+        "structured_citations_and_visibility",
+        "tool_arguments",
+        "numeric_snapshot_and_deltas",
+        "pareto_recommendations",
+        "budgets",
+        "completion"
+      ],
+      "critic_calls": 5,
+      "empty_retrievals": 0,
+      "execution_status": "passed",
+      "failures": [],
+      "incomplete_reasons": [],
+      "limitation": "Code checks structured data; prose support is judged separately by the Evaluator.",
+      "no_new_evidence_retrievals": 0,
+      "retrieval_hops": 4
+    },
+    "mode": "scripted_fixture_on_copy_of_saved_run",
+    "not_human_calibration": true,
+    "request_input_bytes": [
+      15177,
+      18161,
+      21070,
+      22769,
+      25787,
+      77049
+    ],
+    "requests": 6,
+    "science_unchanged": true
+  },
+  "scientific_table_sha256_before": {
+    "attempts": "4d7f6a0dccdfd79c3c75281e750c58c48071b6b81f95b592fdd2f29a13fb9665",
+    "events": "fda48550aec307479c7607872608a63ef94967b1ef6ce44ae2164ddcd18ce284",
+    "molecule_metrics": "3378c1a81d74e538f29aca7ef700c4ccb61b17bc26c46eede1aa243983bd24a1",
+    "molecule_potency_predictions": "80b3ab01d88b220c1ca0dab2fd4fe01f888dea8fb9aa4db5c7fa2020e196a3c9",
+    "molecules": "094c78edbab1828fa0e5829110b9233ec5600336b592edf2b424ec532c2a4554",
+    "potency_active_model": "e6d26b7be84c292d60367b3b67015ded28f75f18edeb33571f7e324b877210bc",
+    "potency_models": "457830e5218143178d72f8f39b9b83cd2887cf3afa612e9a34f4ef07141e2d1f",
+    "rounds": "f170f1d236026bffe5e320c0f13a288467dc0550102f0b9e38dc921edb419715",
+    "run": "acc3a9d0e69ad68f0bd0bcc5b80f25426a4a2fdab0b38f29ed8e599630457337",
+    "stages": "4cd722cbac2826088cf8f5b47117065deabe8455ab4f179a97437c8c6b57a14b"
+  },
+  "tests": {
+    "final_focused_suite": "65 passed after final candidate-schema clarification",
+    "full_suite_before_live": "905 passed, 2 skipped, 7 deselected, 6 subtests passed"
+  }
+}

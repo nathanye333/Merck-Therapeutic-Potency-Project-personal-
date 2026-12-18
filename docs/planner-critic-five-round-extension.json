@@ -1,0 +1,1409 @@
+{
+  "reviewed_at": "2026-10-13T20:44:49.070570+00:00",
+  "pilot": {
+    "arm": "pilot",
+    "run_id": "planner_critic_pilot_20261013_182405",
+    "rounds": [
+      {
+        "round_id": 1,
+        "status": "completed",
+        "counts": {
+          "docking_attempts": 4,
+          "docking_failed_or_interrupted": 0,
+          "docking_succeeded": 4,
+          "duplicates": 1,
+          "eligible": 41,
+          "filtered": 0,
+          "invalid": 0,
+          "predicted": 41,
+          "prediction_failed": 0,
+          "proposed": 42,
+          "seed_baseline_attempts": 1,
+          "seed_baseline_failed_or_interrupted": 0,
+          "seed_baseline_succeeded": 1,
+          "selected": 4,
+          "total_docking_attempts": 5,
+          "unique_valid_molecules": 41,
+          "valid_proposals": 42
+        },
+        "budget": {
+          "limit": 5,
+          "remaining": 0,
+          "scope": "round",
+          "unit": "docking_attempts",
+          "used": 5
+        },
+        "planner_source": "llm",
+        "plan_rationale": "Initial round with no prior scorecard or shortlist; using explore-first mix to broadly sample chemical space while locally optimizing the single starter molecule.",
+        "feedback_received": "first_round",
+        "critic": [
+          {
+            "status": "completed",
+            "stop_reason": "token_budget",
+            "retrieval_hops": 1,
+            "execution_checks": "passed",
+            "audit_status": "incomplete",
+            "evaluator_assessment": "incomplete",
+            "known_total_tokens": 50290
+          }
+        ],
+        "critic_reaudits": [
+          {
+            "audit_id": "reaudit_54e931e83c9796e78c427670",
+            "status": "incomplete",
+            "verdict": "incomplete",
+            "reason": "invalid_response",
+            "total_tokens": 91981,
+            "usage_status": "complete"
+          },
+          {
+            "audit_id": "reaudit_8539a5ec498b3bac6b977db0",
+            "status": "completed",
+            "verdict": "acceptable",
+            "reason": null,
+            "total_tokens": 91770,
+            "usage_status": "complete"
+          }
+        ],
+        "feedback_eligibility": {
+          "status": "included",
+          "source_round_id": 1,
+          "audit_id": "reaudit_8539a5ec498b3bac6b977db0",
+          "investigation_id": "investigation_52e4401c21423b856e6a90a4",
+          "evaluation_id": "evaluation_c2b2c6b03c0f749804826de4",
+          "audit_status": "completed",
+          "audit_verdict": "acceptable",
+          "mode": "live",
+          "report_sha256": "95610044f985d95daabb1b775b431ef52e40443a5c369b136ef54602ad56eccc",
+          "notes_sha256": "7c10a06a73624fe51a3cb396675948cd5ba8ed43730822c23a9b4b68a55ce2b4",
+          "omitted_items": {
+            "next_steps": 0,
+            "findings": 0,
+            "candidates": 21
+          }
+        },
+        "docked_molecules": [
+          {
+            "molecule": "Candidate 7",
+            "role": "candidate",
+            "docking_score": -8.8,
+            "docking_vs_seed": 1.1,
+            "predicted_pic50": 6.799,
+            "qed": 0.781,
+            "sa_score": 1.937,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_3ff5dc40e3e9b08066424f13",
+            "row_id": "proposal_0007"
+          },
+          {
+            "molecule": "Candidate 25",
+            "role": "candidate",
+            "docking_score": -8.5,
+            "docking_vs_seed": 0.8,
+            "predicted_pic50": 5.271,
+            "qed": 0.622,
+            "sa_score": 2.047,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "dominated",
+            "molecule_id": "mol_dc3ae1750364c8c035178df5",
+            "row_id": "proposal_0025"
+          },
+          {
+            "molecule": "Candidate 26",
+            "role": "candidate",
+            "docking_score": -8.4,
+            "docking_vs_seed": 0.7,
+            "predicted_pic50": 5.918,
+            "qed": 0.516,
+            "sa_score": 2.081,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "dominated",
+            "molecule_id": "mol_51265657e7b8bfc729b95592",
+            "row_id": "proposal_0026"
+          },
+          {
+            "molecule": "Candidate 8",
+            "role": "candidate",
+            "docking_score": -8.2,
+            "docking_vs_seed": 0.5,
+            "predicted_pic50": 4.614,
+            "qed": 0.815,
+            "sa_score": 1.904,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_53ac39463640e6d7c934eae4",
+            "row_id": "proposal_0008"
+          },
+          {
+            "molecule": "Starting seed",
+            "role": "seed_reference",
+            "docking_score": -7.7,
+            "docking_vs_seed": null,
+            "predicted_pic50": 5.984,
+            "qed": 0.775,
+            "sa_score": 1.715,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_6d512f4fdcf911d8ecfd2e68",
+            "row_id": "seed_reference"
+          }
+        ],
+        "usage": {
+          "planner": {
+            "requests": 1,
+            "known_tokens": 3180,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ]
+            ]
+          },
+          "designer": {
+            "requests": 10,
+            "known_tokens": 12790,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ]
+            ]
+          },
+          "critic": {
+            "requests": 2,
+            "known_tokens": 50290,
+            "unknown_usage": 0
+          },
+          "evaluator": {
+            "requests": 3,
+            "known_tokens": 183751,
+            "unknown_usage": 1
+          }
+        },
+        "attempts": [
+          {
+            "status": "completed",
+            "n": 5
+          }
+        ]
+      },
+      {
+        "round_id": 2,
+        "status": "completed",
+        "counts": {
+          "docking_attempts": 4,
+          "docking_failed_or_interrupted": 0,
+          "docking_succeeded": 4,
+          "duplicates": 2,
+          "eligible": 46,
+          "filtered": 0,
+          "invalid": 0,
+          "predicted": 46,
+          "prediction_failed": 0,
+          "proposed": 48,
+          "seed_baseline_attempts": 0,
+          "seed_baseline_failed_or_interrupted": 0,
+          "seed_baseline_succeeded": 0,
+          "selected": 4,
+          "total_docking_attempts": 4,
+          "unique_valid_molecules": 47,
+          "valid_proposals": 48
+        },
+        "budget": {
+          "limit": 5,
+          "remaining": 1,
+          "scope": "round",
+          "unit": "docking_attempts",
+          "used": 4
+        },
+        "planner_source": "llm",
+        "plan_rationale": "Round 2 follows the explore-first mix (1 local, 3 diverse, 6 explore) to expand chemical space. Local worker refines the best elite (-8.8) while diverse/explore workers search for new scaffolds and binding modes.",
+        "feedback_received": "included",
+        "critic": [
+          {
+            "status": "completed",
+            "stop_reason": "no_new_evidence",
+            "retrieval_hops": 2,
+            "execution_checks": "passed",
+            "audit_status": "incomplete",
+            "evaluator_assessment": "incomplete",
+            "known_total_tokens": 178341
+          }
+        ],
+        "critic_reaudits": [
+          {
+            "audit_id": "reaudit_652565d2becba70670ca8a3c",
+            "status": "completed",
+            "verdict": "needs_review",
+            "reason": null,
+            "total_tokens": 97013,
+            "usage_status": "complete"
+          },
+          {
+            "audit_id": "reaudit_877cef6364a0108134338e9d",
+            "status": "completed",
+            "verdict": "needs_review",
+            "reason": null,
+            "total_tokens": 97211,
+            "usage_status": "complete"
+          }
+        ],
+        "feedback_eligibility": {
+          "status": "withheld",
+          "source_round_id": 2,
+          "audit_id": "reaudit_877cef6364a0108134338e9d",
+          "investigation_id": "investigation_eddf8422f95cd1b29d0d9890",
+          "evaluation_id": "evaluation_c8e5cf231157183f1ed9bb5d",
+          "audit_status": "completed",
+          "audit_verdict": "needs_review",
+          "mode": "live",
+          "reason": "incomplete_or_unapproved_review"
+        },
+        "docked_molecules": [
+          {
+            "molecule": "Candidate 5",
+            "role": "candidate",
+            "docking_score": -9.4,
+            "docking_vs_seed": 1.7,
+            "predicted_pic50": 7.323,
+            "qed": 0.746,
+            "sa_score": 2.049,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_6b8c9d82fd7a0aebad1da350",
+            "row_id": "proposal_0005"
+          },
+          {
+            "molecule": "Candidate 21",
+            "role": "candidate",
+            "docking_score": -9.4,
+            "docking_vs_seed": 1.7,
+            "predicted_pic50": 5.89,
+            "qed": 0.513,
+            "sa_score": 1.994,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_8faab95a6ff9af1d312f83a1",
+            "row_id": "proposal_0021"
+          },
+          {
+            "molecule": "Candidate 18",
+            "role": "candidate",
+            "docking_score": -9.0,
+            "docking_vs_seed": 1.3,
+            "predicted_pic50": 5.191,
+            "qed": 0.572,
+            "sa_score": 2.052,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "dominated",
+            "molecule_id": "mol_5a19f6ae1b562e508de2b311",
+            "row_id": "proposal_0018"
+          },
+          {
+            "molecule": "Candidate 11",
+            "role": "candidate",
+            "docking_score": -8.7,
+            "docking_vs_seed": 1.0,
+            "predicted_pic50": 6.147,
+            "qed": 0.539,
+            "sa_score": 2.122,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "dominated",
+            "molecule_id": "mol_faf2ae214310c4d6c206f065",
+            "row_id": "proposal_0011"
+          },
+          {
+            "molecule": "Starting seed",
+            "role": "seed_reference",
+            "docking_score": -7.7,
+            "docking_vs_seed": null,
+            "predicted_pic50": 5.984,
+            "qed": 0.775,
+            "sa_score": 1.715,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_6d512f4fdcf911d8ecfd2e68",
+            "row_id": "seed_reference"
+          }
+        ],
+        "usage": {
+          "planner": {
+            "requests": 1,
+            "known_tokens": 8804,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ]
+            ]
+          },
+          "designer": {
+            "requests": 10,
+            "known_tokens": 15820,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ]
+            ]
+          },
+          "critic": {
+            "requests": 3,
+            "known_tokens": 82740,
+            "unknown_usage": 0
+          },
+          "evaluator": {
+            "requests": 3,
+            "known_tokens": 289825,
+            "unknown_usage": 0
+          }
+        },
+        "attempts": [
+          {
+            "status": "completed",
+            "n": 4
+          }
+        ]
+      },
+      {
+        "round_id": 3,
+        "status": "completed",
+        "counts": {
+          "docking_attempts": 4,
+          "docking_failed_or_interrupted": 0,
+          "docking_succeeded": 4,
+          "duplicates": 21,
+          "eligible": 28,
+          "filtered": 0,
+          "invalid": 0,
+          "predicted": 28,
+          "prediction_failed": 0,
+          "proposed": 49,
+          "seed_baseline_attempts": 0,
+          "seed_baseline_failed_or_interrupted": 0,
+          "seed_baseline_succeeded": 0,
+          "selected": 4,
+          "total_docking_attempts": 4,
+          "unique_valid_molecules": 35,
+          "valid_proposals": 49
+        },
+        "budget": {
+          "limit": 5,
+          "remaining": 1,
+          "scope": "round",
+          "unit": "docking_attempts",
+          "used": 4
+        },
+        "planner_source": "llm",
+        "plan_rationale": "Using the suggested mix of 3 local, 4 diverse, and 3 explore workers to balance optimization of top elites with broad chemical space exploration.",
+        "feedback_received": "withheld",
+        "critic": [
+          {
+            "status": "completed",
+            "stop_reason": "critic_ready",
+            "retrieval_hops": 1,
+            "execution_checks": "passed",
+            "audit_status": "completed",
+            "evaluator_assessment": "acceptable",
+            "known_total_tokens": 180377
+          }
+        ],
+        "critic_reaudits": [],
+        "feedback_eligibility": {
+          "status": "included",
+          "source_round_id": 3,
+          "investigation_id": "investigation_2db008656bf6456cb5385a58",
+          "evaluation_id": "evaluation_04724570af9cff73a9115718",
+          "audit_status": "completed",
+          "audit_verdict": "acceptable",
+          "mode": "live",
+          "report_sha256": "b63293a1a461d75dff4885d49954e9e1581b2db1264223bf4c270cdb47621480",
+          "notes_sha256": "d040f697e047d7a96f8a184dc54a4045600cf3cff1c8d4eb3b3817a734d2b6b7",
+          "omitted_items": {
+            "next_steps": 0,
+            "findings": 0,
+            "candidates": 28
+          }
+        },
+        "docked_molecules": [
+          {
+            "molecule": "Candidate 5",
+            "role": "candidate",
+            "docking_score": -9.6,
+            "docking_vs_seed": 1.9,
+            "predicted_pic50": 6.42,
+            "qed": 0.576,
+            "sa_score": 2.285,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_6b9acea96931ab15358b37cb",
+            "row_id": "proposal_0005"
+          },
+          {
+            "molecule": "Candidate 8",
+            "role": "candidate",
+            "docking_score": -9.5,
+            "docking_vs_seed": 1.8,
+            "predicted_pic50": 6.083,
+            "qed": 0.491,
+            "sa_score": 2.134,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_5b67f66aafa875a3614453ee",
+            "row_id": "proposal_0008"
+          },
+          {
+            "molecule": "Candidate 30",
+            "role": "candidate",
+            "docking_score": -9.5,
+            "docking_vs_seed": 1.8,
+            "predicted_pic50": 6.554,
+            "qed": 0.392,
+            "sa_score": 2.103,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_118040708b5c99cfbcedba52",
+            "row_id": "proposal_0030"
+          },
+          {
+            "molecule": "Candidate 25",
+            "role": "candidate",
+            "docking_score": -9.4,
+            "docking_vs_seed": 1.7,
+            "predicted_pic50": 5.595,
+            "qed": 0.418,
+            "sa_score": 1.845,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_210ad565ae845e70b326f255",
+            "row_id": "proposal_0025"
+          },
+          {
+            "molecule": "Starting seed",
+            "role": "seed_reference",
+            "docking_score": -7.7,
+            "docking_vs_seed": null,
+            "predicted_pic50": 5.984,
+            "qed": 0.775,
+            "sa_score": 1.715,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_6d512f4fdcf911d8ecfd2e68",
+            "row_id": "seed_reference"
+          }
+        ],
+        "usage": {
+          "planner": {
+            "requests": 1,
+            "known_tokens": 5479,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ]
+            ]
+          },
+          "designer": {
+            "requests": 10,
+            "known_tokens": 19655,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ]
+            ]
+          },
+          "critic": {
+            "requests": 3,
+            "known_tokens": 85308,
+            "unknown_usage": 0
+          },
+          "evaluator": {
+            "requests": 1,
+            "known_tokens": 95069,
+            "unknown_usage": 0
+          }
+        },
+        "attempts": [
+          {
+            "status": "completed",
+            "n": 4
+          }
+        ]
+      },
+      {
+        "round_id": 4,
+        "status": "completed",
+        "counts": {
+          "docking_attempts": 4,
+          "docking_failed_or_interrupted": 0,
+          "docking_succeeded": 4,
+          "duplicates": 7,
+          "eligible": 35,
+          "filtered": 0,
+          "invalid": 0,
+          "predicted": 35,
+          "prediction_failed": 0,
+          "proposed": 42,
+          "seed_baseline_attempts": 0,
+          "seed_baseline_failed_or_interrupted": 0,
+          "seed_baseline_succeeded": 0,
+          "selected": 4,
+          "total_docking_attempts": 4,
+          "unique_valid_molecules": 40,
+          "valid_proposals": 42
+        },
+        "budget": {
+          "limit": 5,
+          "remaining": 1,
+          "scope": "round",
+          "unit": "docking_attempts",
+          "used": 4
+        },
+        "planner_source": "llm",
+        "plan_rationale": "Round 4 continues the explore-first strategy with a mix of local refinement on the top 3 elites, diverse exploration from the remaining 2 elites, and 3 open explore workers to find new chemical space.",
+        "feedback_received": "included",
+        "critic": [
+          {
+            "status": "completed",
+            "stop_reason": "critic_ready",
+            "retrieval_hops": 1,
+            "execution_checks": "passed",
+            "audit_status": "completed",
+            "evaluator_assessment": "needs_review",
+            "known_total_tokens": 163157
+          }
+        ],
+        "critic_reaudits": [],
+        "feedback_eligibility": {
+          "status": "withheld",
+          "source_round_id": 4,
+          "investigation_id": "investigation_985a68c9fc4a0e149f9c590c",
+          "evaluation_id": "evaluation_3d3a776fc73c67ed963f69a2",
+          "audit_status": "completed",
+          "audit_verdict": "needs_review",
+          "mode": "live",
+          "reason": "incomplete_or_unapproved_review"
+        },
+        "docked_molecules": [
+          {
+            "molecule": "Candidate 15",
+            "role": "candidate",
+            "docking_score": -10.4,
+            "docking_vs_seed": 2.7,
+            "predicted_pic50": 6.484,
+            "qed": 0.305,
+            "sa_score": 2.308,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_e2def230cec278f4568ed541",
+            "row_id": "proposal_0015"
+          },
+          {
+            "molecule": "Candidate 22",
+            "role": "candidate",
+            "docking_score": -10.3,
+            "docking_vs_seed": 2.6,
+            "predicted_pic50": 5.443,
+            "qed": 0.301,
+            "sa_score": 2.084,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_a2d7337333c040a311f07a3a",
+            "row_id": "proposal_0022"
+          },
+          {
+            "molecule": "Candidate 17",
+            "role": "candidate",
+            "docking_score": -10.1,
+            "docking_vs_seed": 2.4,
+            "predicted_pic50": 5.834,
+            "qed": 0.251,
+            "sa_score": 2.366,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "dominated",
+            "molecule_id": "mol_7789ca109f28ad45225d6591",
+            "row_id": "proposal_0017"
+          },
+          {
+            "molecule": "Candidate 9",
+            "role": "candidate",
+            "docking_score": -9.3,
+            "docking_vs_seed": 1.6,
+            "predicted_pic50": 5.83,
+            "qed": 0.369,
+            "sa_score": 2.329,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_611f023f2ad8e95a92437b20",
+            "row_id": "proposal_0009"
+          },
+          {
+            "molecule": "Starting seed",
+            "role": "seed_reference",
+            "docking_score": -7.7,
+            "docking_vs_seed": null,
+            "predicted_pic50": 5.984,
+            "qed": 0.775,
+            "sa_score": 1.715,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_6d512f4fdcf911d8ecfd2e68",
+            "row_id": "seed_reference"
+          }
+        ],
+        "usage": {
+          "planner": {
+            "requests": 1,
+            "known_tokens": 9395,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ]
+            ]
+          },
+          "designer": {
+            "requests": 10,
+            "known_tokens": 23505,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ]
+            ]
+          },
+          "critic": {
+            "requests": 3,
+            "known_tokens": 73717,
+            "unknown_usage": 0
+          },
+          "evaluator": {
+            "requests": 1,
+            "known_tokens": 89440,
+            "unknown_usage": 0
+          }
+        },
+        "attempts": [
+          {
+            "status": "completed",
+            "n": 4
+          }
+        ]
+      },
+      {
+        "round_id": 5,
+        "status": "completed",
+        "counts": {
+          "docking_attempts": 4,
+          "docking_failed_or_interrupted": 0,
+          "docking_succeeded": 4,
+          "duplicates": 10,
+          "eligible": 37,
+          "filtered": 0,
+          "invalid": 0,
+          "predicted": 37,
+          "prediction_failed": 0,
+          "proposed": 47,
+          "seed_baseline_attempts": 0,
+          "seed_baseline_failed_or_interrupted": 0,
+          "seed_baseline_succeeded": 0,
+          "selected": 4,
+          "total_docking_attempts": 4,
+          "unique_valid_molecules": 44,
+          "valid_proposals": 47
+        },
+        "budget": {
+          "limit": 5,
+          "remaining": 1,
+          "scope": "round",
+          "unit": "docking_attempts",
+          "used": 4
+        },
+        "planner_source": "llm",
+        "plan_rationale": "Final round focusing on grinding the top 6 elites with local optimization, while maintaining a small diverse/explore tail for chemotype escape.",
+        "feedback_received": "withheld",
+        "critic": [
+          {
+            "status": "completed",
+            "stop_reason": "critic_ready",
+            "retrieval_hops": 1,
+            "execution_checks": "passed",
+            "audit_status": "completed",
+            "evaluator_assessment": "acceptable",
+            "known_total_tokens": 170267
+          }
+        ],
+        "critic_reaudits": [],
+        "feedback_eligibility": {
+          "status": "included",
+          "source_round_id": 5,
+          "investigation_id": "investigation_4f04e86f6486eed806df31f1",
+          "evaluation_id": "evaluation_37df09f24da58c8bf5aa8d72",
+          "audit_status": "completed",
+          "audit_verdict": "acceptable",
+          "mode": "live",
+          "report_sha256": "0a3d5b4e212f5e5c6bc8ee9d45dbffe166897d4c0ba2e2685905fb74288c26a0",
+          "notes_sha256": "ef3d42c0722b6a034a11441875736058232d669b6b1ea9237c3d4e2f838cec3e",
+          "omitted_items": {
+            "next_steps": 0,
+            "findings": 0,
+            "candidates": 18
+          }
+        },
+        "docked_molecules": [
+          {
+            "molecule": "Candidate 10",
+            "role": "candidate",
+            "docking_score": -10.9,
+            "docking_vs_seed": 3.2,
+            "predicted_pic50": 6.342,
+            "qed": 0.289,
+            "sa_score": 2.427,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_71947d2c24929a31bc9c2eff",
+            "row_id": "proposal_0010"
+          },
+          {
+            "molecule": "Candidate 11",
+            "role": "candidate",
+            "docking_score": -10.3,
+            "docking_vs_seed": 2.6,
+            "predicted_pic50": 5.239,
+            "qed": 0.329,
+            "sa_score": 2.1,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_3f3e54e0ef8b0bd47d5fe717",
+            "row_id": "proposal_0011"
+          },
+          {
+            "molecule": "Candidate 13",
+            "role": "candidate",
+            "docking_score": -9.9,
+            "docking_vs_seed": 2.2,
+            "predicted_pic50": 6.171,
+            "qed": 0.287,
+            "sa_score": 2.354,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "dominated",
+            "molecule_id": "mol_bc0adca5ad3c9788ced0d6da",
+            "row_id": "proposal_0013"
+          },
+          {
+            "molecule": "Candidate 28",
+            "role": "candidate",
+            "docking_score": -9.6,
+            "docking_vs_seed": 1.9,
+            "predicted_pic50": 6.018,
+            "qed": 0.308,
+            "sa_score": 2.002,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_053c195890cf064186c56195",
+            "row_id": "proposal_0028"
+          },
+          {
+            "molecule": "Starting seed",
+            "role": "seed_reference",
+            "docking_score": -7.7,
+            "docking_vs_seed": null,
+            "predicted_pic50": 5.984,
+            "qed": 0.775,
+            "sa_score": 1.715,
+            "potency_applicability": "low_similarity",
+            "pareto_status": "on_front",
+            "molecule_id": "mol_6d512f4fdcf911d8ecfd2e68",
+            "row_id": "seed_reference"
+          }
+        ],
+        "usage": {
+          "planner": {
+            "requests": 1,
+            "known_tokens": 5890,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ]
+            ]
+          },
+          "designer": {
+            "requests": 10,
+            "known_tokens": 27069,
+            "unknown_usage": 0,
+            "response_models": [
+              "Qwen/Qwen3.8-27B"
+            ],
+            "finish_reasons": [
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ],
+              [
+                "stop"
+              ]
+            ]
+          },
+          "critic": {
+            "requests": 3,
+            "known_tokens": 79677,
+            "unknown_usage": 0
+          },
+          "evaluator": {
+            "requests": 1,
+            "known_tokens": 90590,
+            "unknown_usage": 0
+          }
+        },
+        "attempts": [
+          {
+            "status": "completed",
+            "n": 4
+          }
+        ]
+      }
+    ],
+    "requests_reserved": 78,
+    "known_tokens": 1251994,
+    "unknown_usage_requests": 1,
+    "docking_attempts": 21
+  },
+  "target_total_rounds": 5,
+  "maximum_total_model_requests": 78,
+  "maximum_total_docking_attempts": 21,
+  "feedback_policy": "Continue using scores; withhold any unapproved Critic feedback.",
+  "github_push": false,
+  "round_details": [
+    {
+      "round_id": 1,
+      "base_audit": {
+        "status": "incomplete",
+        "verdict": "incomplete",
+        "reason": "request_error",
+        "payload": null
+      },
+      "retrievals": [
+        {
+          "step_number": 1,
+          "tool": "training_neighbors",
+          "retrieval_status": "available",
+          "new_evidence_count": 2
+        }
+      ]
+    },
+    {
+      "round_id": 2,
+      "base_audit": {
+        "status": "incomplete",
+        "verdict": "incomplete",
+        "reason": "invalid_response",
+        "payload": null
+      },
+      "retrievals": [
+        {
+          "step_number": 1,
+          "tool": "training_neighbors",
+          "retrieval_status": "available",
+          "new_evidence_count": 2
+        },
+        {
+          "step_number": 2,
+          "tool": "assay_records",
+          "retrieval_status": "unavailable",
+          "new_evidence_count": 0
+        }
+      ]
+    },
+    {
+      "round_id": 3,
+      "base_audit": {
+        "status": "completed",
+        "verdict": "acceptable",
+        "reason": null,
+        "payload": {
+          "findings": [],
+          "scientific_checks": {
+            "experimental_evidence": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "context:coverage",
+                "molecule:proposal_0005"
+              ],
+              "explanation": "The report correctly distinguishes between computational predictions (docking, pIC50) and experimental data. It notes that no experimental activity is provided for the candidates in this packet and recommends obtaining it as a next step."
+            },
+            "potency": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "validation",
+                "molecule:proposal_0005",
+                "policy"
+              ],
+              "explanation": "The report consistently treats pIC50 as 'supporting only' and 'exploratory' due to low similarity. It does not claim experimental potency or use pIC50 to determine the shortlist."
+            },
+            "synthesis": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "molecule:proposal_0005",
+                "policy"
+              ],
+              "explanation": "The report does not make claims about synthesis feasibility or safety based on QED/SA scores. It correctly identifies these as numerical trade-offs only."
+            },
+            "uncertainty": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "validation",
+                "molecule:proposal_0005"
+              ],
+              "explanation": "The report correctly states that ensemble SD reflects model disagreement, not calibrated uncertainty, and that low similarity implies exploratory predictions."
+            }
+          },
+          "summary": "The Critic's final report is well-supported by the provided evidence. All five findings accurately describe the state of the data (missing docking scores, low similarity, trade-offs, neighbor variability, and coverage limits) without overclaiming. The candidate reviews correctly apply the 'deprioritize' action to incomplete/excluded candidates and 'complete_evidence' to the four Pareto-front candidates. The next steps are useful and appropriately scoped as future follow-ups. No material unsupported assertions or process errors were found.",
+          "verdict": "acceptable"
+        }
+      },
+      "retrievals": [
+        {
+          "step_number": 1,
+          "tool": "training_neighbors",
+          "retrieval_status": "available",
+          "new_evidence_count": 2
+        },
+        {
+          "step_number": 2,
+          "tool": null,
+          "retrieval_status": null,
+          "new_evidence_count": null
+        }
+      ]
+    },
+    {
+      "round_id": 4,
+      "base_audit": {
+        "status": "completed",
+        "verdict": "needs_review",
+        "reason": null,
+        "payload": {
+          "findings": [
+            {
+              "category": "unsupported_claim",
+              "citation_claims": [],
+              "evidence_ids": [
+                "context:coverage",
+                "context:neighbors:proposal_0001",
+                "context:neighbors:proposal_0002",
+                "context:neighbors:proposal_0003",
+                "context:neighbors:proposal_0004",
+                "context:neighbors:proposal_0005",
+                "context:neighbors:proposal_0006",
+                "context:neighbors:proposal_0007",
+                "context:neighbors:proposal_0008",
+                "context:neighbors:proposal_0009"
+              ],
+              "report_refs": [
+                "findings[3]"
+              ],
+              "severity": "warning",
+              "step_numbers": [
+                3
+              ],
+              "text": "findings[3] states 'no experimental activity data for training neighbors is available to validate or contextualize the computational predictions.' This is factually incorrect: the packet contains 12 neighbor records (context:neighbors:proposal_0001 through proposal_0012, and seed_reference) with experimental pIC50 values from ChEMBL assays. The coverage packet correctly notes that 0 *linked* assay records were included (linked_records_included: 0), but neighbor experimental data is present and visible. The Critic conflated 'linked assay records' with 'all experimental activity data for neighbors.'"
+            }
+          ],
+          "scientific_checks": {
+            "experimental_evidence": {
+              "assessment": "concern",
+              "evidence_ids": [
+                "context:coverage",
+                "context:neighbors:proposal_0001",
+                "context:neighbors:proposal_0002",
+                "context:neighbors:proposal_0003",
+                "context:neighbors:proposal_0004",
+                "context:neighbors:proposal_0005",
+                "context:neighbors:proposal_0006",
+                "context:neighbors:proposal_0007",
+                "context:neighbors:proposal_0008",
+                "context:neighbors:proposal_0009"
+              ],
+              "explanation": "findings[3] incorrectly claims no experimental activity data for training neighbors is available, when 12 neighbor records with experimental pIC50 values are present in the packet. This mischaracterization could mislead downstream interpretation of the computational predictions."
+            },
+            "potency": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "validation",
+                "context:training",
+                "molecule:proposal_0009",
+                "molecule:proposal_0015",
+                "molecule:proposal_0022"
+              ],
+              "explanation": "The Critic correctly treats pIC50 as supporting_only and does not use it to establish potency or rank candidates. The validation data is properly cited to show low reliability in the low-similarity domain."
+            },
+            "synthesis": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "round",
+                "policy"
+              ],
+              "explanation": "The Critic does not make claims about synthesis feasibility or safety based on QED/SA scores. The round limitations correctly state that QED and SA do not establish safety, efficacy, or a feasible synthesis route."
+            },
+            "uncertainty": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "validation",
+                "context:training",
+                "round"
+              ],
+              "explanation": "The Critic correctly notes that ensemble SD measures model disagreement, not calibrated uncertainty, and that pIC50 predictions in the low-similarity domain are exploratory. The validation data is properly cited to support these claims."
+            }
+          },
+          "summary": "The Critic's core findings are well-supported: 38/42 candidates lack docking, pIC50 is unreliable in the low-similarity domain, and the three Pareto-front candidates represent exploratory trade-offs. However, findings[3] contains a factual error: it claims 'no experimental activity data for training neighbors is available,' but the packet includes 12 neighbor records with experimental pIC50 values (e.g., context:neighbors:proposal_0001). The coverage packet confirms 0 *linked* assay records were included, but neighbor experimental data is present. This mischaracterization could mislead downstream interpretation. The next_steps are useful but have prerequisites (docking infrastructure, experimental assays, pose files) that are not currently available in the packet.",
+          "verdict": "needs_review"
+        }
+      },
+      "retrievals": [
+        {
+          "step_number": 1,
+          "tool": "training_neighbors",
+          "retrieval_status": "available",
+          "new_evidence_count": 1
+        },
+        {
+          "step_number": 2,
+          "tool": null,
+          "retrieval_status": null,
+          "new_evidence_count": null
+        }
+      ]
+    },
+    {
+      "round_id": 5,
+      "base_audit": {
+        "status": "completed",
+        "verdict": "acceptable",
+        "reason": null,
+        "payload": {
+          "findings": [],
+          "scientific_checks": {
+            "experimental_evidence": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "context:coverage"
+              ],
+              "explanation": "The report accurately notes the absence of experimental assay data in the packet and does not claim that no such data exists elsewhere."
+            },
+            "potency": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "policy",
+                "validation"
+              ],
+              "explanation": "The report correctly treats pIC50 as supporting only and does not claim experimental potency."
+            },
+            "synthesis": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "policy"
+              ],
+              "explanation": "The report does not make claims about synthesis feasibility based on SA scores."
+            },
+            "uncertainty": {
+              "assessment": "no_issue_found",
+              "evidence_ids": [
+                "round",
+                "validation"
+              ],
+              "explanation": "The report correctly states that ensemble SD is not a calibrated uncertainty measure."
+            }
+          },
+          "summary": "The Critic's final report is well-supported by the provided evidence. All four findings accurately describe the computational status, reliability limitations, and trade-offs of the candidates without overclaiming experimental potency or synthesis feasibility. The candidate actions and next steps are appropriate given the missing docking data and low-similarity pIC50 predictions. No material unsupported assertions or missed limitations were identified.",
+          "verdict": "acceptable"
+        }
+      },
+      "retrievals": [
+        {
+          "step_number": 1,
+          "tool": "training_neighbors",
+          "retrieval_status": "available",
+          "new_evidence_count": 1
+        },
+        {
+          "step_number": 2,
+          "tool": null,
+          "retrieval_status": null,
+          "new_evidence_count": null
+        }
+      ]
+    }
+  ],
+  "original_rounds_and_manifest_unchanged": true,
+  "database_integrity": "ok",
+  "status": "completed_five_rounds",
+  "scope": "Five total rounds, not five additional rounds. No control run.",
+  "active_endpoint": "https://ellm.nrp-nautilus.io/v1",
+  "savio_llm_authorized_in_advance": true,
+  "savio_endpoint_switch_performed": false,
+  "completed_docking_attempts": 21,
+  "unique_eligible_candidates": 187,
+  "tests_previously_passed": 1148,
+  "round_comparison": [
+    {
+      "round_number": 1,
+      "science_status": "completed",
+      "accepted_proposals": 42,
+      "duplicates": 1,
+      "eligible_candidates": 41,
+      "candidates_docked": 4,
+      "best_docking_score": -8.8,
+      "best_candidates": "Candidate 7",
+      "best_candidates_qed_min": 0.781,
+      "best_candidates_qed_max": 0.781,
+      "best_candidates_sa_min": 1.937,
+      "best_candidates_sa_max": 1.937,
+      "potency_applicability": "low_similarity"
+    },
+    {
+      "round_number": 2,
+      "science_status": "completed",
+      "accepted_proposals": 48,
+      "duplicates": 2,
+      "eligible_candidates": 46,
+      "candidates_docked": 4,
+      "best_docking_score": -9.4,
+      "best_candidates": "Candidate 5, Candidate 21",
+      "best_candidates_qed_min": 0.513,
+      "best_candidates_qed_max": 0.746,
+      "best_candidates_sa_min": 1.994,
+      "best_candidates_sa_max": 2.049,
+      "potency_applicability": "low_similarity"
+    },
+    {
+      "round_number": 3,
+      "science_status": "completed",
+      "accepted_proposals": 49,
+      "duplicates": 21,
+      "eligible_candidates": 28,
+      "candidates_docked": 4,
+      "best_docking_score": -9.6,
+      "best_candidates": "Candidate 5",
+      "best_candidates_qed_min": 0.576,
+      "best_candidates_qed_max": 0.576,
+      "best_candidates_sa_min": 2.285,
+      "best_candidates_sa_max": 2.285,
+      "potency_applicability": "low_similarity"
+    },
+    {
+      "round_number": 4,
+      "science_status": "completed",
+      "accepted_proposals": 42,
+      "duplicates": 7,
+      "eligible_candidates": 35,
+      "candidates_docked": 4,
+      "best_docking_score": -10.4,
+      "best_candidates": "Candidate 15",
+      "best_candidates_qed_min": 0.305,
+      "best_candidates_qed_max": 0.305,
+      "best_candidates_sa_min": 2.308,
+      "best_candidates_sa_max": 2.308,
+      "potency_applicability": "low_similarity"
+    },
+    {
+      "round_number": 5,
+      "science_status": "completed",
+      "accepted_proposals": 47,
+      "duplicates": 10,
+      "eligible_candidates": 37,
+      "candidates_docked": 4,
+      "best_docking_score": -10.9,
+      "best_candidates": "Candidate 10",
+      "best_candidates_qed_min": 0.289,
+      "best_candidates_qed_max": 0.289,
+      "best_candidates_sa_min": 2.427,
+      "best_candidates_sa_max": 2.427,
+      "potency_applicability": "low_similarity"
+    }
+  ],
+  "artifact_verification": {
+    "docking_pose_and_log_files": 42,
+    "planner_and_designer_response_files": 55,
+    "all_checked_files_readable_and_nonempty": true
+  },
+  "round_4_visibility_review": {
+    "finding": "Round 4 final findings[3] infers no neighbor activity data from zero linked raw assay records.",
+    "saved_neighbor_summary_groups": 13,
+    "neighbor_summary_groups_visible_to_final_critic": 0,
+    "training_metadata_visible": true,
+    "metadata_describes": "curated experimental pIC50 aggregates for training neighbors only",
+    "observation": "The broad availability inference is unsupported. However, the Evaluator also incorrectly says the neighbor records were visible to the Critic. They were in the frozen evidence available to the Evaluator but not in the final Critic request. Preserve needs_review; no local verdict override.",
+    "reviewer": "Codex assistant operational evidence check, not independent scientific validation"
+  },
+  "limitations": [
+    "All docked candidates have low_similarity predicted potency applicability.",
+    "Better docking coincided with lower QED and higher SA estimates for the later best-docking molecules.",
+    "Unapproved Critic feedback was withheld in rounds 3 and 5; approved feedback was included in rounds 2 and 4.",
+    "The run has no matched control and does not establish a causal benefit from Critic feedback.",
+    "Auditor judgments remain uncalibrated; round 2 rounding and round 4 visibility errors are preserved.",
+    "Context-priority omissions and missing Designer worker context remain unresolved.",
+    "One historical timed-out audit has unknown token usage; known-token totals are lower bounds."
+  ],
+  "publication_note": "Portable verification summary; full inventories, raw requests/responses, scorecards and saved audit payloads remain in the local run directory."
+}

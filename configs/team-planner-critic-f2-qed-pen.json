@@ -1,0 +1,200 @@
+{
+  "mode": "team",
+  "round": {
+    "run_id": "team_f2_qed_pen_v3h2",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 96,
+    "docking_budget": 32,
+    "docking_batch_size": 32,
+    "seed": 974528263,
+    "dock_seed_baseline": false,
+    "docking_budget_scope": "round",
+    "seeds_file": "seeds-f2-qed-pen-live-focus.json"
+  },
+  "optimization_metric": {
+    "kind": "f2_qed_pen",
+    "weight": 10.0,
+    "direction": "minimize"
+  },
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 0,
+    "max_mw": 2000,
+    "max_heavy_atoms": 150,
+    "max_rotatable_bonds": 50
+  },
+  "generation": {
+    "model": "qwen3-small",
+    "search_mode": "diverse",
+    "max_attempts": 2,
+    "max_output_tokens": 6000,
+    "temperature": 0.55
+  },
+  "scoring": {
+    "model_path": "../models/chemprop_f2_full_cluster.ckpt",
+    "metadata_path": "../models/chemprop_f2_metadata.json",
+    "prediction_column": "F2",
+    "timeout_seconds": 300
+  },
+  "docking": {
+    "pH": 7.4,
+    "num_cpus": 1,
+    "timeout_seconds": 300,
+    "max_workers": 6,
+    "seed": 974528263
+  },
+  "selection": {
+    "weights": {
+      "potency": 0.55,
+      "diversity": 0.25,
+      "novelty": 0.2
+    },
+    "max_similarity": 0.88,
+    "max_per_scaffold": 2,
+    "scaffold_cap_modes": [
+      "local",
+      "diverse",
+      "explore"
+    ],
+    "mode_allocation": {
+      "local": 0.7,
+      "explore": 0.3
+    },
+    "mode_quality_top_fraction": {
+      "explore": 0.5
+    },
+    "exclude_reference_members": true,
+    "require_dockable": true,
+    "check_embedding": true
+  },
+  "dockstring_dataset": {
+    "path": "../data/dockstring-dataset.tsv",
+    "cluster_split_path": "../data/cluster_split.tsv",
+    "basin_index_path": "../data/f2_cluster_basins.jsonl",
+    "use_as_reference": true,
+    "reference_top_n": 20000
+  },
+  "analysis": {
+    "elite_size": 12,
+    "niche_similarity": 0.5,
+    "elite_max_per_scaffold": 2,
+    "elite_score_threshold": -10.5,
+    "success_score_threshold": -12.0,
+    "require_parent_improvement": false,
+    "require_novel": true,
+    "improvement_epsilon": 0.0,
+    "seed_scores_file": "seeds-f2-qed-pen-live-focus.json"
+  },
+  "potency": {
+    "model_dir": "../models/f2_pic50/experiment_v1"
+  },
+  "evaluation": {
+    "method": "exploratory_pareto"
+  },
+  "planner": {
+    "enabled": true,
+    "model": "qwen3-small",
+    "reasoning_effort": "low",
+    "enable_thinking": false,
+    "max_attempts": 1,
+    "use_llm": true,
+    "max_rounds": 100,
+    "soft_threshold": -12.5,
+    "use_previous_critic": false,
+    "campaign_mode_enabled": false,
+    "campaign_best_offset": 1.5,
+    "campaign_min_rsi": 1,
+    "campaign_enum_grow_me_dock_slots": 4,
+    "enum_edits_enabled": true,
+    "enum_edits_n": 64,
+    "enum_edits_on_plateau_only": false,
+    "enum_grow_me_dock_slots": 4,
+    "aza_scan_enabled": true,
+    "aza_scan_n": 48,
+    "aza_scan_on_plateau_only": false,
+    "halo_migrate_enabled": true,
+    "halo_migrate_n": 48,
+    "halo_migrate_on_plateau_only": false,
+    "tool_parent_gate": "pareto_rsi",
+    "tool_parent_qed_floor": 0.55,
+    "tool_parent_qed_ceil": null,
+    "tool_parent_pareto_max": 12,
+    "tool_parent_stale_penalty": 2.0,
+    "brics_replace_enabled": false,
+    "brics_replace_n": 0,
+    "brics_replace_max": 0,
+    "brics_replace_on_plateau_only": false,
+    "plateau_reseed": true,
+    "plateau_reseed_n": 48,
+    "plateau_reseed_max_similarity": 0.3,
+    "cluster_basin_reseed": true,
+    "escape_budget_enabled": true,
+    "escape_mode_allocation": {
+      "local": 0.5,
+      "explore": 0.5
+    },
+    "escape_mode_quality_top_fraction": {
+      "explore": 0.5
+    },
+    "escape_min_explore_slots": 4,
+    "force_escape_rounds": 0,
+    "escape_force_default_rounds": 5,
+    "escape_phase_a_margin": 0.8,
+    "escape_min_lineages": 3,
+    "escape_anti_grease_qed_floor": 0.65,
+    "hard_ban_smarts": [
+      "S(=O)(=O)[#7]",
+      "C1C2CC3CC1CC(C2)C3"
+    ],
+    "crossover_enabled": true,
+    "crossover_n": 64,
+    "crossover_on_plateau_only": false,
+    "niche_local_patience": 3,
+    "niche_max_similarity_to_leader": 0.55,
+    "qed_niche_slots": 3,
+    "qed_niche_floor": 0.75,
+    "diversity_niche_qed_floor": 0.55,
+    "crossover_qed_bridge": true,
+    "qed_partner_floor": 0.55,
+    "anti_grease_qed_floor": 0.60,
+    "high_qed_leader_dock_slots": 16,
+    "high_qed_brics_dock_slots": 0,
+    "high_qed_min_parent_similarity": 0.75,
+    "max_locals_on_leader_scaffold": 20,
+    "incubate_enabled": true,
+    "incubate_reserved_local_seats": 3,
+    "incubate_dock_ceil": -9.5,
+    "incubate_qed_floor": 0.75,
+    "incubate_f_margin": 0.5,
+    "incubate_max_parents": 4,
+    "incubate_ttl_rounds": 3,
+    "lineage_rsi_half_life": 5.0,
+    "lineage_rsi_hard_patience": 12,
+    "lineage_dock_half_life": 24.0,
+    "lineage_dock_hard_cap": 64,
+    "lineage_effort_metric": "n_docked",
+    "objective": "strong_diverse_lineages",
+    "display_score": "f2_qed_pen",
+    "objective_prompt": "QED-pen soft_threshold f<=-12.5. LIVE best -12.417 (dock -15.0, QED 0.742). Deepen dock AND/OR raise QED so f improves; protect QED>=0.75 on leaders. Phase-A auto escape + meta decision=escape force scaffold hops; escape keeps explore quality gate + QED>=0.65 anti-grease. Prefer distant-parent qed_pen_scaffold_escape over blank invent. HARD BAN sulfonamides/SO2N, adamantyl, and -10.45 lineage (selection rejects); no BRICS.",
+    "pose_reports": {
+      "enabled": false,
+      "max_chars": 600,
+      "include_parent_delta": true
+    },
+    "use_experiment_memory": true,
+    "backtrack_archive": true,
+    "backtrack_score_threshold": -7.5,
+    "backtrack_max_similarity": 0.55,
+    "backtrack_max_size": 32,
+    "backtrack_max_per_scaffold": 1,
+    "backtrack_prefer_on_plateau": true,
+    "backtrack_max_fraction": 0.0,
+    "global_backtrack": false,
+    "global_backtrack_path": "../data/f2_qed_pen_global_backtrack_f.json",
+    "global_backtrack_max_size": 64,
+    "n_workers": 10,
+    "n_per_worker": 5,
+    "enum_edits_max": 64
+  }
+}

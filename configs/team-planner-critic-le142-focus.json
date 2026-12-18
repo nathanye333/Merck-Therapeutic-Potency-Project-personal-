@@ -1,0 +1,172 @@
+{
+  "mode": "team",
+  "round": {
+    "run_id": "team_f2_le142_focus",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 80,
+    "docking_budget": 12,
+    "docking_batch_size": 12,
+    "seed": 974528263,
+    "seeds_file": "seeds-le142-focus.json",
+    "dock_seed_baseline": false,
+    "docking_budget_scope": "round"
+  },
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 200,
+    "max_mw": 500,
+    "max_heavy_atoms": 36,
+    "max_rotatable_bonds": 8
+  },
+  "generation": {
+    "model": "qwen3-small",
+    "search_mode": "diverse",
+    "max_attempts": 2,
+    "max_output_tokens": 6000,
+    "temperature": 0.7
+  },
+  "scoring": {
+    "model_path": "../models/chemprop_f2_full_cluster.ckpt",
+    "metadata_path": "../models/chemprop_f2_metadata.json",
+    "prediction_column": "F2",
+    "timeout_seconds": 300
+  },
+  "docking": {
+    "pH": 7.4,
+    "num_cpus": 1,
+    "timeout_seconds": 300,
+    "max_workers": 8,
+    "seed": 974528263
+  },
+  "selection": {
+    "weights": {
+      "potency": 0.4,
+      "diversity": 0.4,
+      "novelty": 0.2
+    },
+    "max_similarity": 0.92,
+    "max_per_scaffold": 3,
+    "scaffold_cap_modes": [
+      "diverse",
+      "explore"
+    ],
+    "mode_allocation": {
+      "local": 0.9,
+      "explore": 0.1
+    },
+    "exclude_reference_members": true,
+    "require_dockable": true,
+    "check_embedding": true
+  },
+  "dockstring_dataset": {
+    "path": "../data/dockstring-dataset.tsv",
+    "cluster_split_path": "../data/cluster_split.tsv",
+    "basin_index_path": "../data/f2_cluster_basins.jsonl",
+    "use_as_reference": true,
+    "reference_top_n": 20000
+  },
+  "analysis": {
+    "elite_size": 10,
+    "niche_similarity": 0.6,
+    "elite_max_per_scaffold": 2,
+    "elite_dataset_top_fraction": 0.01,
+    "success_score_threshold": -9.4,
+    "require_parent_improvement": false,
+    "require_novel": true,
+    "improvement_epsilon": 0.0,
+    "seed_scores_file": "seeds-le142-focus.json"
+  },
+  "potency": {
+    "model_dir": "../models/f2_pic50/experiment_v1"
+  },
+  "evaluation": {
+    "method": "exploratory_pareto",
+    "critic_interval": 5,
+    "critic_scorecard": {
+      "scorecard": "highlight",
+      "worst_k": 3,
+      "failed_k": 3,
+      "negative_vs_seed_k": 2
+    },
+    "context": {
+      "history_rounds": 2,
+      "neighbors_per_molecule": 3,
+      "max_chars": 40000,
+      "dataset_dir": "../models/f2_pic50/dataset_v1",
+      "documents": [
+        "../docs/critic-project-context.md"
+      ],
+      "assay_snapshot_dir": "../models/f2_pic50_data_audit"
+    },
+    "critic": {
+      "model": "qwen3-small",
+      "repair_model": "qwen3-small",
+      "max_attempts": 2,
+      "enable_thinking": true,
+      "reasoning_effort": "medium",
+      "max_output_tokens": 6000
+    },
+    "investigation": {
+      "max_hops": 1,
+      "max_total_tokens": 800000,
+      "max_hop_output_tokens": 2000,
+      "max_input_bytes": 100000,
+      "max_audit_input_bytes": 150000,
+      "critic_timeout_seconds": 600,
+      "audit_timeout_seconds": 600,
+      "auditor": {
+        "model": "qwen3-small",
+        "repair_model": "qwen3-small",
+        "max_attempts": 2,
+        "enable_thinking": false,
+        "reasoning_effort": "low",
+        "max_output_tokens": 6000
+      }
+    }
+  },
+  "planner": {
+    "enabled": true,
+    "model": "qwen3-small",
+    "reasoning_effort": "low",
+    "enable_thinking": false,
+    "max_attempts": 2,
+    "use_llm": true,
+    "max_rounds": 80,
+    "soft_threshold": -14.2,
+    "use_previous_critic": true,
+    "plateau_reseed": true,
+    "plateau_reseed_n": 2,
+    "plateau_reseed_max_similarity": 0.25,
+    "cluster_basin_reseed": false,
+    "crossover_enabled": true,
+    "crossover_n": 6,
+    "crossover_on_plateau_only": true,
+    "niche_local_patience": 10,
+    "niche_max_similarity_to_leader": 0.7,
+    "max_locals_on_leader_scaffold": 6,
+    "objective": "strong_diverse_lineages",
+    "use_experiment_memory": true,
+    "backtrack_archive": true,
+    "backtrack_score_threshold": -13.0,
+    "backtrack_max_similarity": 0.6,
+    "backtrack_max_size": 24,
+    "backtrack_max_per_scaffold": 2,
+    "backtrack_prefer_on_plateau": true,
+    "backtrack_max_fraction": 0.25,
+    "global_backtrack": true,
+    "global_backtrack_path": "../data/f2_inlimit_near_hits_backtrack.json",
+    "global_backtrack_max_size": 96,
+    "campaign_mode_enabled": true,
+    "campaign_best_offset": 0.5,
+    "campaign_min_rsi": 1,
+    "campaign_enum_grow_me_dock_slots": 24,
+    "enum_edits_enabled": true,
+    "enum_edits_n": 20,
+    "enum_edits_on_plateau_only": false,
+    "enum_shrink_enabled": true,
+    "enum_grow_enabled": true,
+    "enum_grow_me_dock_slots": 10,
+    "objective_prompt": "FOCUS: push the \u221214.0 in-limit oxadiazole hit (Cc1ccc(-c2nnc3oc(-c4cc(C5=CC=CC=CC5)cc5cc(F)c(C)c(C)c45)nn23)c(C)c1) and close cousins to Vina \u2264\u221214.2 @seed42. Filters ON (MW\u2264500/HA\u226436/rot\u22648). Stay on this Murcko: local F/Me/Cl/OH/OMe positional swaps, oxa\u2194thia, tiny linker edits. NO scaffold tourism / escape. Enum grow-me preferred. campaign_mode EXPLOIT until \u221214.2."
+  }
+}

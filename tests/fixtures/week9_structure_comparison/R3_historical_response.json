@@ -1,0 +1,47 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "annotations": null,
+        "audio": null,
+        "content": "{\n  \"stance\": \"exploit_lineage\",\n  \"focus_lineage_ids\": [\n    \"C1CCC(C2CC3CCCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1\",\n    \"C1CCC(C2CC(CCC3CC4CCCCC4C3)CC3CCCC3C2)CC1\"\n  ],\n  \"avoid_lineage_ids\": [],\n  \"knob_deltas\": {\n    \"niche_max_similarity_to_leader\": null,\n    \"backtrack_max_fraction\": null,\n    \"max_locals_on_leader_scaffold\": 2\n  },\n  \"rationale_short\": \"Exploit the two strongest lineages (<= -13.0) to deepen toward -13.5, as RSI is low and local high-sim edits are failing.\"\n}",
+        "function_call": null,
+        "reasoning": null,
+        "refusal": null,
+        "role": "assistant",
+        "tool_calls": null
+      },
+      "routed_experts": null,
+      "stop_reason": null,
+      "token_ids": null
+    }
+  ],
+  "created": 1793085554,
+  "ec_transfer_params": null,
+  "id": "chatcmpl-fc6a0b52-3144-97ae-a81f-61ee1c5409c1",
+  "kv_transfer_params": null,
+  "metrics": null,
+  "model": "Qwen/Qwen3.8-27B-FP8",
+  "moderation": null,
+  "object": "chat.completion",
+  "prompt_logprobs": null,
+  "prompt_text": null,
+  "prompt_token_ids": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.32.0-8999b8d3",
+  "usage": {
+    "completion_tokens": 194,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens": 1700,
+    "prompt_tokens_details": null,
+    "total_tokens": 1894
+  }
+}

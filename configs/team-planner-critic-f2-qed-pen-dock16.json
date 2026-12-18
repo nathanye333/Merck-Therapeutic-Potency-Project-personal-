@@ -1,0 +1,161 @@
+{
+  "mode": "team",
+  "round": {
+    "run_id": "team_f2_qed_pen_v3g_dock16",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 96,
+    "docking_budget": 16,
+    "docking_batch_size": 16,
+    "seed": 974528263,
+    "seeds_file": "seeds-f2-qed-pen.json",
+    "dock_seed_baseline": false,
+    "docking_budget_scope": "round"
+  },
+  "optimization_metric": {
+    "kind": "f2_qed_pen",
+    "weight": 10.0,
+    "direction": "minimize"
+  },
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 0,
+    "max_mw": 2000,
+    "max_heavy_atoms": 150,
+    "max_rotatable_bonds": 50
+  },
+  "generation": {
+    "model": "qwen3-small",
+    "search_mode": "diverse",
+    "max_attempts": 2,
+    "max_output_tokens": 6000,
+    "temperature": 0.55
+  },
+  "scoring": {
+    "model_path": "../models/chemprop_f2_full_cluster.ckpt",
+    "metadata_path": "../models/chemprop_f2_metadata.json",
+    "prediction_column": "F2",
+    "timeout_seconds": 300
+  },
+  "docking": {
+    "pH": 7.4,
+    "num_cpus": 1,
+    "timeout_seconds": 300,
+    "max_workers": 6,
+    "seed": 974528263
+  },
+  "selection": {
+    "weights": {
+      "potency": 0.65,
+      "diversity": 0.20,
+      "novelty": 0.15
+    },
+    "max_similarity": 0.88,
+    "max_per_scaffold": 2,
+    "scaffold_cap_modes": [
+      "local",
+      "diverse",
+      "explore"
+    ],
+    "mode_allocation": {
+      "local": 0.45,
+      "explore": 0.55
+    },
+    "exclude_reference_members": true,
+    "require_dockable": true,
+    "check_embedding": true
+  },
+  "dockstring_dataset": {
+    "path": "../data/dockstring-dataset.tsv",
+    "cluster_split_path": "../data/cluster_split.tsv",
+    "basin_index_path": "../data/f2_cluster_basins.jsonl",
+    "use_as_reference": true,
+    "reference_top_n": 20000
+  },
+  "analysis": {
+    "elite_size": 12,
+    "niche_similarity": 0.5,
+    "elite_max_per_scaffold": 2,
+    "elite_score_threshold": -9.5,
+    "success_score_threshold": -12.0,
+    "require_parent_improvement": false,
+    "require_novel": true,
+    "improvement_epsilon": 0.0,
+    "seed_scores_file": "seeds-f2-qed-pen.json"
+  },
+  "potency": {
+    "model_dir": "../models/f2_pic50/experiment_v1"
+  },
+  "evaluation": {
+    "method": "exploratory_pareto"
+  },
+  "planner": {
+    "enabled": true,
+    "model": "qwen3-small",
+    "reasoning_effort": "low",
+    "enable_thinking": false,
+    "max_attempts": 1,
+    "use_llm": false,
+    "max_rounds": 100,
+    "soft_threshold": -12.5,
+    "use_previous_critic": false,
+    "campaign_mode_enabled": false,
+    "campaign_best_offset": 1.5,
+    "campaign_min_rsi": 2,
+    "campaign_enum_grow_me_dock_slots": 4,
+    "enum_edits_enabled": true,
+    "enum_edits_n": 48,
+    "enum_edits_on_plateau_only": false,
+    "enum_grow_me_dock_slots": 4,
+    "aza_scan_enabled": true,
+    "aza_scan_n": 20,
+    "aza_scan_on_plateau_only": false,
+    "halo_migrate_enabled": true,
+    "halo_migrate_n": 20,
+    "halo_migrate_on_plateau_only": false,
+    "tool_parent_qed_floor": 0.79,
+    "tool_parent_qed_ceil": 0.85,
+    "brics_replace_enabled": true,
+    "brics_replace_n": 24,
+    "brics_replace_max": 24,
+    "brics_replace_on_plateau_only": false,
+    "plateau_reseed": true,
+    "plateau_reseed_n": 32,
+    "plateau_reseed_max_similarity": 0.35,
+    "cluster_basin_reseed": true,
+    "crossover_enabled": true,
+    "crossover_n": 16,
+    "crossover_on_plateau_only": false,
+    "niche_local_patience": 10,
+    "niche_max_similarity_to_leader": 0.50,
+    "qed_niche_slots": 3,
+    "qed_niche_floor": 0.79,
+    "diversity_niche_qed_floor": 0.55,
+    "crossover_qed_bridge": true,
+    "qed_partner_floor": 0.55,
+    "anti_grease_qed_floor": 0.55,
+    "high_qed_leader_dock_slots": 12,
+    "max_locals_on_leader_scaffold": 12,
+    "objective": "strong_diverse_lineages",
+    "display_score": "f2_qed_pen",
+    "objective_prompt": "QED-pen soft_threshold f≤−12.5 @ seed=974528263. LIVE best ≈−12.231. Deepen dock and/or raise QED on leaders; protect QED≥0.75. Meta may launch offline qed_pen_local_sar on selected elites. Reject QED≲0.55 grease; no BRICS/basin/reseed.",
+    "pose_reports": {
+      "enabled": false,
+      "max_chars": 600,
+      "include_parent_delta": true
+    },
+    "use_experiment_memory": true,
+    "backtrack_archive": true,
+    "backtrack_score_threshold": -7.5,
+    "backtrack_max_similarity": 0.55,
+    "backtrack_max_size": 32,
+    "backtrack_max_per_scaffold": 1,
+    "backtrack_prefer_on_plateau": true,
+    "backtrack_max_fraction": 0.5,
+    "global_backtrack": true,
+    "global_backtrack_path": "../data/f2_qed_pen_global_backtrack_f.json",
+    "global_backtrack_max_size": 64,
+    "n_workers": 10,
+    "n_per_worker": 5
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "mode": "team",
+  "round": {
+    "run_id": "team_f2_smoke",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 50,
+    "docking_budget": 8,
+    "docking_batch_size": 8,
+    "seed": 42,
+    "seeds": [
+      "COc1cccc(Nc2ncnc3ccccc23)c1"
+    ],
+    "docking_budget_scope": "round"
+  },
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 200,
+    "max_mw": 500,
+    "max_heavy_atoms": 36,
+    "max_rotatable_bonds": 8
+  },
+  "generation": {
+    "model": "qwen3-small",
+    "search_mode": "diverse",
+    "max_attempts": 2,
+    "max_output_tokens": 6000,
+    "temperature": 0.8
+  },
+  "planner": {
+    "enabled": true,
+    "model": "qwen3-small",
+    "reasoning_effort": "low",
+    "enable_thinking": false,
+    "max_attempts": 2,
+    "use_llm": true,
+    "max_rounds": 10,
+    "soft_threshold": -9.4
+  },
+  "scoring": {
+    "model_path": "../models/chemprop_f2_full_cluster.ckpt",
+    "metadata_path": "../models/chemprop_f2_metadata.json",
+    "prediction_column": "F2",
+    "timeout_seconds": 300
+  },
+  "max_similarity": 0.85,
+  "docking": {
+    "pH": 7.4,
+    "num_cpus": 2,
+    "timeout_seconds": 300
+  }
+}

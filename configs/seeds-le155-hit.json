@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "target": "F2",
+  "docking_seed": 974528263,
+  "roles": {
+    "elite": [
+      {
+        "smiles": "Cc1ccc2cc3c(c(-c4nn5c(-c6ccccc6F)nc(=O)n5o4)c2c1)CC1=C3C=CC=C(F)C1",
+        "score": -15.3,
+        "score_source": "push_r02@974528263",
+        "role": "elite",
+        "mw": 480.474,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "C[C@@H]1C=CC=CC2=C1Cc1c2cc2ccc(F)cc2c1-c1nn2c(-c3ccc(F)cn3)nc(=O)n2o1",
+        "score": -15.0,
+        "score_source": "sys_shrink@974528263",
+        "role": "elite",
+        "mw": 481.462,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "O=c1nc(-c2ccc(F)cn2)n2nc(-c3c4c(cc5ccc(F)cc35)C3=C(CC(F)=CC=C3)C4)on12",
+        "score": -15.0,
+        "score_source": "sys_shrink@974528263",
+        "role": "elite",
+        "mw": 485.425,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1ccc2cc3c(c(-c4nn5c(-c6cnccc6F)nc(=O)n5o4)c2c1)CC1=C3C=CC=C(F)C1",
+        "score": -15.2,
+        "score_source": "hammer_r08@974528263",
+        "role": "elite",
+        "mw": 481.462,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1nc(F)ccc1-c1nc(=O)n2oc(-c3c4c(cc5ccccc35)C3=C(C4)[C@@H](C)C=CC=C3)nn12",
+        "score": -15.2,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 477.499,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1nc(F)ccc1-c1nc(=O)n2oc(-c3c4c(cc5ccccc35)C3=C(C4)[C@H](C)C=CC=C3)nn12",
+        "score": -14.7,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 477.499,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1ncccc1-c1nc(=O)n2oc(-c3c4c(cc5ccc(F)cc35)C3=C(CC(F)=CC=C3)C4)nn12",
+        "score": -15.1,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 481.462,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1ncccc1-c1nc(=O)n2oc(-c3c4c(cc5ccc(Cl)cc35)C3=C(CC(F)=CC=C3)C4)nn12",
+        "score": -15.1,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 497.917,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1nc(F)ccc1-c1nc(=O)n2oc(-c3c4c(cc5ccc(Cl)cc35)C3=C(CC=CC=C3)C4)nn12",
+        "score": -15.1,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 497.917,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1nc(F)ccc1-c1nc(=O)n2oc(-c3c4c(cc5ccc(F)cc35)C3=C(CC=CC=C3)C4)nn12",
+        "score": -15.1,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 481.462,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1nc(F)ccc1-c1nc(=O)n2oc(-c3c4c(cc5ccc(F)cc35)C3=C(CCCCC3)C4)nn12",
+        "score": -15.1,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 485.494,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "O=c1nc(-c2ccc(F)cc2F)n2nc(-c3c4c(cc5ccc(F)cc35)C3=C(CC=CC=C3)C4)on12",
+        "score": -15.1,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 484.437,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "O=c1nc(-c2cccnc2F)n2nc(-c3c4c(cc5ccc(F)cc35)C3=C(CC(F)=CC=C3)C4)on12",
+        "score": -15.0,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 485.425,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      },
+      {
+        "smiles": "Cc1cc(F)ncc1-c1nc(=O)n2oc(-c3c4c(cc5ccccc35)C3=C(C4)[C@@H](C)C=CC=C3)nn12",
+        "score": -15.1,
+        "score_source": "le155@974528263",
+        "role": "elite",
+        "mw": 477.499,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      }
+    ],
+    "near_hit": [],
+    "diverse": []
+  }
+}

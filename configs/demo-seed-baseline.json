@@ -1,0 +1,39 @@
+{
+  "mode": "demo",
+  "round": {
+    "run_id": "demo_seed_baseline",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 4,
+    "docking_budget": 5,
+    "docking_batch_size": 4,
+    "dock_seed_baseline": true,
+    "seed": 974528263,
+    "seeds": [
+      "c1ccccc1"
+    ]
+  },
+  "proposals_file": "../examples/seed-baseline-proposals.json",
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 40,
+    "max_mw": 500
+  },
+  "selection": {
+    "weights": {
+      "potency": 0.6,
+      "diversity": 0.4,
+      "novelty": 0.0
+    },
+    "max_similarity": 1.0,
+    "max_per_scaffold": null,
+    "exclude_reference_members": false,
+    "require_dockable": true,
+    "check_embedding": true
+  },
+  "analysis": {
+    "elite_size": 5,
+    "niche_similarity": 0.7,
+    "require_novel": false
+  }
+}

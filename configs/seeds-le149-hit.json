@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "target": "F2",
+  "docking_seed": 974528263,
+  "roles": {
+    "elite": [
+      {
+        "smiles": "Cc1ccc2cc3c(c(-c4nn5c(-c6ccc(F)nc6F)nc(=O)n5o4)c2c1)CC1=C3N=CC=CC1",
+        "inchikey": "FZACGEXQCTZENQ-UHFFFAOYSA-N",
+        "score": -14.9,
+        "score_source": "HIT_le145@974528263",
+        "scaffold": "O=c1nc(-c2cccnc2)n2nc(-c3c4c(cc5ccccc35)C3=C(CC=CC=N3)C4)on12",
+        "generic_scaffold": null,
+        "role": "elite",
+        "top_fraction": null,
+        "candidate_id": null,
+        "qed": 0.3445800329610888,
+        "mw": 482.4500000000003,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0,
+        "formula": "C26H16F2N6O2"
+      }
+    ],
+    "diverse": []
+  },
+  "parameters": {
+    "n_elite": 1,
+    "n_diverse": 0,
+    "elite_max_similarity": 0.55,
+    "diverse_max_similarity": 0.55,
+    "diverse_min_score": null
+  },
+  "warnings": [
+    "HIT-only seed pack for le149 exploit: dock_seed_baseline requires exactly one seed."
+  ]
+}

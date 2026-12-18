@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "target": "F2",
+  "created_at": "2026-10-29T06:48:40.988662+00:00",
+  "note": "Near-threshold push seeds @ seed=974528263 (ground truth).",
+  "roles": {
+    "elite": [
+      {
+        "smiles": "Cc1cc(F)cc(-c2cc3ccc(C)cc3c(-c3nn4c(-c5ccc(F)cc5)nc(=O)n4o3)c2C)c1",
+        "score": -13.9,
+        "score_source": "redock@974528263",
+        "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccccc34)on12",
+        "role": "elite",
+        "mw": 482.49,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_879fe95181f211fb0fe5e756",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 3
+      },
+      {
+        "smiles": "Cc1cc(F)cc(-c2cc3ccc(C)cc3c(-c3nn4c(-c5ccc(F)cc5)nc(=O)n4s3)c2C)c1",
+        "score": -13.8,
+        "score_source": "redock@974528263",
+        "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccccc34)sn12",
+        "role": "elite",
+        "mw": 498.56,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_efc32d72dafb9dc00edfaf4d",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 3
+      },
+      {
+        "smiles": "Cc1ccc(-c2nnc3sc(-c4cc(C5=CC=CC=CC5)cc5cc(F)c(F)c(C)c45)nn23)c(N)c1",
+        "score": -13.8,
+        "score_source": "redock@974528263",
+        "scaffold": "C1=CC=C(c2cc(-c3nn4c(-c5ccccc5)nnc4s3)c3ccccc3c2)CC=C1",
+        "role": "elite",
+        "mw": 497.57,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_b0bdb3f047c860a6b097d91e",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 3
+      },
+      {
+        "smiles": "Cc1cc(C)cc(-c2cc(OCc3nc4c(N)[nH]c(N)nc-4c3F)nc3c(C)c(C)cc-3c2F)c1",
+        "score": -13.7,
+        "score_source": "redock@974528263",
+        "scaffold": "c1ccc(-c2cc3cccc-3nc(OCc3cc4nc[nH]cc-4n3)c2)cc1",
+        "role": "elite",
+        "mw": 474.52,
+        "heavy_atoms": 35,
+        "rotatable_bonds": 4,
+        "candidate_id": "mol_8cbc50f40240370c49df2616",
+        "score_seed": 974528263,
+        "ha": 35,
+        "rot": 4
+      },
+      {
+        "smiles": "Cc1ccc(-c2nnc3sc(-c4cc(C5=CC=CC=CC5)cc5cc(F)c(F)c(C)c45)nn23)c(O)c1",
+        "score": -13.7,
+        "score_source": "redock@974528263",
+        "scaffold": "C1=CC=C(c2cc(-c3nn4c(-c5ccccc5)nnc4s3)c3ccccc3c2)CC=C1",
+        "role": "elite",
+        "mw": 498.56,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_0b6c2a2bc4f718a18f64e982",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 3
+      },
+      {
+        "smiles": "Cc1cc(O)c(-c2nnc3sc(-c4cc(-c5cccc(C)c5F)cc5cccc(C)c45)nn23)c(F)c1",
+        "score": -13.5,
+        "score_source": "redock@974528263",
+        "scaffold": "c1ccc(-c2cc(-c3nn4c(-c5ccccc5)nnc4s3)c3ccccc3c2)cc1",
+        "role": "elite",
+        "mw": 498.56,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_14deacac64cd9fbf8c4c480e",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 3
+      },
+      {
+        "smiles": "Cc1cc(C(F)(F)F)cc(-c2cc3cc(C)c(C)c-3nc(Oc3nc4c(F)nc(N)nc4o3)c2)c1C",
+        "score": -13.4,
+        "score_source": "redock@974528263",
+        "scaffold": "c1ccc(-c2cc3cccc-3nc(Oc3nc4cncnc4o3)c2)cc1",
+        "role": "elite",
+        "mw": 497.45,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_ab412346e3e15900943d999c",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 3
+      },
+      {
+        "smiles": "Cc1cc(C)cc(-c2cc(-c3nn4c(-c5ccc(C)[nH]c5=O)nnc4s3)c3cc(F)c(F)cc3c2)c1",
+        "score": -13.4,
+        "score_source": "redock@974528263",
+        "scaffold": "O=c1[nH]cccc1-c1nnc2sc(-c3cc(-c4ccccc4)cc4ccccc34)nn12",
+        "role": "elite",
+        "mw": 499.55,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_29346157d9a48a9f38eea532",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 3
+      },
+      {
+        "smiles": "Cc1cc(F)cc(F)c1-c1nc2c3ccc(F)cc3nc(N3CCC(c4cccc(F)c4)CC3)n2n1",
+        "score": -11.4,
+        "score_source": "redock@974528263",
+        "scaffold": "c1ccc(-c2nc3c4ccccc4nc(N4CCC(c5ccccc5)CC4)n3n2)cc1",
+        "role": "elite",
+        "mw": 491.49,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_15ab5c9ec99f6909c373f401",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 3
+      }
+    ],
+    "diverse": [
+      {
+        "smiles": "Cc1cc(C)cc(-c2cc(OCC3=CNC4=NC(N)=NC(N)=NC4=C3O)nc3cc(F)cc-3c2F)c1",
+        "score": -13.2,
+        "score_source": "redock@974528263",
+        "scaffold": "C1=NC=NC2=CC(COc3cc(-c4ccccc4)cc4cccc-4n3)=CNC2=N1",
+        "role": "diverse",
+        "mw": 489.49,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 4,
+        "candidate_id": "mol_ad30e8ccb7c27d169e636640",
+        "score_seed": 974528263,
+        "ha": 36,
+        "rot": 4
+      },
+      {
+        "smiles": "Cc1cc(C)c(F)c(-c2cc3c(c(-c4nn5c(-c6ccc(F)cc6F)nnc5s4)c2C)CC=C3)c1",
+        "score": -12.9,
+        "score_source": "redock@974528263",
+        "scaffold": "C1=Cc2cc(-c3ccccc3)cc(-c3nn4c(-c5ccccc5)nnc4s3)c2C1",
+        "role": "diverse",
+        "mw": 488.54,
+        "heavy_atoms": 35,
+        "rotatable_bonds": 3,
+        "candidate_id": "mol_d821dcb6494edd864edf4cd6",
+        "score_seed": 974528263,
+        "ha": 35,
+        "rot": 3
+      },
+      {
+        "smiles": "Cc1ccc(S(=O)(=O)n2ccc(-c3cc(C4=CC=CC=CC4)cc4cc(F)c(F)cc34)n2)cc1",
+        "score": -12.7,
+        "score_source": "redock@974528263",
+        "scaffold": "O=S(=O)(c1ccccc1)n1ccc(-c2cc(C3=CC=CC=CC3)cc3ccccc23)n1",
+        "role": "diverse",
+        "mw": 474.53,
+        "heavy_atoms": 34,
+        "rotatable_bonds": 4,
+        "candidate_id": "mol_45421ff8cc99eb21d2a3d971",
+        "score_seed": 974528263,
+        "ha": 34,
+        "rot": 4
+      }
+    ]
+  },
+  "parameters": {
+    "n_elite": 9,
+    "n_diverse": 3,
+    "accept": "team_limits_mw200_500_ha36_rot8",
+    "limits": {
+      "min_mw": 200.0,
+      "max_mw": 500.0,
+      "max_heavy_atoms": 36,
+      "max_rotatable_bonds": 8
+    }
+  },
+  "docking_seed": 974528263
+}

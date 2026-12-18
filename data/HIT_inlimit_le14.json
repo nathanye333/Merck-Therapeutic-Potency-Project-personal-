@@ -1,0 +1,19 @@
+{
+  "smiles": "Cc1ccc(-c2nnc3sc(-c4cc(C5=CC=CC=CC5)cc5cc(F)c(F)c(C)c45)nn23)c(O)c1",
+  "score_seed5": -14.0,
+  "score_seed42": -13.9,
+  "mw": 498.5580000000002,
+  "heavy_atoms": 36,
+  "rotatable_bonds": 3,
+  "qed": 0.28636342866484604,
+  "limits": {
+    "max_mw": 500,
+    "max_heavy_atoms": 36,
+    "max_rotatable_bonds": 8
+  },
+  "note": "Me-grow on shrink of oversize -13.7 parent; Vina@974528263=-13.7 (ground truth). Historical: seed5=-14.0, seed42=-13.9.",
+  "lineage": "oversize -13.7 (mw503) \u2192 strip F \u2192 -13.6 in-limit \u2192 add Me \u2192 this hit",
+  "score": -13.7,
+  "seed": 974528263,
+  "score_seed974528263": -13.7
+}

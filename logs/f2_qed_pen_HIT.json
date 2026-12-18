@@ -1,0 +1,8 @@
+{
+  "objective": -12.231079841182131,
+  "dock": -14.6,
+  "qed": 0.7631079841182131,
+  "smiles": "CC1=NC=C2C=C[C@@]3(C=C2N1)N=C(c1cc(C)cc([C@@H]2N=c4cccc(C)c4=N2)c1)C=NN3",
+  "score_source": "live_dockstring_parent_sar_v5",
+  "threshold": -11.5
+}

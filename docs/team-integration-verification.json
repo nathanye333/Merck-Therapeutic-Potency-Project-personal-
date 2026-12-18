@@ -1,0 +1,108 @@
+{
+  "branch": "codex/controller-integration",
+  "controller_base": "dde7072c4ffc7762e6a3a7a8294dc099d751b5fb",
+  "dockstring_f2_preflight": "passed; no new docking calculation",
+  "downloaded_model": {
+    "descriptor_count": 0,
+    "exported_model": "model_0/best.pt",
+    "maximum_absolute_prediction_difference": 1.0000000010279564e-06,
+    "model_sha256": "5cf9fea4d573d95bb12a224f1ba624c9313d20946ae5940cde0bef30c4b95ab9",
+    "reference_prediction_rows_checked": 32,
+    "source_archive": "chemprop_f2_model_10ep.zip",
+    "version_basis": "validated local inference; original training versions not supplied"
+  },
+  "legacy_demo": "fresh round and unchanged resume passed, synthetic scores",
+  "legacy_nrp_run": {
+    "copied_sqlite": true,
+    "exports_byte_identical": 6,
+    "new_api_prediction_docking_calls": 0,
+    "run_id": "part4_f2_nrp"
+  },
+  "native_cli_tests": {
+    "command": ".venv/bin/python -m pytest -q -m native tests/test_native_scoring.py",
+    "descriptor_dimensions": [
+      0,
+      10
+    ],
+    "passed": 2,
+    "weights": "temporary untrained fixtures, no scientific interpretation"
+  },
+  "offline_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "deselected": 6,
+    "passed": 78,
+    "skipped": 2,
+    "subtests_passed": 6
+  },
+  "packaging": {
+    "editable_install": "passed",
+    "pip_check": "passed",
+    "wheel_build_and_package_contents": "passed"
+  },
+  "real_team_f2_round": {
+    "best_docked": {
+      "direction": "minimize",
+      "endpoint": "F2_docking_score",
+      "score": -7.6,
+      "units": "kcal/mol"
+    },
+    "best_predicted": {
+      "direction": "minimize",
+      "endpoint": "F2_docking_score",
+      "score": -7.802893,
+      "units": "kcal/mol"
+    },
+    "counts": {
+      "docking_attempts": 1,
+      "docking_failed_or_interrupted": 0,
+      "docking_succeeded": 1,
+      "duplicates": 0,
+      "eligible": 4,
+      "filtered": 0,
+      "invalid": 0,
+      "predicted": 4,
+      "prediction_failed": 0,
+      "proposed": 4,
+      "selected": 1,
+      "unique_valid_molecules": 4,
+      "valid_proposals": 4
+    },
+    "earlier_attempt": {
+      "api_calls": 1,
+      "docking_attempts": 0,
+      "reason": "Two of four generated molecules failed chemistry validation; original one-attempt run retained.",
+      "run_id": "team_f2_smoke",
+      "status": "failed_generation_validation"
+    },
+    "generation_api_calls": 1,
+    "generation_tokens": {
+      "completion_tokens": 523,
+      "prompt_tokens": 797,
+      "total_tokens": 1320
+    },
+    "is_synthetic": false,
+    "new_api_prediction_docking_calls_on_resume": 0,
+    "poses": [
+      {
+        "candidate_id": "mol_1c0d2dc388739fbfb3540884",
+        "readable_poses": 9
+      }
+    ],
+    "resume_exports_byte_identical": 6,
+    "run_id": "team_f2_smoke_repair",
+    "status": "completed"
+  },
+  "teammate_merge_parent": "087ceabd043c14876fe08fd42b20663b4bb3bfdb",
+  "verified_on": "2026-10-07",
+  "versions": {
+    "chemprop": "2.3.1",
+    "dockstring": "0.3.4",
+    "numpy": "2.5.3",
+    "openai": "2.54.0",
+    "openbabel-wheel": "3.1.1.23",
+    "pandas": "3.0.6",
+    "pydantic": "2.13.5",
+    "rdkit": "2026.3.6",
+    "torch": "2.14.1"
+  }
+}

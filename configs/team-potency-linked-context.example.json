@@ -1,0 +1,89 @@
+{
+  "mode": "team",
+  "round": {
+    "run_id": "team_f2_seed_baseline_potency",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 4,
+    "docking_budget": 5,
+    "docking_batch_size": 4,
+    "seed": 42,
+    "seeds": [
+      "COc1cccc(Nc2ncnc3ccccc23)c1"
+    ],
+    "dock_seed_baseline": true
+  },
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 200,
+    "max_mw": 500,
+    "max_heavy_atoms": 36,
+    "max_rotatable_bonds": 8
+  },
+  "generation": {
+    "model": "qwen3-small",
+    "search_mode": "diverse",
+    "max_attempts": 2,
+    "max_output_tokens": 6000,
+    "temperature": 0.8
+  },
+  "scoring": {
+    "model_path": "../models/chemprop_f2_model_10ep/model_0/best.pt",
+    "metadata_path": "../models/chemprop_f2_model_10ep/controller-metadata.json",
+    "prediction_column": "F2",
+    "timeout_seconds": 300
+  },
+  "docking": {
+    "pH": 7.4,
+    "num_cpus": 2,
+    "timeout_seconds": 300
+  },
+  "selection": {
+    "weights": {
+      "potency": 0.6,
+      "diversity": 0.4,
+      "novelty": 0.0
+    },
+    "max_similarity": 1.0,
+    "max_per_scaffold": null,
+    "require_dockable": true,
+    "check_embedding": true,
+    "exclude_reference_members": false
+  },
+  "analysis": {
+    "elite_size": 5,
+    "niche_similarity": 0.7,
+    "require_novel": false
+  },
+  "potency": {
+    "model_dir": "../models/f2_pic50/experiment_v1"
+  },
+  "evaluation": {
+    "method": "exploratory_pareto",
+    "context": {
+      "history_rounds": 5,
+      "neighbors_per_molecule": 3,
+      "max_chars": 100000,
+      "dataset_dir": "../models/f2_pic50/dataset_v1",
+      "documents": [
+        "../docs/critic-project-context.md"
+      ],
+      "assay_snapshot_dir": "../models/f2_pic50_data_audit"
+    },
+    "critic": {
+      "model": "qwen3-small",
+      "max_output_tokens": 6000
+    },
+    "investigation": {
+      "max_hops": 2,
+      "max_total_tokens": 400000,
+      "max_hop_output_tokens": 2000,
+      "max_input_bytes": 100000,
+      "max_audit_input_bytes": 200000,
+      "auditor": {
+        "model": "qwen3-small",
+        "max_output_tokens": 4000
+      }
+    }
+  }
+}

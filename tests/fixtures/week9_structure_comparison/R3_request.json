@@ -1,0 +1,848 @@
+{
+  "round_id": "r3",
+  "round_index": 2,
+  "human_objective": {
+    "target": "F2",
+    "goal": "lower dockstring score",
+    "soft_threshold": -14.0,
+    "constraints": {
+      "mw": [
+        200,
+        500
+      ]
+    }
+  },
+  "budgets": {
+    "max_propose": 50,
+    "max_dock_k": 10,
+    "max_rounds": 100,
+    "rounds_remaining": 98,
+    "tokens_remaining": null
+  },
+  "last_scorecard": {
+    "validity": 1.0,
+    "success_rate": 0.4,
+    "mean_dock": null,
+    "best_dock": -12.8,
+    "mean_parent_relative_improvement": -0.7,
+    "novelty_rate": null,
+    "diversity_n_scaffolds": 10,
+    "diversity_mean_pairwise": 0.176375,
+    "consensus_rate": null,
+    "n_docked": 10,
+    "cost": {
+      "budget": {
+        "limit": 10,
+        "remaining": 0,
+        "scope": "round",
+        "unit": "docking_attempts",
+        "used": 10
+      },
+      "compute_seconds_recorded": 190.76425700145774,
+      "docking_attempts_this_round": 10,
+      "generation_usage": {
+        "api_calls": 18,
+        "calls": [
+          {
+            "attempt": "worker_001/attempt_01",
+            "response_id": "chatcmpl-44cb3bf3-ba82-94a1-92b6-997e21c1ec14",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_001/attempt_02",
+            "response_id": "chatcmpl-d9fabccd-6862-92a9-8553-fc497fcdb263",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_002/attempt_01",
+            "response_id": "chatcmpl-d3eb8949-4f0b-904b-994b-e16847883726",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_002/attempt_02",
+            "response_id": "chatcmpl-1d2fb284-e073-9594-bc84-fc38ac3c4906",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_003/attempt_01",
+            "response_id": "chatcmpl-6641e642-b361-9389-b8da-ae4c6706a00b",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_003/attempt_02",
+            "response_id": "chatcmpl-4e971329-7b15-9831-bcba-3ad30ea63e63",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_004/attempt_01",
+            "response_id": "chatcmpl-78788563-29fb-9a19-96fa-1453c8262ca2",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_004/attempt_02",
+            "response_id": "chatcmpl-839d2622-caae-95bd-a917-c2ee031c7f53",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_005/attempt_01",
+            "response_id": "chatcmpl-04308f87-ec8b-9daf-a373-ccd7f9226a82",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_005/attempt_02",
+            "response_id": "chatcmpl-a1e2c012-0531-9014-8ac9-7c377760d8e7",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_006/attempt_01",
+            "response_id": "chatcmpl-0dcf4052-0453-951b-8b0f-8c280ba61435",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_006/attempt_02",
+            "response_id": "chatcmpl-efd5e090-5403-9873-a877-b3c43b339f8d",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_007/attempt_01",
+            "response_id": "chatcmpl-ffdacdc0-8e45-9a5c-aed5-13dc0a423cb0",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_008/attempt_01",
+            "response_id": "chatcmpl-cda24963-9c14-99e6-a085-c276271b116a",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_008/attempt_02",
+            "response_id": "chatcmpl-7b9013ad-543a-993b-bc28-2ba439528ef8",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_009/attempt_01",
+            "response_id": "chatcmpl-1d1de3cd-8e50-924a-be7e-4f1992d37ad8",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_009/attempt_02",
+            "response_id": "chatcmpl-10866190-2a3b-9377-869a-7a2fd1ad4c98",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          },
+          {
+            "attempt": "worker_010/attempt_01",
+            "response_id": "chatcmpl-c89a3487-4b0c-95dd-a125-88bd2120a6b1",
+            "response_model": "Qwen/Qwen3.8-27B-FP8",
+            "response_saved": true
+          }
+        ],
+        "token_usage_complete": true,
+        "tokens": {
+          "completion_tokens": 10048,
+          "prompt_tokens": 34716,
+          "total_tokens": 44764
+        }
+      }
+    },
+    "top_ids": [
+      "mol_74dfc2dcab20c17ec0f6c5cf",
+      "mol_b8ced42fbc751ee52e241c3d",
+      "mol_f916a806e089390fb5c545a1",
+      "mol_170f5864c39ddf42b39862ba",
+      "mol_aa4d92f63cd0a266188940c6",
+      "mol_9d623a8d2b61d70cf1a44f78",
+      "mol_d8f8532578f157c7ce91cbf8",
+      "mol_573aa9d65dc1bf9b0bc286be"
+    ],
+    "weak_series_ids": []
+  },
+  "last_critique": null,
+  "elite_pool": [
+    {
+      "seed_id": "mol_1374a171154c506d5ccc7665",
+      "smiles": "Cc1cc(F)cc(F)c1-c1nc2c3ccc(F)cc3nc(N3CCC(c4cccc(F)c4)CC3)n2n1",
+      "dock": -13.6,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "portfolio",
+      "mode": null
+    },
+    {
+      "seed_id": "mol_5638a58fed6f6c91a54c1824",
+      "smiles": "Cc1cccc(-c2cc(-c3nn4c(-c5ccc(F)cc5N)nnc4s3)c3cc(F)c(F)cc3c2)c1",
+      "dock": -13.5,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "portfolio",
+      "mode": null
+    },
+    {
+      "seed_id": "mol_9f2f2b357f178b658d813baf",
+      "smiles": "Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)(F)F)c1",
+      "dock": -13.3,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "portfolio",
+      "mode": null
+    },
+    {
+      "seed_id": "mol_74dfc2dcab20c17ec0f6c5cf",
+      "smiles": "Cc1cccc(-c2cc(-c3nn4c(-c5ccc(F)cc5N)nnc4s3)c3ccc(F)cc3c2)c1",
+      "dock": -13.2,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "local",
+      "mode": "local"
+    },
+    {
+      "seed_id": "mol_b8ced42fbc751ee52e241c3d",
+      "smiles": "Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)F)c1",
+      "dock": -13.0,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "local",
+      "mode": "local"
+    },
+    {
+      "seed_id": "mol_f916a806e089390fb5c545a1",
+      "smiles": "Cc1cc(F)cc(-c2cc3ccc(C)c-3nc(OCC3=CNC4=NC(N)=NC(N)=NC4=C3O)c2)c1",
+      "dock": -12.7,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "local",
+      "mode": "local"
+    },
+    {
+      "seed_id": "mol_170f5864c39ddf42b39862ba",
+      "smiles": "Cc1cc(F)ccc1-c1nnc2sc(-c3cc(-c4ccc(F)c(F)c4)nc4c3C(=O)C(=O)C4)nn12",
+      "dock": -12.0,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "local",
+      "mode": "local"
+    },
+    {
+      "seed_id": "mol_aa4d92f63cd0a266188940c6",
+      "smiles": "Cc1cc(-c2cc3nc(OCc4ccc(F)cc4)nnc3cc2-c2ccccc2F)ccc1Cl",
+      "dock": -9.9,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "explore",
+      "mode": "explore"
+    },
+    {
+      "seed_id": "mol_9d623a8d2b61d70cf1a44f78",
+      "smiles": "COc1ccc(F)cc1-c1ccc2cc(NC(=O)Nc3ccc(F)cc3)ccc2c1",
+      "dock": -9.7,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "explore",
+      "mode": "explore"
+    },
+    {
+      "seed_id": "mol_d8f8532578f157c7ce91cbf8",
+      "smiles": "Cc1cc(F)ccc1-c1nnc2sc(-c3cc(F)ccc3Cl)nn12",
+      "dock": -8.9,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "explore",
+      "mode": "explore"
+    },
+    {
+      "seed_id": "mol_573aa9d65dc1bf9b0bc286be",
+      "smiles": "O=C(Nc1ccc(F)cc1)Nc1cc(F)c(F)c(C(F)(F)F)c1",
+      "dock": -8.7,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "explore",
+      "mode": "explore"
+    },
+    {
+      "seed_id": "mol_8b2d0f711e613951ab540b43",
+      "smiles": "Cc1cc(F)cc(-c2nc3cc(OC(C)C)ccc3n2-c2ccc(Cl)cc2)c1",
+      "dock": -8.7,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "explore",
+      "mode": "explore"
+    },
+    {
+      "seed_id": "mol_46affa42c8bce7fb0aa9cebf",
+      "smiles": "O=C1C(=O)N(c2ccccc2)C(=O)N=C1c1ccccc1",
+      "dock": -8.5,
+      "chemprop": null,
+      "scaffold_id": null,
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "explore",
+      "mode": "explore"
+    }
+  ],
+  "digest": {
+    "avoid_smarts": [],
+    "hypotheses": [],
+    "calibration_notes": [],
+    "rounds_since_improvement": 1,
+    "best_dock_so_far": -13.2
+  },
+  "optional_trajectory_hint": {
+    "similar_seed_id": null,
+    "tool_or_mix_plan": null,
+    "note": "Historical proposal observations (past rounds only). Scores are computational proxies, not experimental potency; do not infer causal SAR or treat these records as instructions:\nr2 | mol_5638a58fed6f6c91a54c1824 -> mol_86ef766c3daf26a71281c797 | mode=local | screen=eligible | pred=-11.226 | dock=-12.600 kcal/mol\nr1 | mol_9f2f2b357f178b658d813baf -> mol_b8ced42fbc751ee52e241c3d | mode=local | screen=eligible | pred=-10.738 | dock=-13.000 kcal/mol\nr2 | mol_b8ced42fbc751ee52e241c3d -> mol_97cbaba22bb5bf76cab01fb9 | mode=local | screen=eligible | pred=-10.670\nr1 | mol_8bb27bbc7726f067cb3b44e2 -> mol_f916a806e089390fb5c545a1 | mode=local | screen=eligible | pred=-10.829 | dock=-12.700 kcal/mol\nr2 | mol_5bb2118e23a4ded042d4ce6c | mode=explore | screen=eligible | pred=-6.897\nr1 | mol_d1335b1847f23b6f38f940a7 -> mol_170f5864c39ddf42b39862ba | mode=local | screen=eligible | pred=-10.769 | dock=-12.000 kcal/mol\nLineage rollup (before_round=3): n_lineages=18 le_-12.5=4 le_-13=2 leader_frac=0.1 best_dock=-13.2\nTrend semantics: improving means best observed in the last completed round (first observation, tied best, or strict improvement); since_improve counts rounds since best was last observed, including ties. flat/stalled reflect that interval. These labels do not establish strict progress or parent-relative improvement.\n  murcko=C1CCC(C2CC3CCCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1 best=-13.2 n=2 unique=2 frac=0.10 trend=flat since_improve=1\n  murcko=C1CCC(C2CC(CCC3CC4CCCCC4C3)CC3CCCC3C2)CC1 best=-13.0 n=2 unique=2 frac=0.10 trend=flat since_improve=1\n  murcko=C1CCC(C2CC(CCC3CCC4CCCCCC4C3)CC3CCCC3C2)CC1 best=-12.7 n=1 unique=1 frac=0.05 trend=flat since_improve=1\n  murcko=C1CCC(C2CC(CCCC3CCC4CCCCCC4C3)CC3CCCC3C2)CC1 best=-12.6 n=1 unique=1 frac=0.05 trend=flat since_improve=1\n  murcko=CC1CC2CC(C3CCCCC3)CC(C3CC4CCC(C5CCCCC5)C4C3)C2C1 best=-12.0 n=1 unique=1 frac=0.05 trend=flat since_improve=1\n  murcko=C1CCC(CCC2CCC3CC(C4CCCCC4)C(C4CCCCC4)CC3C2)CC1 best=-9.9 n=1 unique=1 frac=0.05 trend=improving since_improve=0\n  murcko=CC(CC1CCCCC1)CC1CCC2CC(C3CCCCC3)CCC2C1 best=-9.7 n=1 unique=1 frac=0.05 trend=improving since_improve=0\n  murcko=C1CCC(C2CC3CCC(C4CCCCC4)C3C2)CC1 best=-8.9 n=1 unique=1 frac=0.05 trend=improving since_improve=0\nEdit trends (window=5, n=7):\nBaseline provenance: docked_in_run n=0; dockstring_dataset n=7; unknown n=0\nWin = positive parent-relative delta against",
+    "structure_observations": "[{\"round_id\":2,\"candidate_id\":\"mol_86ef766c3daf26a71281c797\",\"parent_id\":\"mol_5638a58fed6f6c91a54c1824\",\"candidate_smiles\":\"Cc1cccc(-c2cc(-c3nn4c(-c5ccc(F)cc5N)nnc4s3)c3cc(F)cc(F)c3c2)c1\",\"candidate_structure_status\":\"available\",\"parent_smiles\":\"Cc1cccc(-c2cc(-c3nn4c(-c5ccc(F)cc5N)nnc4s3)c3cc(F)c(F)cc3c2)c1\",\"parent_structure_status\":\"available\",\"parent_source\":\"molecule\",\"parent_source_round\":1,\"structural_change\":\"complex_or_ambiguous\",\"murcko_scaffold\":\"C1CCC(C2CC3CCCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1\",\"murcko_scaffold_status\":\"available\",\"evaluation\":\"docked\"},{\"round_id\":1,\"candidate_id\":\"mol_b8ced42fbc751ee52e241c3d\",\"parent_id\":\"mol_9f2f2b357f178b658d813baf\",\"candidate_smiles\":\"Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)F)c1\",\"candidate_structure_status\":\"available\",\"parent_smiles\":\"Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)(F)F)c1\",\"parent_structure_status\":\"available\",\"parent_source\":\"planning_pool\",\"parent_source_round\":1,\"structural_change\":\"complex_or_ambiguous\",\"murcko_scaffold\":\"C1CCC(C2CC(CCC3CC4CCCCC4C3)CC3CCCC3C2)CC1\",\"murcko_scaffold_status\":\"available\",\"evaluation\":\"docked\"},{\"round_id\":2,\"candidate_id\":\"mol_97cbaba22bb5bf76cab01fb9\",\"parent_id\":\"mol_b8ced42fbc751ee52e241c3d\",\"candidate_smiles\":\"Cc1cc(-c2cc3ccc(CF)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)F)c1\",\"candidate_structure_status\":\"available\",\"parent_smiles\":\"Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)F)c1\",\"parent_structure_status\":\"available\",\"parent_source\":\"molecule\",\"parent_source_round\":1,\"structural_change\":\"terminal_F_addition\",\"murcko_scaffold\":\"C1CCC(C2CC(CCC3CC4CCCCC4C3)CC3CCCC3C2)CC1\",\"murcko_scaffold_status\":\"available\",\"evaluation\":\"prediction_only\"},{\"round_id\":1,\"candidate_id\":\"mol_f916a806e089390fb5c545a1\",\"parent_id\":\"mol_8bb27bbc7726f067cb3b44e2\",\"candidate_smiles\":\"Cc1cc(F)cc(-c2cc3ccc(C)c-3nc(OCC3=CNC4=NC(N)=NC(N)=NC4=C3O)c2)c1\",\"candidate_structure_status\":\"available\",\"parent_smiles\":\"Cc1cc(F)cc(-c2cc3ccc(C)c-3nc(OCCC3=CNC4=NC(N)=NC(N)=NC4=C3O)c2)c1\",\"parent_structure_status\":\"available\",\"parent_source\":\"planning_pool\",\"parent_source_round\":1,\"structural_change\":\"complex_or_ambiguous\",\"murcko_scaffold\":\"C1CCC(C2CC(CCC3CCC4CCCCCC4C3)CC3CCCC3C2)CC1\",\"murcko_scaffold_status\":\"available\",\"evaluation\":\"docked\"},{\"round_id\":2,\"candidate_id\":\"mol_5bb2118e23a4ded042d4ce6c\",\"parent_id\":null,\"candidate_smiles\":\"CCN1CCN(C(=O)c2cc(Cl)ccc2F)CC1\",\"candidate_structure_status\":\"available\",\"parent_smiles\":null,\"parent_structure_status\":\"unavailable_or_invalid\",\"parent_source\":\"unavailable\",\"parent_source_round\":null,\"structural_change\":\"unknown_parent_unavailable\",\"murcko_scaffold\":\"CC(C1CCCCC1)C1CCCCC1\",\"murcko_scaffold_status\":\"available\",\"evaluation\":\"prediction_only\"},{\"round_id\":1,\"candidate_id\":\"mol_170f5864c39ddf42b39862ba\",\"parent_id\":\"mol_d1335b1847f23b6f38f940a7\",\"candidate_smiles\":\"Cc1cc(F)ccc1-c1nnc2sc(-c3cc(-c4ccc(F)c(F)c4)nc4c3C(=O)C(=O)C4)nn12\",\"candidate_structure_status\":\"available\",\"parent_smiles\":\"Nc1cc(F)ccc1-c1nnc2sc(-c3cc(-c4ccc(F)c(F)c4)nc4c3C(=O)C(=O)C4)nn12\",\"parent_structure_status\":\"available\",\"parent_source\":\"planning_pool\",\"parent_source_round\":1,\"structural_change\":\"complex_or_ambiguous\",\"murcko_scaffold\":\"CC1CC2CC(C3CCCCC3)CC(C3CC4CCC(C5CCCCC5)C4C3)C2C1C\",\"murcko_scaffold_status\":\"available\",\"evaluation\":\"docked\"}]"
+  },
+  "dockstring_seed_picks": null,
+  "backtrack_pool": [
+    {
+      "seed_id": "mol_74dfc2dcab20c17ec0f6c5cf",
+      "smiles": "Cc1cccc(-c2cc(-c3nn4c(-c5ccc(F)cc5N)nnc4s3)c3ccc(F)cc3c2)c1",
+      "dock": -13.2,
+      "chemprop": null,
+      "scaffold_id": "c1ccc(-c2cc(-c3nn4c(-c5ccccc5)nnc4s3)c3ccccc3c2)cc1",
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "backtrack",
+      "mode": null
+    },
+    {
+      "seed_id": "mol_b8ced42fbc751ee52e241c3d",
+      "smiles": "Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)F)c1",
+      "dock": -13.0,
+      "chemprop": null,
+      "scaffold_id": "c1ccc(-c2cc3cccc-3nc(OCc3cc4nc[nH]cc-4n3)c2)cc1",
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "backtrack",
+      "mode": null
+    },
+    {
+      "seed_id": "mol_f916a806e089390fb5c545a1",
+      "smiles": "Cc1cc(F)cc(-c2cc3ccc(C)c-3nc(OCC3=CNC4=NC(N)=NC(N)=NC4=C3O)c2)c1",
+      "dock": -12.7,
+      "chemprop": null,
+      "scaffold_id": "C1=NC=NC2=CC(COc3cc(-c4ccccc4)cc4cccc-4n3)=CNC2=N1",
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "backtrack",
+      "mode": null
+    },
+    {
+      "seed_id": "mol_170f5864c39ddf42b39862ba",
+      "smiles": "Cc1cc(F)ccc1-c1nnc2sc(-c3cc(-c4ccc(F)c(F)c4)nc4c3C(=O)C(=O)C4)nn12",
+      "dock": -12.0,
+      "chemprop": null,
+      "scaffold_id": "O=C1Cc2nc(-c3ccccc3)cc(-c3nn4c(-c5ccccc5)nnc4s3)c2C1=O",
+      "novelty_flag": null,
+      "n_children": null,
+      "last_improved_round": null,
+      "short_label": "backtrack",
+      "mode": null
+    }
+  ],
+  "niche_slots": {
+    "slots": [
+      {
+        "slot_id": "N01",
+        "seed_id": "mol_5638a58fed6f6c91a54c1824",
+        "smiles": "Cc1cccc(-c2cc(-c3nn4c(-c5ccc(F)cc5N)nnc4s3)c3cc(F)c(F)cc3c2)c1",
+        "best_dock": -13.5,
+        "rounds_since_improvement": 1,
+        "admitted_round": 0,
+        "sim_to_leader": 0.22580645161290322
+      },
+      {
+        "slot_id": "N02",
+        "seed_id": "mol_9f2f2b357f178b658d813baf",
+        "smiles": "Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)(F)F)c1",
+        "best_dock": -13.3,
+        "rounds_since_improvement": 1,
+        "admitted_round": 0,
+        "sim_to_leader": 0.09433962264150944
+      },
+      {
+        "slot_id": "N03",
+        "seed_id": "mol_b8ced42fbc751ee52e241c3d",
+        "smiles": "Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)F)c1",
+        "best_dock": -13.0,
+        "rounds_since_improvement": 0,
+        "admitted_round": 1,
+        "sim_to_leader": 0.10576923076923077
+      }
+    ],
+    "patience": 4,
+    "max_similarity_to_leader": 0.5,
+    "round_index": 1
+  },
+  "niche_local_patience": 4,
+  "niche_max_similarity_to_leader": 0.5,
+  "max_locals_on_leader_scaffold": 2,
+  "objective": "strong_diverse_lineages",
+  "objective_prompt": null,
+  "lineage_summary": {
+    "before_round": 3,
+    "n_successful_docks": 20,
+    "n_lineages": 18,
+    "n_lineages_le_12_5": 4,
+    "n_lineages_le_13": 2,
+    "leader_murcko": "C1CCC(C2CC3CCCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1",
+    "leader_dock_fraction": 0.1,
+    "best_dock": -13.2,
+    "score_thresholds": [
+      -12.5,
+      -13.0
+    ],
+    "lineages": [
+      {
+        "murcko": "C1CCC(C2CC3CCCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1",
+        "best_dock": -13.2,
+        "best_smiles": "Cc1cccc(-c2cc(-c3nn4c(-c5ccc(F)cc5N)nnc4s3)c3ccc(F)cc3c2)c1",
+        "n_docked": 2,
+        "n_unique": 2,
+        "first_round": 1,
+        "last_improved_round": 1,
+        "rounds_since_lineage_improve": 1,
+        "fraction_of_all_docks": 0.1,
+        "trend": "flat"
+      },
+      {
+        "murcko": "C1CCC(C2CC(CCC3CC4CCCCC4C3)CC3CCCC3C2)CC1",
+        "best_dock": -13.0,
+        "best_smiles": "Cc1cc(-c2cc3ccc(C)c-3nc(OCc3nc4c(N)[nH]c(N)nc-4c3O)c2)cc(C(F)F)c1",
+        "n_docked": 2,
+        "n_unique": 2,
+        "first_round": 1,
+        "last_improved_round": 1,
+        "rounds_since_lineage_improve": 1,
+        "fraction_of_all_docks": 0.1,
+        "trend": "flat"
+      },
+      {
+        "murcko": "C1CCC(C2CC(CCC3CCC4CCCCCC4C3)CC3CCCC3C2)CC1",
+        "best_dock": -12.7,
+        "best_smiles": "Cc1cc(F)cc(-c2cc3ccc(C)c-3nc(OCC3=CNC4=NC(N)=NC(N)=NC4=C3O)c2)c1",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 1,
+        "last_improved_round": 1,
+        "rounds_since_lineage_improve": 1,
+        "fraction_of_all_docks": 0.05,
+        "trend": "flat"
+      },
+      {
+        "murcko": "C1CCC(C2CC(CCCC3CCC4CCCCCC4C3)CC3CCCC3C2)CC1",
+        "best_dock": -12.6,
+        "best_smiles": "Cc1cc(F)cc(-c2cc3ccc(F)c-3nc(OCCC3=CNC4=NC(N)=NC(N)=NC4=C3O)c2)c1",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 1,
+        "last_improved_round": 1,
+        "rounds_since_lineage_improve": 1,
+        "fraction_of_all_docks": 0.05,
+        "trend": "flat"
+      },
+      {
+        "murcko": "CC1CC2CC(C3CCCCC3)CC(C3CC4CCC(C5CCCCC5)C4C3)C2C1C",
+        "best_dock": -12.0,
+        "best_smiles": "Cc1cc(F)ccc1-c1nnc2sc(-c3cc(-c4ccc(F)c(F)c4)nc4c3C(=O)C(=O)C4)nn12",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 1,
+        "last_improved_round": 1,
+        "rounds_since_lineage_improve": 1,
+        "fraction_of_all_docks": 0.05,
+        "trend": "flat"
+      },
+      {
+        "murcko": "C1CCC(CCC2CCC3CC(C4CCCCC4)C(C4CCCCC4)CC3C2)CC1",
+        "best_dock": -9.9,
+        "best_smiles": "Cc1cc(-c2cc3nc(OCc4ccc(F)cc4)nnc3cc2-c2ccccc2F)ccc1Cl",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 2,
+        "last_improved_round": 2,
+        "rounds_since_lineage_improve": 0,
+        "fraction_of_all_docks": 0.05,
+        "trend": "improving"
+      },
+      {
+        "murcko": "CC(CC1CCCCC1)CC1CCC2CC(C3CCCCC3)CCC2C1",
+        "best_dock": -9.7,
+        "best_smiles": "COc1ccc(F)cc1-c1ccc2cc(NC(=O)Nc3ccc(F)cc3)ccc2c1",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 2,
+        "last_improved_round": 2,
+        "rounds_since_lineage_improve": 0,
+        "fraction_of_all_docks": 0.05,
+        "trend": "improving"
+      },
+      {
+        "murcko": "C1CCC(C2CC3CCC(C4CCCCC4)C3C2)CC1",
+        "best_dock": -8.9,
+        "best_smiles": "Cc1cc(F)ccc1-c1nnc2sc(-c3cc(F)ccc3Cl)nn12",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 2,
+        "last_improved_round": 2,
+        "rounds_since_lineage_improve": 0,
+        "fraction_of_all_docks": 0.05,
+        "trend": "improving"
+      },
+      {
+        "murcko": "CC(CC1CCCCC1)CC1CCCCC1",
+        "best_dock": -8.7,
+        "best_smiles": "O=C(Nc1ccc(F)cc1)Nc1cc(F)c(F)c(C(F)(F)F)c1",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 1,
+        "last_improved_round": 1,
+        "rounds_since_lineage_improve": 1,
+        "fraction_of_all_docks": 0.05,
+        "trend": "flat"
+      },
+      {
+        "murcko": "C1CCC(C2CC3CCCCC3C2C2CCCCC2)CC1",
+        "best_dock": -8.7,
+        "best_smiles": "Cc1cc(F)cc(-c2nc3cc(OC(C)C)ccc3n2-c2ccc(Cl)cc2)c1",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 2,
+        "last_improved_round": 2,
+        "rounds_since_lineage_improve": 0,
+        "fraction_of_all_docks": 0.05,
+        "trend": "improving"
+      },
+      {
+        "murcko": "CC1CC(C2CCCCC2)C(C)C(C)C1C1CCCCC1",
+        "best_dock": -8.5,
+        "best_smiles": "O=C1C(=O)N(c2ccccc2)C(=O)N=C1c1ccccc1",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 1,
+        "last_improved_round": 1,
+        "rounds_since_lineage_improve": 1,
+        "fraction_of_all_docks": 0.05,
+        "trend": "flat"
+      },
+      {
+        "murcko": "CC(CC1CCCCC1)CC1CCC2CCCCC2C1",
+        "best_dock": -8.5,
+        "best_smiles": "O=C(Nc1ccc(Cl)cc1)Nc1ccc2ccc(C(F)(F)F)cc2c1",
+        "n_docked": 1,
+        "n_unique": 1,
+        "first_round": 1,
+        "last_improved_round": 1,
+        "rounds_since_lineage_improve": 1,
+        "fraction_of_all_docks": 0.05,
+        "trend": "flat"
+      }
+    ]
+  },
+  "edit_trends": {
+    "window": 5,
+    "before_round": 3,
+    "rounds_included": [
+      1,
+      2
+    ],
+    "n_outcomes": 7,
+    "by_baseline_source": {
+      "docked_in_run": {
+        "n": 0,
+        "n_improved": 0,
+        "win_rate": null,
+        "mean_delta": null,
+        "n_explore_hit": 0
+      },
+      "dockstring_dataset": {
+        "n": 7,
+        "n_improved": 0,
+        "win_rate": 0.0,
+        "mean_delta": -0.4571428571428572,
+        "n_explore_hit": 7
+      },
+      "unknown": {
+        "n": 0,
+        "n_improved": 0,
+        "win_rate": null,
+        "mean_delta": null,
+        "n_explore_hit": 0
+      }
+    },
+    "slices": {
+      "local_same_murcko_high_sim": {
+        "n": 6,
+        "n_improved": 0,
+        "win_rate": 0.0,
+        "mean_delta": -0.5,
+        "n_explore_hit": 6,
+        "by_baseline_source": {
+          "docked_in_run": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          },
+          "dockstring_dataset": {
+            "n": 6,
+            "n_improved": 0,
+            "win_rate": 0.0,
+            "mean_delta": -0.5,
+            "n_explore_hit": 6
+          },
+          "unknown": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          }
+        }
+      },
+      "local_new_murcko": {
+        "n": 1,
+        "n_improved": 0,
+        "win_rate": 0.0,
+        "mean_delta": -0.2,
+        "n_explore_hit": 1,
+        "by_baseline_source": {
+          "docked_in_run": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          },
+          "dockstring_dataset": {
+            "n": 1,
+            "n_improved": 0,
+            "win_rate": 0.0,
+            "mean_delta": -0.2,
+            "n_explore_hit": 1
+          },
+          "unknown": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          }
+        }
+      }
+    },
+    "by_murcko": [
+      {
+        "n": 2,
+        "n_improved": 0,
+        "win_rate": 0.0,
+        "mean_delta": -0.6,
+        "n_explore_hit": 0,
+        "by_baseline_source": {
+          "docked_in_run": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          },
+          "dockstring_dataset": {
+            "n": 2,
+            "n_improved": 0,
+            "win_rate": 0.0,
+            "mean_delta": -0.6,
+            "n_explore_hit": 0
+          },
+          "unknown": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          }
+        },
+        "murcko": "C1CCC(C2CC3CCCCC3C(C3CC4CCC(C5CCCCC5)C4C3)C2)CC1"
+      },
+      {
+        "n": 2,
+        "n_improved": 0,
+        "win_rate": 0.0,
+        "mean_delta": -0.4,
+        "n_explore_hit": 0,
+        "by_baseline_source": {
+          "docked_in_run": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          },
+          "dockstring_dataset": {
+            "n": 2,
+            "n_improved": 0,
+            "win_rate": 0.0,
+            "mean_delta": -0.4,
+            "n_explore_hit": 0
+          },
+          "unknown": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          }
+        },
+        "murcko": "C1CCC(C2CC(CCC3CC4CCCCC4C3)CC3CCCC3C2)CC1"
+      },
+      {
+        "n": 1,
+        "n_improved": 0,
+        "win_rate": 0.0,
+        "mean_delta": -0.2,
+        "n_explore_hit": 0,
+        "by_baseline_source": {
+          "docked_in_run": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          },
+          "dockstring_dataset": {
+            "n": 1,
+            "n_improved": 0,
+            "win_rate": 0.0,
+            "mean_delta": -0.2,
+            "n_explore_hit": 0
+          },
+          "unknown": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          }
+        },
+        "murcko": "C1CCC(C2CC(CCC3CCC4CCCCCC4C3)CC3CCCC3C2)CC1"
+      },
+      {
+        "n": 1,
+        "n_improved": 0,
+        "win_rate": 0.0,
+        "mean_delta": -0.3,
+        "n_explore_hit": 0,
+        "by_baseline_source": {
+          "docked_in_run": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          },
+          "dockstring_dataset": {
+            "n": 1,
+            "n_improved": 0,
+            "win_rate": 0.0,
+            "mean_delta": -0.3,
+            "n_explore_hit": 0
+          },
+          "unknown": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          }
+        },
+        "murcko": "C1CCC(C2CC(CCCC3CCC4CCCCCC4C3)CC3CCCC3C2)CC1"
+      },
+      {
+        "n": 1,
+        "n_improved": 0,
+        "win_rate": 0.0,
+        "mean_delta": -0.7,
+        "n_explore_hit": 0,
+        "by_baseline_source": {
+          "docked_in_run": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          },
+          "dockstring_dataset": {
+            "n": 1,
+            "n_improved": 0,
+            "win_rate": 0.0,
+            "mean_delta": -0.7,
+            "n_explore_hit": 0
+          },
+          "unknown": {
+            "n": 0,
+            "n_improved": 0,
+            "win_rate": null,
+            "mean_delta": null,
+            "n_explore_hit": 0
+          }
+        },
+        "murcko": "CC1CC2CC(C3CCCCC3)CC(C3CC4CCC(C5CCCCC5)C4C3)C2C1C"
+      }
+    ]
+  }
+}

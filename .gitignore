@@ -1,0 +1,69 @@
+# Credentials / local env
+.env
+.env.*
+!.env.example
+
+# Local caches (cross-process NRP LLM semaphore slots, etc.)
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/prof.out
+
+# Data, models, and local run outputs
+# Keep small molecule salvage / backtrack archives tracked under data/.
+data/*
+!data/f2_elite_molecules_salvage.json
+!data/f2_near_hits_le135.json
+!data/HIT_inlimit_le14.json
+!data/f2_global_backtrack.json
+!data/f2_scaffold_escape_backtrack.json
+!data/f2_oversize_archive.json
+!data/f2_inlimit_near_hits_backtrack.json
+models/
+runs/
+official_results/
+tmp/
+scripts/outputs/
+configs/molecule_archives/
+configs/meta_trials/
+meta/
+# Local campaign / experiment configs (keep *.example.json + canonical team-*.json tracked)
+configs/seeds-beat-vina*.json
+configs/team-beat-vina*.json
+configs/team-ablation-*.json
+configs/team-escape-chemistry.json
+*.local.json
+*.bak
+*.log
+/candidates.json
+
+# OS / editor
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.cursor/
+
+# Local archives / one-offs
+/merck_controller.zip
+reference.py
+
+# Savio environments, caches, setup state and batch logs
+/.savio/
+/.tmp/
+/.worktrees/

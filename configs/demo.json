@@ -1,0 +1,14 @@
+{
+  "mode": "demo",
+  "round": {
+    "run_id": "part4_demo",
+    "round_id": 1,
+    "max_proposals": 20,
+    "docking_budget": 3,
+    "docking_batch_size": 3,
+    "seed": 974528263
+  },
+  "proposals_file": "../examples/proposals.json",
+  "output_root": "../runs",
+  "max_similarity": 0.85
+}

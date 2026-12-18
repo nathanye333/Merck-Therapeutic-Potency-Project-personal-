@@ -1,0 +1,15 @@
+# Run from the repository root: python -m pip install -r requirements.txt
+# Use Python 3.12 on macOS, Linux, or WSL (the locally validated Python version).
+# Install the project plus tests, ChemProp scoring, DOCKSTRING/Open Babel,
+# and pIC50 support for the full Planner-Designer-Critic experiment.
+# Dependency declarations and optional extras remain in pyproject.toml.
+-e .[dev,scoring,docking,potency]
+
+# Match the validated ten-epoch F2 model and pIC50 ensemble runtime.
+# The model loaders enforce RDKit / Torch versions; ChemProp is already pinned
+# in pyproject.toml. Update these together with validated model metadata.
+rdkit==2026.3.6
+torch==2.14.1
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1

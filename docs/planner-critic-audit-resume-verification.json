@@ -1,0 +1,57 @@
+{
+  "audit_input_bytes": 309853,
+  "audit_limit_bytes": 400000,
+  "cached_restart_added_requests": 0,
+  "control_started": false,
+  "created_at": "2026-10-13T19:04:21.831295+00:00",
+  "diagnostics": [
+    {
+      "code": "request_error",
+      "details": "{\"cause_type\": \"httpcore.ReadTimeout\", \"chain_end\": \"complete\", \"exception_chain\": [{\"relation\": \"raised\", \"type\": \"openai.APITimeoutError\"}, {\"relation\": \"cause\", \"type\": \"httpx.ReadTimeout\"}, {\"relation\": \"cause\", \"type\": \"httpcore.ReadTimeout\"}], \"failure_category\": \"read_timeout\", \"version\": 1}",
+      "summary": "Reading the response timed out; its outcome may be uncertain. No automatic retry."
+    }
+  ],
+  "evaluator": {
+    "call_id": "call_71f1fc2eb4ee8338ebd8e73d",
+    "elapsed_seconds": 180.55453887500335,
+    "error_type": "APITimeoutError",
+    "input_reservation": 313949,
+    "max_output_tokens": 12000,
+    "status": "failed",
+    "usage_status": "unknown"
+  },
+  "known_total_tokens": 66260,
+  "maximum_pilot_requests": 45,
+  "new_api_requests": 1,
+  "new_dockings": 0,
+  "next_step": "Investigate the timed-out request; use a longer explicit timeout or a smaller audit packet for any separately recorded future attempt. Do not automatically resend an uncertain request.",
+  "round_2_feedback": {
+    "audit_status": "incomplete",
+    "audit_verdict": "incomplete",
+    "critique": null,
+    "evaluation_id": "evaluation_c2b2c6b03c0f749804826de4",
+    "investigation_id": "investigation_52e4401c21423b856e6a90a4",
+    "mode": "live",
+    "reason": "incomplete_or_unapproved_review",
+    "source_round_id": 1,
+    "status": "withheld"
+  },
+  "rounds_2_3_started": false,
+  "run_id": "planner_critic_pilot_20261013_182405",
+  "status": "stopped_after_unknown_audit_outcome",
+  "total_docking_attempts": 5,
+  "total_pilot_requests": 14,
+  "total_tokens": null,
+  "unchanged_saved_tables": {
+    "attempts": true,
+    "critic_investigations": true,
+    "critic_retrievals": true,
+    "evaluation_active": true,
+    "molecule_evaluations": true,
+    "molecules": true,
+    "round_evaluations": true,
+    "rounds": true,
+    "run": true,
+    "stages": true
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "backup": "runs/team_f2_seed_baseline_potency/state.before_critic_validation.sqlite",
+  "branch": "feat/crtic",
+  "evaluator_called": false,
+  "final_report_generated": false,
+  "historical_diagnostics": [
+    {
+      "diagnostic_source": "retrospective_current_validator",
+      "error_code": "finalize_has_arguments",
+      "error_explanation": "A finalize decision must leave tool, row_id and round_id null.",
+      "investigation_id": "investigation_ce832d5022f666499f281060",
+      "step_number": 1
+    },
+    {
+      "diagnostic_source": "retrospective_current_validator",
+      "error_code": "unknown_audit_evidence",
+      "error_explanation": "The Evaluator used an evidence label outside the supplied citation IDs.",
+      "investigation_id": "investigation_ce832d5022f666499f281060",
+      "step_number": 2
+    },
+    {
+      "diagnostic_source": "retrospective_current_validator",
+      "error_code": "seed_in_candidate_list",
+      "error_explanation": "The starting seed was included in the candidate list; it belongs only in baseline comparisons.",
+      "investigation_id": "investigation_95c19b34df4fc7f37d595c15",
+      "step_number": 3
+    }
+  ],
+  "integrity_check": "ok",
+  "investigation_id": "investigation_89cc196de9ed4a1340b35a44",
+  "live_request_cap": 4,
+  "live_requests_attempted": 2,
+  "live_run": {
+    "audit_status": "incomplete",
+    "created_at": "2026-10-13T03:50:25.205870+00:00",
+    "critic_calls": 2,
+    "evaluation_id": "evaluation_f5c4431fcc038826444b8a50",
+    "evaluator_assessment": "incomplete",
+    "evaluator_calls": 0,
+    "execution_checks": "failed",
+    "investigation_id": "investigation_89cc196de9ed4a1340b35a44",
+    "known_total_tokens": 5774,
+    "mode": "live",
+    "retrieval_hops": 1,
+    "round_id": 1,
+    "status": "incomplete",
+    "stop_reason": "request_error",
+    "total_tokens": null
+  },
+  "live_steps": [
+    {
+      "arguments": "{\"row_id\": \"proposal_0001\"}",
+      "call_id": "call_037845bd79bb20c47d518f32",
+      "diagnostic_source": null,
+      "elapsed_seconds": 2.0831817499965837,
+      "error_code": null,
+      "error_details": null,
+      "error_explanation": null,
+      "error_type": null,
+      "evidence_ids": "[\"context:neighbors:proposal_0001\", \"context:training\"]",
+      "findings": "[]",
+      "input_tokens": 5682,
+      "investigation_id": "investigation_89cc196de9ed4a1340b35a44",
+      "mode": "live",
+      "new_evidence_count": 2,
+      "output_tokens": 92,
+      "phase": "hop",
+      "question": "Do the nearest training neighbors for the two Pareto-front candidates (proposal_0001, proposal_0002) show any measured F2 activity that would support or contradict the low-similarity pIC50 predictions, and what is their provenance?",
+      "retrieval_status": "available",
+      "role": "critic",
+      "round_id": 1,
+      "status": "completed",
+      "step_number": 1,
+      "tool": "training_neighbors",
+      "total_tokens": 5774
+    },
+    {
+      "arguments": null,
+      "call_id": "call_a58bcc7da2a16e994ca5754e",
+      "diagnostic_source": "runtime",
+      "elapsed_seconds": 0.014261999996961094,
+      "error_code": "request_error",
+      "error_details": "{}",
+      "error_explanation": "The model request failed; its outcome may be uncertain. No automatic retry.",
+      "error_type": "APIConnectionError",
+      "evidence_ids": null,
+      "findings": null,
+      "input_tokens": null,
+      "investigation_id": "investigation_89cc196de9ed4a1340b35a44",
+      "mode": "live",
+      "new_evidence_count": null,
+      "output_tokens": null,
+      "phase": "hop",
+      "question": null,
+      "retrieval_status": null,
+      "role": "critic",
+      "round_id": 1,
+      "status": "failed",
+      "step_number": 2,
+      "tool": null,
+      "total_tokens": null
+    }
+  ],
+  "preview": {
+    "evidence_entries": 27,
+    "first_input_bytes": 15680,
+    "maximum_requests": 4,
+    "synthetic_review_controls": 6
+  },
+  "prior_records": {
+    "critic_agent_calls": {
+      "call_0304ddbd9398d6ac00af7294": "d35111e0d3d4fd88af90c8a215de3ba8444277d3dc96bbed84acbc7cf91d472b",
+      "call_0d8316a635e8f0a3ce7f2063": "0772cdced3da36dbf2b95c5fbb98f1e98385bd962252e749ffd940d33bbcfcfd",
+      "call_533fbe5d10212feaa1b16875": "74460252b595960672d62bd3c9b760f7434a7f3adde8686f163dd80548f23d58",
+      "call_55ea46f02f476870fc065484": "8c76c39c655270001fccfb4c775d4dead69238509d6364540336ad44399f026b",
+      "call_7663ff52b9226a3189451407": "3fb2080d87e9a5ad3f428e72518f3bae85b850298e949cf9c65036485400af0c",
+      "call_aebfc77224a4a3a63dd3066d": "71d020a0fdfb250511d4deddff318b930711d23792fdc0a336cded94cb9f804e"
+    },
+    "critic_audits": {
+      "investigation_95c19b34df4fc7f37d595c15": "7b561bf3d83dd79d42a78e7d508b9e256f5d3f32acd1b04bd07a389ddb51d60c",
+      "investigation_ce832d5022f666499f281060": "e5d9b7492cf966f4fdb28075bfab9a68079fc3db94dd557618313dba0cedd851"
+    },
+    "critic_investigations": {
+      "investigation_95c19b34df4fc7f37d595c15": "b4f9208dae3180e3fb5c7959bacec0333701b6cc658f0960ab4bd98439496aba",
+      "investigation_ce832d5022f666499f281060": "570246b325e83164f0289872f5859fc488457a31ffb3a0e49803593988cf6715"
+    },
+    "critic_reports": {
+      "critic_3996b9620f5ee0e56df006e6": "323b951cccbd98bf717c1c5074ae351483620f26a0e591a95677c48e30b2bae5"
+    },
+    "critic_retrievals": {
+      "call_55ea46f02f476870fc065484": "7ba8f667bbb23f0612c641c4aba3b025aa4ff0838e4fe9af40da881b3bec8483",
+      "call_7663ff52b9226a3189451407": "0481630d0aac7100becb0e32e96568f7d2df56009d2babe671e339e799f93439"
+    }
+  },
+  "prior_records_comparison_to_backup": {
+    "critic_agent_calls": {
+      "preserved_rows": 6,
+      "unchanged": true
+    },
+    "critic_audits": {
+      "preserved_rows": 2,
+      "unchanged": true
+    },
+    "critic_investigations": {
+      "preserved_rows": 2,
+      "unchanged": true
+    },
+    "critic_reports": {
+      "preserved_rows": 1,
+      "unchanged": true
+    },
+    "critic_retrievals": {
+      "preserved_rows": 2,
+      "unchanged": true
+    }
+  },
+  "pushed_to_github": false,
+  "science_before": {
+    "attempts": "4d7f6a0dccdfd79c3c75281e750c58c48071b6b81f95b592fdd2f29a13fb9665",
+    "events": "fda48550aec307479c7607872608a63ef94967b1ef6ce44ae2164ddcd18ce284",
+    "molecule_metrics": "3378c1a81d74e538f29aca7ef700c4ccb61b17bc26c46eede1aa243983bd24a1",
+    "molecule_potency_predictions": "80b3ab01d88b220c1ca0dab2fd4fe01f888dea8fb9aa4db5c7fa2020e196a3c9",
+    "molecules": "094c78edbab1828fa0e5829110b9233ec5600336b592edf2b424ec532c2a4554",
+    "potency_active_model": "e6d26b7be84c292d60367b3b67015ded28f75f18edeb33571f7e324b877210bc",
+    "potency_models": "457830e5218143178d72f8f39b9b83cd2887cf3afa612e9a34f4ef07141e2d1f",
+    "rounds": "f170f1d236026bffe5e320c0f13a288467dc0550102f0b9e38dc921edb419715",
+    "run": "acc3a9d0e69ad68f0bd0bcc5b80f25426a4a2fdab0b38f29ed8e599630457337",
+    "stages": "4cd722cbac2826088cf8f5b47117065deabe8455ab4f179a97437c8c6b57a14b"
+  },
+  "scientific_data_comparison_to_backup": {
+    "attempts": {
+      "rows": 5,
+      "unchanged": true
+    },
+    "events": {
+      "rows": 45,
+      "unchanged": true
+    },
+    "molecule_metrics": {
+      "rows": 5,
+      "unchanged": true
+    },
+    "molecule_potency_predictions": {
+      "rows": 5,
+      "unchanged": true
+    },
+    "molecules": {
+      "rows": 5,
+      "unchanged": true
+    },
+    "potency_active_model": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "potency_models": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "rounds": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "run": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "stages": {
+      "rows": 15,
+      "unchanged": true
+    }
+  },
+  "status": "live_incomplete_connection_error",
+  "synthetic_controls_evaluated_live": false,
+  "tableplus_selected_call_id": "call_a58bcc7da2a16e994ca5754e",
+  "tableplus_view": "critic_steps",
+  "tests": {
+    "focused": "81 passed",
+    "full": "922 passed, 2 skipped, 7 deselected, 6 subtests passed"
+  },
+  "verified_at": "2026-10-13T03:57:19.993244+00:00"
+}

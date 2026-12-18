@@ -1,0 +1,35 @@
+{
+  "target": "F2",
+  "roles": {
+    "elite": [
+      {
+        "smiles": "Fc1ccc2c(c1)c(-c1cc3c4c(oc3c3ccccc13)CCCCC4)cc1c3c(oc12)CCCC3",
+        "score": -13.0,
+        "score_metric": "docking",
+        "score_is_objective": false,
+        "score_source": "measured_archive",
+        "source_report": "runs/team_f2_dockstring_underlimit_v1_9078dbbef60c/round_040/docking_results.csv",
+        "source_candidate_id": "mol_9f982dd781f0b8d3ef6ca87e"
+      },
+      {
+        "smiles": "Cc1ccc(F)c(-c2nc3c4cc(C)ccc4nc(N4CCC(c5ccccc5F)CC4)n3n2)c1",
+        "score": -12.9,
+        "score_metric": "docking",
+        "score_is_objective": false,
+        "score_source": "measured_archive",
+        "source_report": "runs/team_f2_dockstring_underlimit_v1_b53ed013bf02/round_053/docking_results.csv",
+        "source_candidate_id": "mol_358033bedeb69377ad407207"
+      },
+      {
+        "smiles": "Cc1cc(C)cc(NC(=O)c2cc(C)cc(S(=O)(=O)N3CCN(c4cc(F)ncn4)CC3)c2)c1",
+        "score": -12.6,
+        "score_metric": "docking",
+        "score_is_objective": false,
+        "score_source": "measured_archive",
+        "source_report": "runs/team_f2_dockstring_underlimit_v1_d863f498002b/round_024/docking_results.csv",
+        "source_candidate_id": "mol_5b572189f22c30d851fc9822"
+      }
+    ],
+    "diverse": []
+  }
+}

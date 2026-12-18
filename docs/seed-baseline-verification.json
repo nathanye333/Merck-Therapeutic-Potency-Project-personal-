@@ -1,0 +1,98 @@
+{
+  "branch": "feat/crtic",
+  "base_commit": "9799ec3091ebc331303f8828428cd1d66e1f5093",
+  "offline_tests": {
+    "passed": 827,
+    "skipped": 2,
+    "deselected": 6,
+    "subtests_passed": 6
+  },
+  "terminal_followup_tests": {
+    "passed": 10
+  },
+  "legacy_run_resume": {
+    "run_id": "team_f2_smoke_repair",
+    "byte_identical_exports": 6,
+    "new_component_calls": 0
+  },
+  "real_local_round": {
+    "run_id": "team_f2_seed_baseline_fixed_validation",
+    "status": "completed",
+    "generation": "Four saved proposals from team_f2_smoke_repair; no new LLM generation.",
+    "new_llm_calls": 0,
+    "is_synthetic": false,
+    "counts": {
+      "docking_attempts": 4,
+      "docking_failed_or_interrupted": 0,
+      "docking_succeeded": 4,
+      "duplicates": 0,
+      "eligible": 4,
+      "filtered": 0,
+      "invalid": 0,
+      "predicted": 4,
+      "prediction_failed": 0,
+      "proposed": 4,
+      "seed_baseline_attempts": 1,
+      "seed_baseline_failed_or_interrupted": 0,
+      "seed_baseline_succeeded": 1,
+      "selected": 4,
+      "total_docking_attempts": 5,
+      "unique_valid_molecules": 4,
+      "valid_proposals": 4
+    },
+    "budget": {
+      "limit": 5,
+      "remaining": 0,
+      "unit": "docking_attempts",
+      "used": 5
+    },
+    "seed_baseline": {
+      "candidate_id": "mol_6d512f4fdcf911d8ecfd2e68",
+      "measurement": {
+        "direction": "minimize",
+        "endpoint": "F2_docking_score",
+        "score": -7.7,
+        "units": "kcal/mol"
+      }
+    },
+    "candidates": [
+      {
+        "candidate_id": "mol_21d10954760809efb688caa2",
+        "predicted_score": -7.162408,
+        "docking_score": -7.9,
+        "seed_baseline_improvement": 0.2,
+        "parent_id": null
+      },
+      {
+        "candidate_id": "mol_7fb9d5948414a077ce2a9be8",
+        "predicted_score": -6.824496,
+        "docking_score": -6.7,
+        "seed_baseline_improvement": -1.0,
+        "parent_id": null
+      },
+      {
+        "candidate_id": "mol_1c0d2dc388739fbfb3540884",
+        "predicted_score": -7.802893,
+        "docking_score": -7.6,
+        "seed_baseline_improvement": -0.1,
+        "parent_id": null
+      },
+      {
+        "candidate_id": "mol_40a5bba60246d9c6fe3f7514",
+        "predicted_score": -6.748152,
+        "docking_score": -6.8,
+        "seed_baseline_improvement": -0.9,
+        "parent_id": null
+      }
+    ],
+    "valid_pose_records_per_calculation": {
+      "789f1e514c53053b43920274612c58435f52b53b552411ca6aceea3542dc0eac": 9,
+      "1dc98e40f1636c1151b651faa0ed9ce3eb3a02418269aa16958c3b8031e2dd9a": 9,
+      "3615be94bd71bd10aa1c499e72113708acf5e962fc4248a33293662cdd8f4e67": 9,
+      "d8732dd96a9d5a35729b770ef773f3a692fdff030783b0b3011bd77c7340337b": 9,
+      "65062f1298afe95ca9f3994fd61d5dfbc4f978a3f1739911285276c7978564d4": 9
+    },
+    "resume_preserved_files": 25,
+    "recorded_stage_seconds": 120.39597883299575
+  }
+}

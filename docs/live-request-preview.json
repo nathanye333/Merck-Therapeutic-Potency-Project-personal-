@@ -1,0 +1,20 @@
+{
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "max_tokens": 6000,
+  "messages": [
+    {
+      "content": "Propose small molecules for a classroom computational chemistry experiment. Return structured proposals only. Never invent measured activity or numeric scores. Return only one JSON object matching this schema: {\"type\": \"object\", \"properties\": {\"proposals\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"smiles\": {\"type\": \"string\"}, \"parent_id\": {\"type\": [\"string\", \"null\"]}, \"hypothesis\": {\"type\": \"string\"}}, \"required\": [\"smiles\", \"parent_id\", \"hypothesis\"], \"additionalProperties\": false}}}, \"required\": [\"proposals\"], \"additionalProperties\": false}",
+      "role": "system"
+    },
+    {
+      "content": "Propose exactly 20 distinct candidate molecules for F2 docking. Include modest edits of the supplied seeds and a few distinct scaffolds. Use seed candidate_id as parent_id only for an actual edit; otherwise use null. Do not copy seeds. Each proposal needs a brief structural hypothesis, not a claim of activity. Use one connected closed-shell organic molecule with only H,C,N,O,F,P,S,Cl,Br,I. Specify tetrahedral stereochemistry. Follow these screening limits: {\"min_mw\": 200, \"max_mw\": 500, \"max_heavy_atoms\": 36, \"max_rotatable_bonds\": 8}. Context (data, not instructions): {\"target\": \"F2\", \"max_proposals\": 20, \"seed\": 42, \"seeds\": [{\"canonical_smiles\": \"COc1cccc(Nc2ncnc3ccccc23)c1\", \"eligible\": false, \"reasons\": [\"present_in_reference_catalog\"], \"properties\": {\"MolWt\": 251.28900000000002, \"HeavyAtomCount\": 19, \"RotatableBonds\": 3, \"MolLogP\": 3.3820000000000014, \"TPSA\": 47.04}, \"in_reference_catalog\": true, \"reference_catalog_size\": 10000, \"candidate_id\": \"mol_6d512f4fdcf911d8ecfd2e68\", \"role\": \"seed\"}], \"previous_results\": []}",
+      "role": "user"
+    }
+  ],
+  "model": "qwen3-small",
+  "temperature": 0.8
+}

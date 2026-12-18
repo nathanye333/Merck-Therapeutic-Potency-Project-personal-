@@ -1,0 +1,72 @@
+{
+  "branch": "codex/planner-critic-integration",
+  "date": "2026-10-13",
+  "integration_fixes": [
+    "Resolved three merge conflicts",
+    "Made docking budget scope explicit with legacy run-wide default",
+    "Added gated, provenance-tagged Critic-to-Planner feedback",
+    "Recorded Planner requests, responses and usage with no uncertain-call replay",
+    "Removed uncounted Designer transport retries",
+    "Accepted legacy unknown elite modes and corrected novelty/zero scorecard mappings"
+  ],
+  "limits": [
+    "No live combined LLM or DOCKSTRING run was performed",
+    "Offline model replies, token counts, docking and prediction scores are synthetic",
+    "Does not establish scientific correctness or improvement from Critic feedback",
+    "Live template inherits 50 proposals per round and selects up to 4 candidate dockings"
+  ],
+  "other_checks": [
+    "Editable install updated without fetching dependencies",
+    "Combined example config loaded with local model artifacts",
+    "Controller, Planner and multi-round driver CLI help commands succeeded",
+    "git diff --check passed"
+  ],
+  "parents": {
+    "feat/crtic": "8ba6190593dd5ab570f56807ff86b8e07e5e1779",
+    "planner-integration": "fc943c579f2140da0737ad4abc384d86ebeda759"
+  },
+  "scope": "Local merge and offline integration verification; no GitHub push",
+  "smoke": {
+    "critic_audits": [
+      [
+        "completed",
+        "acceptable"
+      ],
+      [
+        "completed",
+        "acceptable"
+      ]
+    ],
+    "docking_attempts": 9,
+    "docking_scores": "synthetic DemoDocker",
+    "external_api_requests": 0,
+    "feedback_source_round": 1,
+    "llm_replies": "scripted test fixtures",
+    "note": "Investigation live mode exercises runtime orchestration with injected local clients; no endpoint was contacted. Fixture token counts are synthetic.",
+    "offline_fixture": true,
+    "predictions": "synthetic DemoPredictor",
+    "resume_added_requests": 0,
+    "round_2_feedback_status": "included",
+    "rounds": [
+      {
+        "round_id": 1,
+        "status": "completed"
+      },
+      {
+        "round_id": 2,
+        "status": "completed"
+      }
+    ],
+    "run_directory": "runs/planner_critic_integration_offline_20261013",
+    "scripted_critic_evaluator_requests": 6,
+    "scripted_planner_requests": 2
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "deselected": 7,
+    "passed": 1117,
+    "seconds": 54.16,
+    "skipped": 2,
+    "subtests_passed": 6
+  }
+}

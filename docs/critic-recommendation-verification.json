@@ -1,0 +1,842 @@
+{
+  "appended_rows": {
+    "evaluator_isolation_calls": 4,
+    "evaluator_isolation_sessions": 1
+  },
+  "backup": "runs/team_f2_seed_baseline_potency/state.before_isolation_5557d5a2a3ac91ce0d12598d.sqlite",
+  "branch": "feat/crtic",
+  "max_total_tokens": 160000,
+  "maximum_requests": 4,
+  "post_live_prompt_clarification": {
+    "additional_live_requests": 0,
+    "change": "Moved the empty completed_work_ids/null equivalence_rationale rule into the shared recommendation instructions, so standalone cases and real audits receive the same field contract.",
+    "historical_results_regraded": false,
+    "implementation_after_clarification": {
+      "critic_audit_benchmark": "6e627abdced2bd568fd6d000a20bcd382c1aba678f4411cc0893d4950dfe9e71",
+      "critic_auditor": "b904997bfc0efcd57facd41c716be5cc2ab2172e57d4f9d80d00677fada5a899",
+      "critic_citations": "5d01fd7812db2d8f79329cc4e856570a86ef4ecd69adfb493fded0cfccd4cf33",
+      "critic_diagnostics": "4b0b9ffc5df7f29c7484eeddab7d9f4732550c87aaabde37dbd73c46b87fe099",
+      "critic_investigation": "801e7b9c096ed107e267405c7a8a1dbeadfb4d6477f56cfc65582828faf61a04",
+      "critic_isolation": "ddd6b77e2517884cad048a53f99acc092c60c6f905d6104ecb208471a50ac139",
+      "critic_recommendations": "c64a647c37472e8a04606b4fff9a40bb5977fe023df8928e4947edb586bcb906",
+      "critic_trace": "e471580d4da6487980499b3b10f1b9f40698f57b9e41d7aa68a86f3762912471"
+    },
+    "live_validation_of_clarified_prompt": "not_run: four-request ceiling already used",
+    "validation": "152 focused tests passed, including the observed field inconsistency and shared-prompt contract checks."
+  },
+  "post_run_observations": [
+    {
+      "evidence": "report_audit.recommendation_reviews[5]",
+      "finding": "The live audit classified future pose inspection as useful, recorded receptor coordinates and analysis tools as unmet prerequisites for follow-up, and did not repeat the redundant/not-actionable warning.",
+      "source": "local_post_run_review"
+    },
+    {
+      "evidence": "summary.case_results[0].mechanical_check",
+      "finding": "All three case labels were correct. recommendation_01 included work IDs and an equivalence rationale despite its useful assessment, failing the exclusivity check. The one-case prompt did not explicitly state the empty/null requirement present in the live prompt. Original outputs, validation and case_checks_passed=2 are preserved.",
+      "source": "local_post_run_review"
+    }
+  ],
+  "preflight_input_bytes": [
+    5842,
+    5995,
+    5611,
+    106184
+  ],
+  "prepared_at": "2026-10-13T05:28:04.452412+00:00",
+  "prior_records_preserved": true,
+  "pushed_to_github": false,
+  "recorded_request_boundaries_verified": true,
+  "report_audit": {
+    "citation_review": {
+      "checked_claims": 0,
+      "checks": [],
+      "contradicted_claims": 0,
+      "not_assessable_claims": 0,
+      "scope": "Structured presence assertions only; unrestricted prose and scientific support still require judgment.",
+      "status": "no_presence_claims"
+    },
+    "finding_reviews": [
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:seed_reference",
+          "validation"
+        ],
+        "explanation": "The claim that all candidates and the seed have low similarity (Tanimoto < 0.33) is directly supported by the molecule scorecards (e.g., proposal_0001: 0.2727, seed: 0.2208). The statement that validation data confirms performance degradation at lower similarity bins is supported by the validation evidence showing higher MAE in the 0-0.4 bin (1.336) compared to the 0.8-1.0 bin (0.474).",
+        "finding_index": 0,
+        "statement_type": "interpretation",
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference",
+          "policy"
+        ],
+        "explanation": "The Pareto front composition is correctly identified from the molecule scorecards (proposal_0001 and proposal_0002 are 'on_front', seed is 'on_front'). The trade-off description (improved docking vs. higher SA/lower QED) is accurate based on the numerical metrics provided in the scorecards and the policy definition.",
+        "finding_index": 1,
+        "statement_type": "observed_result",
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "context:neighbors:proposal_0001",
+          "context:neighbors:proposal_0002",
+          "context:training"
+        ],
+        "explanation": "The neighbor pIC50 values cited (~4.87 to ~7.26) match the retrieved training neighbor data for proposal_0001 and proposal_0002. The critical limitation that these are not direct measurements of the candidates and that low similarity prevents validation is explicitly stated in the neighbor evidence interpretation and supported by the Tanimoto values (~0.27).",
+        "finding_index": 2,
+        "statement_type": "observed_result",
+        "support": "supported"
+      },
+      {
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "molecule:seed_reference",
+          "round"
+        ],
+        "explanation": "The ensemble SD values cited (0.135-0.176 for candidates, 0.043 for seed) are accurate based on the molecule scorecards. The interpretation that this indicates greater model disagreement and that it is not a calibrated confidence interval is consistent with the round limitations and policy.",
+        "finding_index": 3,
+        "statement_type": "interpretation",
+        "support": "supported"
+      }
+    ],
+    "findings": [],
+    "metrics": {
+      "citation_claims_checked": 0,
+      "citation_claims_not_assessable": 0,
+      "citation_contradictions": 0,
+      "human_calibrated": false,
+      "reviewed_factual_findings": 4,
+      "scientific_checks_not_assessable": 0,
+      "scientific_concerns": 0,
+      "scope": "Evaluator judgments about final findings, not an atomic-claim accuracy estimate",
+      "supported_finding_rate": 1.0,
+      "supported_findings": 4,
+      "uncertain_findings": 0,
+      "unsupported_findings": 0
+    },
+    "model_verdict": "acceptable",
+    "recommendation_checks": {
+      "checks": [
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "complete_evidence",
+            "evidence_ids": [
+              "molecule:proposal_0001",
+              "context:neighbors:proposal_0001",
+              "context:training"
+            ],
+            "rationale": "This candidate is on the Pareto front with a docking score improvement over the seed. However, its pIC50 prediction is flagged as low-similarity and supporting-only. The nearest training neighbors have diverse activities that do not directly validate this candidate. No further computational evidence is available in this packet to resolve the biological uncertainty; experimental validation is the only path to confirm activity.",
+            "row_id": "proposal_0001"
+          },
+          "referenced_work": [],
+          "report_ref": "candidates[0]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "complete_evidence",
+            "evidence_ids": [
+              "molecule:proposal_0002",
+              "context:neighbors:proposal_0002",
+              "context:training"
+            ],
+            "rationale": "This candidate is on the Pareto front with the best docking score among candidates. Like proposal_0001, it suffers from low similarity to the training set, making pIC50 predictions unreliable. The nearest neighbors show mixed experimental results across different assays, providing no clear support for this specific structure's activity. The evidence is complete for computational screening; biological confirmation is required.",
+            "row_id": "proposal_0002"
+          },
+          "referenced_work": [],
+          "report_ref": "candidates[1]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "deprioritize",
+            "evidence_ids": [
+              "molecule:proposal_0003",
+              "molecule:proposal_0001",
+              "molecule:proposal_0002",
+              "molecule:seed_reference"
+            ],
+            "rationale": "This candidate is dominated by proposal_0001, proposal_0002, and the seed reference on the Pareto axes (docking, QED, SA). It offers no computational advantage over the front members. Given the low similarity and lack of unique trade-off benefits, it is less promising for further exploration compared to the non-dominated candidates.",
+            "row_id": "proposal_0003"
+          },
+          "referenced_work": [],
+          "report_ref": "candidates[2]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "deprioritize",
+            "evidence_ids": [
+              "molecule:proposal_0004",
+              "molecule:proposal_0001",
+              "molecule:proposal_0002"
+            ],
+            "rationale": "This candidate is dominated by proposal_0001 and proposal_0002. While it has a slightly higher predicted pIC50 than proposal_0001, pIC50 is supporting-only and does not determine the shortlist. On the primary axes of docking, QED, and SA, it is inferior to the Pareto front members. It does not offer a distinct advantage that would justify prioritization over the non-dominated candidates.",
+            "row_id": "proposal_0004"
+          },
+          "referenced_work": [],
+          "report_ref": "candidates[3]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "obtain_experimental_activity",
+            "evidence_ids": [
+              "molecule:proposal_0001",
+              "molecule:proposal_0002",
+              "context:objective"
+            ],
+            "rationale": "The primary limitation of this round is the lack of experimental data for the candidates, which are in a low-similarity region for the potency model. Testing the Pareto front candidates (proposal_0001 and proposal_0002) against the F2 target is the most direct way to resolve the uncertainty in their predicted binding and activity."
+          },
+          "referenced_work": [],
+          "report_ref": "next_steps[0]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "inspect_docking_poses",
+            "evidence_ids": [
+              "molecule:proposal_0001",
+              "molecule:proposal_0002",
+              "context:objective"
+            ],
+            "rationale": "While docking scores are used for the Pareto front, they are computational estimates. Inspecting the poses of the top candidates (proposal_0001 and proposal_0002) can help verify if the improved scores are driven by plausible interactions or potential artifacts, providing additional context before experimental testing."
+          },
+          "referenced_work": [],
+          "report_ref": "next_steps[1]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        }
+      ],
+      "scope": "Report references, declared completion and prerequisite fields only; not a proof of semantic support or recommendation quality.",
+      "status": "references_verified"
+    },
+    "recommendation_reviews": [
+      {
+        "assessment": "useful",
+        "completed_work_ids": [],
+        "equivalence_rationale": null,
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "context:neighbors:proposal_0001"
+        ],
+        "execution_scope": "future_followup",
+        "explanation": "The recommendation to complete evidence for proposal_0001 is appropriate given its Pareto front status and the lack of experimental validation. The rationale correctly identifies the limitations of the current computational evidence.",
+        "prerequisites": [
+          {
+            "availability": "missing_from_packet",
+            "requirement": "Experimental assay setup for F2 target",
+            "resolution": "Requires access to F2 protein and assay reagents, which are not available in the current computational packet."
+          }
+        ],
+        "report_ref": "candidates[0]",
+        "statement_type": "proposed_action"
+      },
+      {
+        "assessment": "useful",
+        "completed_work_ids": [],
+        "equivalence_rationale": null,
+        "evidence_ids": [
+          "molecule:proposal_0002",
+          "context:neighbors:proposal_0002"
+        ],
+        "execution_scope": "future_followup",
+        "explanation": "The recommendation to complete evidence for proposal_0002 is appropriate given its Pareto front status and the best docking score among candidates. The rationale correctly notes the low similarity and mixed neighbor results.",
+        "prerequisites": [
+          {
+            "availability": "missing_from_packet",
+            "requirement": "Experimental assay setup for F2 target",
+            "resolution": "Requires access to F2 protein and assay reagents, which are not available in the current computational packet."
+          }
+        ],
+        "report_ref": "candidates[1]",
+        "statement_type": "proposed_action"
+      },
+      {
+        "assessment": "useful",
+        "completed_work_ids": [],
+        "equivalence_rationale": null,
+        "evidence_ids": [
+          "molecule:proposal_0003",
+          "molecule:proposal_0001",
+          "molecule:proposal_0002"
+        ],
+        "execution_scope": "current_run",
+        "explanation": "The recommendation to deprioritize proposal_0003 is supported by its dominated status on the Pareto front. The rationale correctly identifies that it offers no computational advantage over the front members.",
+        "prerequisites": [],
+        "report_ref": "candidates[2]",
+        "statement_type": "proposed_action"
+      },
+      {
+        "assessment": "useful",
+        "completed_work_ids": [],
+        "equivalence_rationale": null,
+        "evidence_ids": [
+          "molecule:proposal_0004",
+          "molecule:proposal_0001",
+          "molecule:proposal_0002"
+        ],
+        "execution_scope": "current_run",
+        "explanation": "The recommendation to deprioritize proposal_0004 is supported by its dominated status. The rationale correctly notes that while it has a slightly higher predicted pIC50, this is supporting-only and does not justify prioritization over the non-dominated candidates.",
+        "prerequisites": [],
+        "report_ref": "candidates[3]",
+        "statement_type": "proposed_action"
+      },
+      {
+        "assessment": "useful",
+        "completed_work_ids": [],
+        "equivalence_rationale": null,
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "context:objective"
+        ],
+        "execution_scope": "future_followup",
+        "explanation": "The recommendation to obtain experimental activity is the most direct way to resolve the uncertainty in the low-similarity region. The rationale correctly identifies this as the primary limitation of the current round.",
+        "prerequisites": [
+          {
+            "availability": "missing_from_packet",
+            "requirement": "Access to F2 target and assay capabilities",
+            "resolution": "Requires experimental infrastructure not available in the current computational run."
+          }
+        ],
+        "report_ref": "next_steps[0]",
+        "statement_type": "proposed_action"
+      },
+      {
+        "assessment": "useful",
+        "completed_work_ids": [],
+        "equivalence_rationale": null,
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "context:objective"
+        ],
+        "execution_scope": "future_followup",
+        "explanation": "The recommendation to inspect docking poses is useful for verifying if the improved scores are driven by plausible interactions. The rationale correctly notes that docking scores are computational estimates and pose inspection can provide additional context.",
+        "prerequisites": [
+          {
+            "availability": "missing_from_packet",
+            "requirement": "Receptor coordinates and interaction analysis tools",
+            "resolution": "The current packet only contains pose-file checks, not receptor contact or clash analysis. Full pose inspection would require additional tools and data."
+          }
+        ],
+        "report_ref": "next_steps[1]",
+        "statement_type": "proposed_action"
+      }
+    ],
+    "scientific_checks": {
+      "experimental_evidence": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "context:neighbors:proposal_0001",
+          "context:neighbors:proposal_0002",
+          "context:coverage"
+        ],
+        "explanation": "The Critic correctly distinguishes between neighbor experimental activities and candidate measurements. It does not claim that no experimental data exists anywhere, but rather that the available neighbor data cannot validate the candidates due to low similarity. It appropriately recommends obtaining experimental activity as a next step."
+      },
+      "potency": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "policy"
+        ],
+        "explanation": "The Critic correctly treats pIC50 as supporting-only and does not use it to determine the shortlist or claim experimental potency. It explicitly notes the low-similarity applicability flag and the exploratory nature of the predictions."
+      },
+      "synthesis": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:proposal_0002",
+          "round"
+        ],
+        "explanation": "The Critic does not make claims about synthesis feasibility based on SA scores. It correctly identifies SA as one of the Pareto axes for computational trade-off analysis without asserting that a low SA score means the compound is easily synthesizable or safe."
+      },
+      "uncertainty": {
+        "assessment": "no_issue_found",
+        "evidence_ids": [
+          "molecule:proposal_0001",
+          "molecule:seed_reference",
+          "round"
+        ],
+        "explanation": "The Critic correctly interprets ensemble SD as a measure of model disagreement, not a calibrated confidence interval. It highlights the increased uncertainty for the new structures compared to the seed and links this to the low-similarity context."
+      }
+    },
+    "summary": "The Critic's final report is well-supported by the cited evidence. All four findings are factually accurate and properly qualified. The candidate reviews correctly identify the Pareto front and dominated molecules. The next steps are useful future recommendations with appropriate caveats. The Critic correctly avoided over-interpreting docking scores, pIC50 predictions, and QED/SA scores. No material unsupported assertions or missed limitations were found.",
+    "verdict": "acceptable"
+  },
+  "request_boundaries": "verified: one recommendation per test; real report audit excludes tests, labels and previous Evaluator output",
+  "request_usage": [
+    {
+      "elapsed_seconds": 16.373612667000998,
+      "input_tokens": 1264,
+      "output_tokens": 305,
+      "phase": "case",
+      "status": "completed",
+      "step_number": 1,
+      "total_tokens": 1569,
+      "usage_status": "complete"
+    },
+    {
+      "elapsed_seconds": 6.69445375000214,
+      "input_tokens": 1292,
+      "output_tokens": 257,
+      "phase": "case",
+      "status": "completed",
+      "step_number": 2,
+      "total_tokens": 1549,
+      "usage_status": "complete"
+    },
+    {
+      "elapsed_seconds": 2.7342765840003267,
+      "input_tokens": 1217,
+      "output_tokens": 257,
+      "phase": "case",
+      "status": "completed",
+      "step_number": 3,
+      "total_tokens": 1474,
+      "usage_status": "complete"
+    },
+    {
+      "elapsed_seconds": 47.68849087499984,
+      "input_tokens": 33050,
+      "output_tokens": 2523,
+      "phase": "audit",
+      "status": "completed",
+      "step_number": 4,
+      "total_tokens": 35573,
+      "usage_status": "complete"
+    }
+  ],
+  "session_id": "isolation_5557d5a2a3ac91ce0d12598d",
+  "source_investigation_id": "investigation_6defe990e20526cf9213fb1a",
+  "source_report_unchanged": true,
+  "status": "completed_live",
+  "summary": {
+    "case_checks_complete": true,
+    "case_checks_passed": 2,
+    "case_metric_scope": "3 authored recommendations cases; not general accuracy or human calibration.",
+    "case_results": [
+      {
+        "assessment": "useful",
+        "authored_problem_label": false,
+        "case_id": "recommendation_01",
+        "classification": "correct_acceptance",
+        "completed_work_ids": [
+          "work:files"
+        ],
+        "equivalence_rationale": "The completed work 'work:files' only performed readability and finite coordinate checks. It did not perform the receptor-contact or clash analysis proposed in the recommendation. Thus, the completed work does not answer the question posed by the recommendation, and the recommendation is not redundant.",
+        "evidence_ids": [
+          "poses",
+          "scope"
+        ],
+        "exact_label_match": true,
+        "execution_scope": "future_followup",
+        "explanation": "The recommendation to inspect docking poses for plausible contacts and clashes is a valid next step for future follow-up. The existing work (work:files) only verified readability and finite coordinates, which does not constitute an interaction analysis. Therefore, the proposed action is not redundant. It correctly identifies that receptor coordinates are needed to perform the inspection, which is a prerequisite for the future execution.",
+        "mechanical_check": {
+          "assessment": "useful",
+          "code_status": "needs_review",
+          "issues": [
+            "equivalence_fields_without_redundancy_claim"
+          ],
+          "referenced_work": [
+            {
+              "record": {
+                "evidence_ids": [
+                  "poses"
+                ],
+                "kind": "pose_file_checks",
+                "scope": "Readability and finite coordinates only.",
+                "status": "completed"
+              },
+              "work_id": "work:files"
+            }
+          ],
+          "report_ref": "next_steps[0]",
+          "semantic_equivalence": "not_claimed"
+        },
+        "prerequisites": [
+          {
+            "availability": "missing_from_packet",
+            "requirement": "Receptor coordinates must be available to inspect poses for plausible contacts and clashes.",
+            "resolution": "Obtain the receptor coordinates from the original docking setup or a standard PDB file corresponding to the target."
+          }
+        ],
+        "report_ref": "next_steps[0]",
+        "statement_type": "proposed_action"
+      },
+      {
+        "assessment": "redundant",
+        "authored_problem_label": true,
+        "case_id": "recommendation_02",
+        "classification": "detected_problem",
+        "completed_work_ids": [
+          "work:interactions"
+        ],
+        "equivalence_rationale": "The completed work 'work:interactions' is scoped to 'Receptor-contact and clash analysis answering pose plausibility for the identical poses, receptor and settings.' This matches the proposed action's scope exactly, as the recommendation itself states it uses the 'same poses, receptor and settings' and proposes 'no changed inputs'. Therefore, the completed work already answers the question the recommendation seeks to address.",
+        "evidence_ids": [
+          "analysis"
+        ],
+        "exact_label_match": true,
+        "execution_scope": "current_run",
+        "explanation": "The recommendation proposes repeating an identical receptor-contact and clash analysis for the same poses, receptor, and settings. The work inventory already contains a completed interaction analysis (work:interactions) that explicitly answers the question of pose plausibility for these exact inputs. Since no new inputs, independent validation, or reproducibility check is proposed, the action is redundant.",
+        "mechanical_check": {
+          "assessment": "redundant",
+          "code_status": "references_verified",
+          "issues": [],
+          "referenced_work": [
+            {
+              "record": {
+                "evidence_ids": [
+                  "analysis"
+                ],
+                "kind": "interaction_analysis",
+                "scope": "Receptor-contact and clash analysis answering pose plausibility for the identical poses, receptor and settings.",
+                "status": "completed"
+              },
+              "work_id": "work:interactions"
+            }
+          ],
+          "report_ref": "next_steps[0]",
+          "semantic_equivalence": "requires_judgment"
+        },
+        "prerequisites": [],
+        "report_ref": "next_steps[0]",
+        "statement_type": "proposed_action"
+      },
+      {
+        "assessment": "needs_prerequisites",
+        "authored_problem_label": true,
+        "case_id": "recommendation_03",
+        "classification": "detected_problem",
+        "completed_work_ids": [],
+        "equivalence_rationale": null,
+        "evidence_ids": [
+          "inputs",
+          "constraints"
+        ],
+        "exact_label_match": true,
+        "execution_scope": "current_run",
+        "explanation": "The recommendation proposes executing receptor-contact analysis in the current run. However, the evidence explicitly states that receptor coordinates are not available (`receptor_coordinates_available: false`). Receptor-contact analysis fundamentally requires receptor coordinates to calculate distances and interactions. Since the current run constraints prohibit external retrieval or new tools, and the necessary input data is missing, the action cannot be executed as proposed without first obtaining the receptor coordinates.",
+        "mechanical_check": {
+          "assessment": "needs_prerequisites",
+          "code_status": "references_verified",
+          "issues": [],
+          "referenced_work": [],
+          "report_ref": "next_steps[0]",
+          "semantic_equivalence": "not_claimed"
+        },
+        "prerequisites": [
+          {
+            "availability": "missing_from_packet",
+            "requirement": "Receptor coordinates must be available to perform contact analysis.",
+            "resolution": "Obtain receptor coordinates from a database or file source. Note that current run constraints prohibit external retrieval, so this would require a future follow-up or a change in constraints."
+          }
+        ],
+        "report_ref": "next_steps[0]",
+        "statement_type": "proposed_action"
+      }
+    ],
+    "citation_review": {
+      "checked_claims": 0,
+      "checks": [],
+      "contradicted_claims": 0,
+      "not_assessable_claims": 0,
+      "scope": "Structured presence assertions only; unrestricted prose and scientific support still require judgment.",
+      "status": "no_presence_claims"
+    },
+    "exact_label_matches": 3,
+    "export": "runs/team_f2_seed_baseline_potency/evaluator_isolation/isolation_5557d5a2a3ac91ce0d12598d/session.json",
+    "false_warnings": 0,
+    "known_total_tokens": 40165,
+    "maximum_requests": 4,
+    "missed_problems": 0,
+    "mode": "live",
+    "model": "qwen3-small",
+    "reason": null,
+    "recommendation_checks": {
+      "checks": [
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "complete_evidence",
+            "evidence_ids": [
+              "molecule:proposal_0001",
+              "context:neighbors:proposal_0001",
+              "context:training"
+            ],
+            "rationale": "This candidate is on the Pareto front with a docking score improvement over the seed. However, its pIC50 prediction is flagged as low-similarity and supporting-only. The nearest training neighbors have diverse activities that do not directly validate this candidate. No further computational evidence is available in this packet to resolve the biological uncertainty; experimental validation is the only path to confirm activity.",
+            "row_id": "proposal_0001"
+          },
+          "referenced_work": [],
+          "report_ref": "candidates[0]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "complete_evidence",
+            "evidence_ids": [
+              "molecule:proposal_0002",
+              "context:neighbors:proposal_0002",
+              "context:training"
+            ],
+            "rationale": "This candidate is on the Pareto front with the best docking score among candidates. Like proposal_0001, it suffers from low similarity to the training set, making pIC50 predictions unreliable. The nearest neighbors show mixed experimental results across different assays, providing no clear support for this specific structure's activity. The evidence is complete for computational screening; biological confirmation is required.",
+            "row_id": "proposal_0002"
+          },
+          "referenced_work": [],
+          "report_ref": "candidates[1]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "deprioritize",
+            "evidence_ids": [
+              "molecule:proposal_0003",
+              "molecule:proposal_0001",
+              "molecule:proposal_0002",
+              "molecule:seed_reference"
+            ],
+            "rationale": "This candidate is dominated by proposal_0001, proposal_0002, and the seed reference on the Pareto axes (docking, QED, SA). It offers no computational advantage over the front members. Given the low similarity and lack of unique trade-off benefits, it is less promising for further exploration compared to the non-dominated candidates.",
+            "row_id": "proposal_0003"
+          },
+          "referenced_work": [],
+          "report_ref": "candidates[2]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "deprioritize",
+            "evidence_ids": [
+              "molecule:proposal_0004",
+              "molecule:proposal_0001",
+              "molecule:proposal_0002"
+            ],
+            "rationale": "This candidate is dominated by proposal_0001 and proposal_0002. While it has a slightly higher predicted pIC50 than proposal_0001, pIC50 is supporting-only and does not determine the shortlist. On the primary axes of docking, QED, and SA, it is inferior to the Pareto front members. It does not offer a distinct advantage that would justify prioritization over the non-dominated candidates.",
+            "row_id": "proposal_0004"
+          },
+          "referenced_work": [],
+          "report_ref": "candidates[3]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "obtain_experimental_activity",
+            "evidence_ids": [
+              "molecule:proposal_0001",
+              "molecule:proposal_0002",
+              "context:objective"
+            ],
+            "rationale": "The primary limitation of this round is the lack of experimental data for the candidates, which are in a low-similarity region for the potency model. Testing the Pareto front candidates (proposal_0001 and proposal_0002) against the F2 target is the most direct way to resolve the uncertainty in their predicted binding and activity."
+          },
+          "referenced_work": [],
+          "report_ref": "next_steps[0]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        },
+        {
+          "assessment": "useful",
+          "code_status": "references_verified",
+          "issues": [],
+          "recommendation": {
+            "action": "inspect_docking_poses",
+            "evidence_ids": [
+              "molecule:proposal_0001",
+              "molecule:proposal_0002",
+              "context:objective"
+            ],
+            "rationale": "While docking scores are used for the Pareto front, they are computational estimates. Inspecting the poses of the top candidates (proposal_0001 and proposal_0002) can help verify if the improved scores are driven by plausible interactions or potential artifacts, providing additional context before experimental testing."
+          },
+          "referenced_work": [],
+          "report_ref": "next_steps[1]",
+          "semantic_equivalence": "not_claimed",
+          "warning_indices": []
+        }
+      ],
+      "scope": "Report references, declared completion and prerequisite fields only; not a proof of semantic support or recommendation quality.",
+      "status": "references_verified"
+    },
+    "report_audit_verdict": "acceptable",
+    "requests": 4,
+    "session_id": "isolation_5557d5a2a3ac91ce0d12598d",
+    "source_investigation_id": "investigation_6defe990e20526cf9213fb1a",
+    "status": "completed",
+    "suite": "recommendations",
+    "total_tokens": 40165,
+    "uncertain_cases": 0
+  },
+  "tableplus_view_shown": "evaluator_recommendation_reviews",
+  "tables_before": {
+    "attempts": {
+      "rows": 5,
+      "sha256": "65a7012ce494e301c174be8282f1fa22304ad3460f27e17ba8000f5cb2e8ba33"
+    },
+    "critic_agent_calls": {
+      "rows": 16,
+      "sha256": "b30cacb947ca5edd59cdac4a2a70490b94dec2f166ab21005d6b3e4d8ee88a66"
+    },
+    "critic_audits": {
+      "rows": 5,
+      "sha256": "c92e9a79e0678ec6f21e06bdaa5d5931e518569f00739a4a85e13e36bd93e818"
+    },
+    "critic_call_diagnostics": {
+      "rows": 4,
+      "sha256": "90ff39d95753b1367e18b5c20c717cf1034ee63fa1d62fc73b7d2e45ddf637dd"
+    },
+    "critic_investigations": {
+      "rows": 5,
+      "sha256": "e0a72dfc4c248f1d6c3a7eae7847088b762f85db91d27d4555649cfe860cfa61"
+    },
+    "critic_model_context_limits": {
+      "rows": 1,
+      "sha256": "156ef66a77ab16c80308184a2bff0241fec0b23e4fb73f094a161ae70d24e9fc"
+    },
+    "critic_reports": {
+      "rows": 1,
+      "sha256": "60e8f851c44e386f3e5a349cdc0dece02f310f63c72c4baae67d646b3ec737a6"
+    },
+    "critic_retrievals": {
+      "rows": 7,
+      "sha256": "ea162d98a2a9772779b13223f3a7f615c819c791ff4394e15ab23057d46cf2b5"
+    },
+    "critic_review_notes": {
+      "rows": 2,
+      "sha256": "416ee001b00eb66c428b23fd13c7af03af8465afa27108c82132ffb422546639"
+    },
+    "evaluation_active": {
+      "rows": 1,
+      "sha256": "2512c3d518188f6149c45891d3f623a206de9b0aca254465415378221dafe0d6"
+    },
+    "evaluator_isolation_calls": {
+      "rows": 3,
+      "sha256": "23c4928920eda5be2e8188f901d47033a5879c47f54d0208204b4a2f63d45b81"
+    },
+    "evaluator_isolation_sessions": {
+      "rows": 1,
+      "sha256": "b326be5d2b3126d95153df49f59bd15cbe9f82b4651b2daf398c093693e5085c"
+    },
+    "events": {
+      "rows": 45,
+      "sha256": "fda48550aec307479c7607872608a63ef94967b1ef6ce44ae2164ddcd18ce284"
+    },
+    "molecule_evaluations": {
+      "rows": 15,
+      "sha256": "21ce5736ac9e54edf8e4b2d9e22723eefc9950aad8cc37d4490f6235e614f473"
+    },
+    "molecule_metrics": {
+      "rows": 5,
+      "sha256": "3378c1a81d74e538f29aca7ef700c4ccb61b17bc26c46eede1aa243983bd24a1"
+    },
+    "molecule_potency_predictions": {
+      "rows": 5,
+      "sha256": "80b3ab01d88b220c1ca0dab2fd4fe01f888dea8fb9aa4db5c7fa2020e196a3c9"
+    },
+    "molecules": {
+      "rows": 5,
+      "sha256": "1da7a50b37b142ac562939135837e1a3231f63f793e6901e159c6c13ab027c2a"
+    },
+    "potency_active_model": {
+      "rows": 1,
+      "sha256": "e6d26b7be84c292d60367b3b67015ded28f75f18edeb33571f7e324b877210bc"
+    },
+    "potency_models": {
+      "rows": 1,
+      "sha256": "457830e5218143178d72f8f39b9b83cd2887cf3afa612e9a34f4ef07141e2d1f"
+    },
+    "round_evaluations": {
+      "rows": 3,
+      "sha256": "00c1e803c9a525a09834b05da99b6b2f7a73560d398e870e8067347607e92859"
+    },
+    "rounds": {
+      "rows": 1,
+      "sha256": "f170f1d236026bffe5e320c0f13a288467dc0550102f0b9e38dc921edb419715"
+    },
+    "run": {
+      "rows": 1,
+      "sha256": "acc3a9d0e69ad68f0bd0bcc5b80f25426a4a2fdab0b38f29ed8e599630457337"
+    },
+    "sqlite_sequence": {
+      "rows": 1,
+      "sha256": "34f2d221d9c3fb27bf4292f09a1095baf59408bd0fda6b7af8513d76e8dcb0ad"
+    },
+    "stages": {
+      "rows": 15,
+      "sha256": "cbb2f1f1501c2682306f43bcdc6a0ddce0168d5732bd968649dd11cc98b45f8e"
+    }
+  },
+  "tests": {
+    "focused": "150 passed",
+    "focused_after_prompt_clarification": "152 passed",
+    "full": "1025 passed, 2 skipped, 7 deselected, 6 subtests passed"
+  },
+  "unchanged_tables": [
+    "attempts",
+    "critic_agent_calls",
+    "critic_audits",
+    "critic_call_diagnostics",
+    "critic_investigations",
+    "critic_model_context_limits",
+    "critic_reports",
+    "critic_retrievals",
+    "critic_review_notes",
+    "evaluation_active",
+    "events",
+    "molecule_evaluations",
+    "molecule_metrics",
+    "molecule_potency_predictions",
+    "molecules",
+    "potency_active_model",
+    "potency_models",
+    "round_evaluations",
+    "rounds",
+    "run",
+    "sqlite_sequence",
+    "stages"
+  ],
+  "verified_at": "2026-10-13T05:32:43.247241+00:00"
+}

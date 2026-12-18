@@ -1,0 +1,10 @@
+{
+  "model_sha256": "REPLACE_WITH_CHECKPOINT_SHA256",
+  "training_reference": "REPLACE_WITH_TRAINING_CODE_COMMIT_OR_ARTIFACT_REFERENCE",
+  "rdkit_version": "REPLACE_WITH_TRAINING_RDKIT_VERSION",
+  "chemprop_version": "REPLACE_WITH_TRAINING_CHEMPROP_VERSION",
+  "descriptor_names": null,
+  "endpoint": "F2_docking_score",
+  "units": "kcal/mol",
+  "direction": "minimize"
+}

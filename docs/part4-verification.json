@@ -1,0 +1,98 @@
+{
+  "environment": {
+    "box_sha256": "a29a254961a4646273fadfdbd124bf983fdcd95bcb1183a0baf31f490e553600",
+    "dockstring": "0.3.4",
+    "openbabel": "Open Babel 3.1.0 -- Feb 17 2026 -- 07:12:43",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "rdkit": "2026.3.6",
+    "receptor_sha256": "9f91e7972de34efda0194013437dc6230ed054c99911a83876e847bf985d7b63",
+    "vina_sha256": "7b75677976f337d6375f3d5e1c0d17b95feae9480b37937086bca2bdeeb7cbbc"
+  },
+  "external_generation": "Not executed; explicit payload/destination approval pending.",
+  "mode": "fixed_live",
+  "model_sha256": "2ca1fc54e40d27aa2450574613d93952267887baa8df00f128dee425b97b9099",
+  "native_artifacts_unchanged_on_restart": true,
+  "pose_files": [
+    {
+      "path": "docking/8db4636b9b4fbde060818f13a4a7d9981f7493f8497822b890e8662c353c35f6/poses.sdf",
+      "poses": 9
+    },
+    {
+      "path": "docking/9b9ceea47187527f91418324a4ab256b361029f37609a1a2d53f156f034ee568/poses.sdf",
+      "poses": 9
+    },
+    {
+      "path": "docking/647c71ace5c21a4b84a63ea287243fc94f4857724994e9c3ebef5f9e6ef3ebb7/poses.sdf",
+      "poses": 9
+    }
+  ],
+  "restart_verified": true,
+  "status": "passed",
+  "summary": {
+    "best_docked_in_run": {
+      "candidate_id": "mol_6c7896e648fe7d1f0dbafd58",
+      "canonical_smiles": "O=C(c1ccccc1)N1CCOCC1",
+      "measurement": {
+        "direction": "minimize",
+        "endpoint": "F2_docking_score",
+        "score": -5.9,
+        "units": "kcal/mol"
+      }
+    },
+    "best_docked_this_round": {
+      "candidate_id": "mol_6c7896e648fe7d1f0dbafd58",
+      "canonical_smiles": "O=C(c1ccccc1)N1CCOCC1",
+      "measurement": {
+        "direction": "minimize",
+        "endpoint": "F2_docking_score",
+        "score": -5.9,
+        "units": "kcal/mol"
+      }
+    },
+    "best_predicted": {
+      "candidate_id": "mol_6c7896e648fe7d1f0dbafd58",
+      "canonical_smiles": "O=C(c1ccccc1)N1CCOCC1",
+      "measurement": {
+        "direction": "minimize",
+        "endpoint": "F2_docking_score",
+        "score": -7.725418567657471,
+        "units": "kcal/mol"
+      }
+    },
+    "budget": {
+      "limit": 3,
+      "remaining": 0,
+      "unit": "docking_attempts",
+      "used": 3
+    },
+    "comparison_note": "Parent improvement is reported only for successful docking with the same run settings. Missing comparisons remain null.",
+    "compute_seconds_recorded": 46.75989783403929,
+    "counts": {
+      "docking_attempts": 3,
+      "docking_failed_or_interrupted": 0,
+      "docking_succeeded": 3,
+      "duplicates": 1,
+      "eligible": 16,
+      "filtered": 1,
+      "invalid": 2,
+      "predicted": 16,
+      "prediction_failed": 0,
+      "proposed": 20,
+      "selected": 3,
+      "unique_valid_molecules": 17,
+      "valid_proposals": 18
+    },
+    "error_type": null,
+    "generation_usage": {
+      "api_calls": 0,
+      "source": "fixed_fixture"
+    },
+    "interpretation": "Predictions and docking are computational proxies, not experimental potency measurements.",
+    "is_synthetic": false,
+    "round_id": 1,
+    "run_id": "part4_f2_fixed_live",
+    "status": "completed",
+    "uniqueness_rate_among_valid": 0.9444444444444444,
+    "validity_rate": 0.9
+  }
+}

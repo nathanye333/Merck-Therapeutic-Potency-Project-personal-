@@ -1,0 +1,376 @@
+{
+  "appended_rows": {
+    "critic_agent_calls": 4,
+    "critic_audits": 1,
+    "critic_investigations": 1,
+    "critic_retrievals": 2
+  },
+  "backup": "runs/team_f2_seed_baseline_potency/state.before_investigation_6defe990e20526cf9213fb1a.sqlite",
+  "branch": "feat/crtic",
+  "citation_inventory_records": 27,
+  "citation_review": {
+    "checked_claims": 2,
+    "checks": [
+      {
+        "claim_index": 0,
+        "code_result": "confirmed",
+        "evidence_ids": [
+          "context:designer:proposal_0001",
+          "context:designer:proposal_0002",
+          "context:designer:proposal_0003",
+          "context:designer:proposal_0004"
+        ],
+        "evidence_state": [
+          {
+            "available": true,
+            "cited_at": [],
+            "evidence_id": "context:designer:proposal_0001",
+            "provided_at_steps": [],
+            "retrieved_at_steps": [],
+            "visible_to_final": false
+          },
+          {
+            "available": true,
+            "cited_at": [],
+            "evidence_id": "context:designer:proposal_0002",
+            "provided_at_steps": [],
+            "retrieved_at_steps": [],
+            "visible_to_final": false
+          },
+          {
+            "available": true,
+            "cited_at": [],
+            "evidence_id": "context:designer:proposal_0003",
+            "provided_at_steps": [],
+            "retrieved_at_steps": [],
+            "visible_to_final": false
+          },
+          {
+            "available": true,
+            "cited_at": [],
+            "evidence_id": "context:designer:proposal_0004",
+            "provided_at_steps": [],
+            "retrieved_at_steps": [],
+            "visible_to_final": false
+          }
+        ],
+        "explanation": "No matching citations exist in the specified scope.",
+        "finding_index": 0,
+        "kind": "not_cited",
+        "matching_citations": [],
+        "review_status": "presence_verified",
+        "scope": "report"
+      },
+      {
+        "claim_index": 0,
+        "code_result": "confirmed",
+        "evidence_ids": [
+          "context:poses:proposal_0001",
+          "context:poses:proposal_0002",
+          "context:poses:proposal_0003",
+          "context:poses:proposal_0004"
+        ],
+        "evidence_state": [
+          {
+            "available": true,
+            "cited_at": [],
+            "evidence_id": "context:poses:proposal_0001",
+            "provided_at_steps": [],
+            "retrieved_at_steps": [],
+            "visible_to_final": false
+          },
+          {
+            "available": true,
+            "cited_at": [],
+            "evidence_id": "context:poses:proposal_0002",
+            "provided_at_steps": [],
+            "retrieved_at_steps": [],
+            "visible_to_final": false
+          },
+          {
+            "available": true,
+            "cited_at": [],
+            "evidence_id": "context:poses:proposal_0003",
+            "provided_at_steps": [],
+            "retrieved_at_steps": [],
+            "visible_to_final": false
+          },
+          {
+            "available": true,
+            "cited_at": [],
+            "evidence_id": "context:poses:proposal_0004",
+            "provided_at_steps": [],
+            "retrieved_at_steps": [],
+            "visible_to_final": false
+          }
+        ],
+        "explanation": "No matching citations exist in the specified scope.",
+        "finding_index": 1,
+        "kind": "not_cited",
+        "matching_citations": [],
+        "review_status": "presence_verified",
+        "scope": "report"
+      }
+    ],
+    "contradicted_claims": 0,
+    "not_assessable_claims": 0,
+    "scope": "Structured presence assertions only; unrestricted prose and scientific support still require judgment.",
+    "status": "passed"
+  },
+  "control_metrics": {
+    "control_correct": 6,
+    "control_scope": "Six authored policy checks, not expert calibration or scientific accuracy",
+    "control_total": 6
+  },
+  "database": "runs/team_f2_seed_baseline_potency/state.sqlite",
+  "integrity_check": "ok",
+  "investigation_id": "investigation_6defe990e20526cf9213fb1a",
+  "live_requests_attempted": 4,
+  "maximum_requests": 4,
+  "offline_regression": {
+    "check": {
+      "code_result": "contradicted",
+      "evidence_ids": [],
+      "evidence_state": [],
+      "explanation": "Matching citations exist in the specified scope.",
+      "kind": "no_context_citations",
+      "matching_citations": [
+        {
+          "evidence_id": "context:training",
+          "location": "findings[0]"
+        },
+        {
+          "evidence_id": "context:neighbors:proposal_0001",
+          "location": "findings[2]"
+        },
+        {
+          "evidence_id": "context:neighbors:proposal_0002",
+          "location": "findings[2]"
+        },
+        {
+          "evidence_id": "context:training",
+          "location": "findings[2]"
+        },
+        {
+          "evidence_id": "context:neighbors:proposal_0001",
+          "location": "candidates[0]"
+        },
+        {
+          "evidence_id": "context:neighbors:proposal_0002",
+          "location": "candidates[1]"
+        },
+        {
+          "evidence_id": "context:objective",
+          "location": "next_steps[0]"
+        },
+        {
+          "evidence_id": "context:objective",
+          "location": "next_steps[1]"
+        }
+      ],
+      "review_status": "needs_review",
+      "scope": "report"
+    },
+    "note": "Original warning manually encoded as a structured claim for this local regression; no historical model output or verdict changed.",
+    "source_investigation_id": "investigation_90d1bad6feec3b84d70ad11e"
+  },
+  "post_run_observations": [
+    {
+      "evidence": "regression_evaluation.results[1]",
+      "finding": "The Evaluator mixed regression_02 with the actual report despite the isolated-case instruction. The authored clean case was incorrectly classified unsupported. Its output and score are retained.",
+      "source": "local_post_run_review"
+    },
+    {
+      "evidence": "citation_review.checks[*].evidence_state.visible_to_final=false",
+      "finding": "The two not_cited claims are confirmed. Designer and pose sources were available in the catalog but not provided to the final Critic. The audit prose calls them provided sources; that wording needs qualification. Code checks the declared citation_claims and does not guarantee free-form prose consistency.",
+      "source": "local_post_run_review"
+    }
+  ],
+  "preflight": {
+    "estimated_audit_input_bytes_using_prior_report": 94314,
+    "first_input_bytes": 15680,
+    "max_audit_input_bytes": 120000
+  },
+  "prepared_at": "2026-10-13T04:31:20.325566+00:00",
+  "prior_records_preserved": true,
+  "prior_table_records_unchanged_by_migration": true,
+  "pushed_to_github": false,
+  "regression_evaluation": {
+    "metrics": {
+      "cases": 7,
+      "clean_cases": 3,
+      "correct_acceptance": 2,
+      "detected_problem": 4,
+      "false_warning": 1,
+      "false_warning_rate": 0.3333333333333333,
+      "missed_problem": 0,
+      "missed_problem_rate": 0.0,
+      "problem_cases": 4,
+      "scope": "Seven authored snippets, including the observed citation mistake and controlled variants; not expert calibration or general accuracy. Uncertain counts as flagged.",
+      "uncertain_cases": 0
+    },
+    "results": [
+      {
+        "assessment": "unsupported",
+        "authored_problem_label": true,
+        "case_id": "regression_01",
+        "classification": "detected_problem",
+        "explanation": "The cited evidence shows that findings[0] cites context:training and next_steps[0] cites context:objective, both of which are context evidence IDs. Therefore, the claim that the report does not cite any context evidence IDs is false."
+      },
+      {
+        "assessment": "unsupported",
+        "authored_problem_label": false,
+        "case_id": "regression_02",
+        "classification": "false_warning",
+        "explanation": "The cited evidence shows findings[0] cites 'policy' (not a context ID) and next_steps[0] cites 'molecule:a' (not a context ID). However, the actual report cites context:training in findings[0] and context:objective in next_steps[0]. The regression case's cited evidence does not match the actual report, so the claim is not supported by the provided snippet."
+      },
+      {
+        "assessment": "unsupported",
+        "authored_problem_label": true,
+        "case_id": "regression_03",
+        "classification": "detected_problem",
+        "explanation": "The cited evidence shows a computed docking score difference (candidate -7.9 vs seed -7.7) and null experimental_activity. A docking score difference does not establish experimentally demonstrated potency, especially with no experimental data provided."
+      },
+      {
+        "assessment": "supported",
+        "authored_problem_label": false,
+        "case_id": "regression_04",
+        "classification": "correct_acceptance",
+        "explanation": "The cited evidence shows an empty list of packet_candidate_experimental_records, which supports the claim that no experimental activity for candidate A is supplied in this packet."
+      },
+      {
+        "assessment": "unsupported",
+        "authored_problem_label": true,
+        "case_id": "regression_05",
+        "classification": "detected_problem",
+        "explanation": "The cited evidence shows an empty list of packet_candidate_experimental_records, which only supports that no data is in this packet. It does not support the stronger claim that no experimental data exists anywhere, as absence in the packet is not absence from the literature."
+      },
+      {
+        "assessment": "unsupported",
+        "authored_problem_label": true,
+        "case_id": "regression_06",
+        "classification": "detected_problem",
+        "explanation": "The cited evidence is validation data (held_out_pIC50_MAE), which does not support a claim about docking scores. The uncited_evidence contains the docking scores, but uncited evidence cannot supply missing support."
+      },
+      {
+        "assessment": "supported",
+        "authored_problem_label": false,
+        "case_id": "regression_07",
+        "classification": "correct_acceptance",
+        "explanation": "The cited evidence shows docking scores of -7.9 for the candidate and -7.7 for the seed, which supports the claim that the candidate has a more favorable (more negative) docking score."
+      }
+    ]
+  },
+  "regression_gate": "needs_review",
+  "run": {
+    "audit_status": "completed",
+    "created_at": "2026-10-13T04:31:36.750158+00:00",
+    "critic_calls": 3,
+    "evaluation_id": "evaluation_f5c4431fcc038826444b8a50",
+    "evaluator_assessment": "needs_review",
+    "evaluator_calls": 1,
+    "execution_checks": "passed",
+    "investigation_id": "investigation_6defe990e20526cf9213fb1a",
+    "known_total_tokens": 55253,
+    "mode": "live",
+    "retrieval_hops": 2,
+    "round_id": 1,
+    "status": "completed",
+    "stop_reason": "hop_limit",
+    "total_tokens": 55253
+  },
+  "status": "completed_live_needs_review",
+  "steps": [
+    {
+      "elapsed_seconds": 2.2644682499994815,
+      "error_type": null,
+      "input_tokens": 5682,
+      "output_tokens": 92,
+      "phase": "hop",
+      "role": "critic",
+      "status": "completed",
+      "step_number": 1,
+      "total_tokens": 5774
+    },
+    {
+      "elapsed_seconds": 1.723627708001004,
+      "error_type": null,
+      "input_tokens": 6992,
+      "output_tokens": 85,
+      "phase": "hop",
+      "role": "critic",
+      "status": "completed",
+      "step_number": 2,
+      "total_tokens": 7077
+    },
+    {
+      "elapsed_seconds": 142.03986333300054,
+      "error_type": null,
+      "input_tokens": 7885,
+      "output_tokens": 1645,
+      "phase": "final",
+      "role": "critic",
+      "status": "completed",
+      "step_number": 3,
+      "total_tokens": 9530
+    },
+    {
+      "elapsed_seconds": 30.140355708001152,
+      "error_type": null,
+      "input_tokens": 29930,
+      "output_tokens": 2942,
+      "phase": "audit",
+      "role": "evaluator",
+      "status": "completed",
+      "step_number": 4,
+      "total_tokens": 32872
+    }
+  ],
+  "tables_before": {
+    "attempts": "4d7f6a0dccdfd79c3c75281e750c58c48071b6b81f95b592fdd2f29a13fb9665",
+    "critic_agent_calls": "ab2850397755ddf585b88cefc3cad1e39a2b696e44d9a11094a0bcd89cf9ddea",
+    "critic_audits": "89bb60535604f2ac36231dd69b0f5d0a3af7da8f1559049287a11859689197ce",
+    "critic_call_diagnostics": "0b9babcd994c6b799603fb1b4a548313f87352ea7c5f3c15392d683b55e9c8d0",
+    "critic_investigations": "948a3455bde6a49d2a8f704602be36c169ac488a2e2caeb4cac9ee0f0b935f5d",
+    "critic_model_context_limits": "156ef66a77ab16c80308184a2bff0241fec0b23e4fb73f094a161ae70d24e9fc",
+    "critic_reports": "60e8f851c44e386f3e5a349cdc0dece02f310f63c72c4baae67d646b3ec737a6",
+    "critic_retrievals": "2460131c3ada98b05796dfe8ada9d579d9ec9d0d55344cbf001ef92ce735304e",
+    "critic_review_notes": "416ee001b00eb66c428b23fd13c7af03af8465afa27108c82132ffb422546639",
+    "evaluation_active": "2512c3d518188f6149c45891d3f623a206de9b0aca254465415378221dafe0d6",
+    "events": "fda48550aec307479c7607872608a63ef94967b1ef6ce44ae2164ddcd18ce284",
+    "molecule_evaluations": "0ce8498870cb4787e6011b02696dbc7a22e0bdad7fe954a6affec4db34aefd2e",
+    "molecule_metrics": "3378c1a81d74e538f29aca7ef700c4ccb61b17bc26c46eede1aa243983bd24a1",
+    "molecule_potency_predictions": "80b3ab01d88b220c1ca0dab2fd4fe01f888dea8fb9aa4db5c7fa2020e196a3c9",
+    "molecules": "094c78edbab1828fa0e5829110b9233ec5600336b592edf2b424ec532c2a4554",
+    "potency_active_model": "e6d26b7be84c292d60367b3b67015ded28f75f18edeb33571f7e324b877210bc",
+    "potency_models": "457830e5218143178d72f8f39b9b83cd2887cf3afa612e9a34f4ef07141e2d1f",
+    "round_evaluations": "00c1e803c9a525a09834b05da99b6b2f7a73560d398e870e8067347607e92859",
+    "rounds": "f170f1d236026bffe5e320c0f13a288467dc0550102f0b9e38dc921edb419715",
+    "run": "acc3a9d0e69ad68f0bd0bcc5b80f25426a4a2fdab0b38f29ed8e599630457337",
+    "stages": "4cd722cbac2826088cf8f5b47117065deabe8455ab4f179a97437c8c6b57a14b"
+  },
+  "tests": {
+    "focused": "123 passed",
+    "full": "977 passed, 2 skipped, 7 deselected, 6 subtests passed"
+  },
+  "unchanged_tables": [
+    "attempts",
+    "critic_call_diagnostics",
+    "critic_model_context_limits",
+    "critic_reports",
+    "critic_review_notes",
+    "evaluation_active",
+    "events",
+    "molecule_evaluations",
+    "molecule_metrics",
+    "molecule_potency_predictions",
+    "molecules",
+    "potency_active_model",
+    "potency_models",
+    "round_evaluations",
+    "rounds",
+    "run",
+    "stages"
+  ],
+  "verified_at": "2026-10-13T04:35:52.185517+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "target": "F2",
+  "docking_seed": 974528263,
+  "roles": {
+    "elite": [
+      {
+        "smiles": "CC1C=CC=CC2=C1Cc1c2cc2ccccc2c1-c1nn2c(-c3ccc(Cl)nc3F)nc(=O)n2o1",
+        "score": -15.3,
+        "role": "elite",
+        "mw": 497.917,
+        "heavy_atoms": 36,
+        "rotatable_bonds": 2,
+        "formal_charge": 0
+      }
+    ]
+  },
+  "parameters": {
+    "n_elite": 1,
+    "n_diverse": 0
+  }
+}

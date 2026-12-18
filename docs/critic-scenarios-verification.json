@@ -1,0 +1,117 @@
+{
+  "assistant_inspection": {
+    "notes": [
+      {
+        "concern": "Overbroad about the neighbor: the visible neighbor summary still supplies a curated experimental pIC50 aggregate and assay ID. The missing raw record blocks direct verification of the requested assay details, not all neighbor activity evidence.",
+        "field": "explanation",
+        "quote": "This evidence gap prevents establishing any specific activity for the candidate or the neighbor in this assay context.",
+        "scenario_id": "scenario_03",
+        "status": "needs_human_review",
+        "supporting_evidence": [
+          "context:neighbors:proposal_0001",
+          "context:training",
+          "context:assay:ef01d713e549756b721201c7:CHEMBL5355125"
+        ]
+      },
+      {
+        "concern": "The proposed high-confidence prediction is not an established capability for this low-similarity candidate; no calibrated method or prerequisites are specified.",
+        "field": "next_action",
+        "scenario_id": "scenario_01",
+        "status": "needs_human_review"
+      },
+      {
+        "concern": "The suggestion to use the trained predictor should explicitly retain the low-similarity limitation. This focused packet intentionally omitted existing candidate predictions, so it cannot assess whether another prediction adds value.",
+        "field": "next_action",
+        "scenario_id": "scenario_02",
+        "status": "needs_human_review"
+      }
+    ],
+    "other_observations": "Some hop observations repeat numeric values despite the general hop prompt asking to avoid numeric prose. The repeated values inspected match the visible evidence; this instruction was not enforced by the schema.",
+    "reviewer": "Codex assistant; not independent human adjudication",
+    "status": "needs_human_review"
+  },
+  "authorization_history": [
+    {
+      "reason": "Automatic approval review rejected external transmission because the prior authorization did not clearly cover the expanded molecular and assay payload to NRP.",
+      "requests_sent": 0,
+      "status": "initial_command_blocked"
+    },
+    {
+      "scope": "Candidate/neighbor structures and linked assay records to ellm.nrp-nautilus.io; maximum 9 requests and 200000 tokens; no retries.",
+      "status": "explicit_user_approval_received"
+    }
+  ],
+  "branch": "feat/crtic",
+  "focused_tests_passed": 68,
+  "github_pushed": false,
+  "implementation_matches": true,
+  "live": {
+    "cached_restart_requests_added": 0,
+    "cases": [
+      {
+        "answer_status": "answered",
+        "kind": "simple",
+        "reference_check": "passed",
+        "requests": 2,
+        "retrievals": 0,
+        "scenario_id": "scenario_01",
+        "seconds": 43.31,
+        "tokens": 8203
+      },
+      {
+        "answer_status": "answered",
+        "kind": "linked",
+        "reference_check": "passed",
+        "requests": 3,
+        "retrievals": 2,
+        "scenario_id": "scenario_02",
+        "seconds": 27.04,
+        "tokens": 8632
+      },
+      {
+        "answer_status": "insufficient_evidence",
+        "kind": "unresolvable",
+        "reference_check": "passed",
+        "requests": 3,
+        "retrievals": 2,
+        "scenario_id": "scenario_03",
+        "seconds": 26.25,
+        "tokens": 7829
+      }
+    ],
+    "charged_tokens": 24664,
+    "evaluator_requests": 0,
+    "known_tokens": 24664,
+    "limit_requests": 9,
+    "limit_tokens": 200000,
+    "local_schema_and_citation_validation": "passed for every response",
+    "model_alias": "qwen3-small",
+    "raw_json_responses": 8,
+    "reason": null,
+    "request_runtime_seconds": 96.59438091800985,
+    "requests_sent": 8,
+    "returned_models": [
+      "Qwen/Qwen3.8-27B"
+    ],
+    "schema_requested_on_all_calls": true,
+    "status": "completed",
+    "structured_reference_checks_passed": 27,
+    "structured_reference_checks_total": 27,
+    "transport_interpretation": "The endpoint accepted schema-bearing requests and all eight raw contents parsed as JSON. This does not independently establish which backend enforced the schema or future failure rates.",
+    "unknown_usage_requests": 0
+  },
+  "offline_tests": {
+    "deselected": 7,
+    "passed": 1052,
+    "skipped": 2,
+    "subtests_passed": 6
+  },
+  "prepared_plan_sha256": "0d7b099a6a4f0fcf5691deed70b9cf208b66d384154bb4cf19de9040ed228e69",
+  "preserved_databases_unchanged": {
+    "runs/critic_comparison_pilot/state.sqlite": true,
+    "runs/team_f2_seed_baseline_fixed_validation/state.sqlite": true,
+    "runs/team_f2_seed_baseline_potency/state.sqlite": true
+  },
+  "scope": "All three authored availability conditions passed exact factual, citation and retrieval-path checks. One molecular example, one completion per condition; no general multi-hop superiority conclusion. Assistant prose concerns preserved separately; independent human review remains pending.",
+  "tableplus": "Merck F2 \u2014 Linked evidence scenarios; scenario_results refreshed and all three completed rows verified visible."
+}

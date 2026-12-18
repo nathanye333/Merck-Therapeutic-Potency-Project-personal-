@@ -1,0 +1,37 @@
+{
+  "mode": "demo",
+  "round": {
+    "run_id": "demo_selection",
+    "round_id": 1,
+    "max_proposals": 20,
+    "docking_budget": 3,
+    "docking_batch_size": 3,
+    "seed": 974528263,
+    "seeds": [
+      "c1ccccc1"
+    ]
+  },
+  "proposals_file": "../examples/proposals.json",
+  "output_root": "../runs",
+  "max_similarity": 0.85,
+  "selection": {
+    "weights": {
+      "potency": 0.6,
+      "diversity": 0.25,
+      "novelty": 0.15
+    },
+    "max_per_scaffold": 2,
+    "mode_allocation": {
+      "local": 0.5,
+      "diverse": 0.3,
+      "explore": 0.2
+    },
+    "require_dockable": true,
+    "check_embedding": true
+  },
+  "analysis": {
+    "elite_size": 5,
+    "niche_similarity": 0.7,
+    "success_score_threshold": -2.0
+  }
+}

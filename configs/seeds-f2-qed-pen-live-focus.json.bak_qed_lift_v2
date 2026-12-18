@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "target": "F2",
+  "docking_seed": 974528263,
+  "objective": "minimize F2 + 10*(1-QED)",
+  "optimization_metric": {
+    "kind": "f2_qed_pen",
+    "weight": 10.0,
+    "direction": "minimize",
+    "endpoint": "F2_qed_pen",
+    "units": "kcal/mol_eq"
+  },
+  "roles": {
+    "elite": [
+      {
+        "smiles": "CC1=NC(NC(=O)c2cc(F)cc([C@]34C=CC=C3C(C)=C(C)C4=O)c2)=NC(=O)C1",
+        "inchikey": "UZCXKFKQKLSKCT-JOCHJYFZSA-N",
+        "score": -11.107419696642301,
+        "score_source": "live_run_team_f2_qed_pen_v3h2_dad68ad80370_round_001",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "O=C1CC=NC(NC(=O)c2cccc(C34C=CC=C3C=CC4=O)c2)=N1",
+        "generic_scaffold": "CC1CCCC(CC(C)C2CCCC(C34CCCC3CCC4C)C2)C1",
+        "role": "elite",
+        "top_fraction": null,
+        "candidate_id": "mol_6400ddc649def35fc78e11b7",
+        "objective_score": -11.107419696642301,
+        "qed": 0.8407
+      },
+      {
+        "smiles": "Cc1cc(C2=N[C@]3(C=CC4=CN=CNC4=C3)NN=C2)c(C)c(C2N=c3ccccc3=N2)c1",
+        "inchikey": "GXFUDINSXXGLRA-RUZDIDTESA-N",
+        "score": -11.02739338929753,
+        "score_source": "live_run_team_f2_qed_pen_v3h2_dad68ad80370_round_001",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "C1=CC2(C=C3NC=NC=C13)N=C(c1cccc(C3N=c4ccccc4=N3)c1)C=NN2",
+        "generic_scaffold": "C1CCC2CC3(CCCC(C4CCCC(C5CC6CCCCC6C5)C4)C3)CCC2C1",
+        "role": "elite",
+        "top_fraction": null,
+        "candidate_id": "mol_0401ac0aeb9e164be13148a8",
+        "objective_score": -11.02739338929753,
+        "qed": 0.7827
+      },
+      {
+        "smiles": "Cc1cc(F)cc2c1C=NN1[C@@H]3c4ncc(C(N)=O)c(F)c4C=NN3C(=O)[C@@H](C3CCC(C)CC3)[C@H]21",
+        "inchikey": "MQJZXWZMHKTQFB-GOIHSNOISA-N",
+        "score": -10.58806696678312,
+        "score_source": "live_run_team_f2_qed_pen_v3c_meta_interrupt_champion_24f1b184_0cb85d677c3d_round_027",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "O=C1C(C2CCCCC2)C2c3ccccc3C=NN2C2c3ncccc3C=NN12",
+        "generic_scaffold": "CC1C2CCC3CCCCC3C2C2CCC3CCCCC3C2C1C1CCCCC1",
+        "role": "elite",
+        "top_fraction": null,
+        "candidate_id": "mol_32b5457803b4e097ecf7835c",
+        "objective_score": -10.58806696678312,
+        "qed": 0.6888
+      },
+      {
+        "smiles": "O=C1CC(F)=NC(NC(=O)c2cccc(C34C=C(F)CC(CC(F)=C3)C4)c2)=N1",
+        "inchikey": "CABINQDTBUGCEO-UHFFFAOYSA-N",
+        "score": -10.57903717991174,
+        "score_source": "live_run_team_f2_qed_pen_v3h2_a568f860b67d_round_001",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "O=C1CC=NC(NC(=O)c2cccc(C34C=CCC(CC=C3)C4)c2)=N1",
+        "generic_scaffold": "CC1CCCC(CC(C)C2CCCC(C34CCCC(CCC3)C4)C2)C1",
+        "role": "elite",
+        "top_fraction": null,
+        "candidate_id": "mol_413b2b7cbf6b43f2a4ea03dd",
+        "objective_score": -10.57903717991174,
+        "qed": 0.8379
+      },
+      {
+        "smiles": "CC(=O)N1CCN(S(=O)(=O)c2cccc(C(=O)Nc3ccc4c(c3)CCC4)c2)CC1",
+        "inchikey": "JKLSEEDJIMCTNQ-MPIMZMORNA-N",
+        "score": -11.2,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.0009456083029021718,
+        "scaffold": "O=C(Nc1ccc2c(c1)CCC2)c1cccc(S(=O)(=O)N2CCNCC2)c1",
+        "generic_scaffold": "CC(CC1CCC2CCCC2C1)C1CCCC(C(C)(C)C2CCCCC2)C1",
+        "role": "elite",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -9.310995595640247,
+        "qed": 0.8111
+      },
+      {
+        "smiles": "CCC(=O)N1CCC2(CC1)Oc1ccc(F)cc1C(=O)C21CC(c2ccccc2)=NO1",
+        "inchikey": "ADGRPWGBFQJCRO-UHFFFAOYNA-N",
+        "score": -11.0,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.0017874303286565443,
+        "scaffold": "O=C1c2ccccc2OC2(CCNCC2)C12CC(c1ccccc1)=NO2",
+        "generic_scaffold": "CC1C2CCCCC2CC2(CCCCC2)C12CCC(C1CCCCC1)C2",
+        "role": "elite",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -8.396034115278248,
+        "qed": 0.7396
+      },
+      {
+        "smiles": "O=C1CCc2ccc(CC3CC4CCC(C3)N4C[C@@H]3COc4c(ccc5c4CC(=O)N5)O3)cc2N1",
+        "inchikey": "DZVJBZTUTCHLSB-CTFMQPOVNA-N",
+        "score": -11.1,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.001341533730540073,
+        "scaffold": "O=C1CCc2ccc(CC3CC4CCC(C3)N4CC3COc4c(ccc5c4CC(=O)N5)O3)cc2N1",
+        "generic_scaffold": "CC1CCC2CCC(CC3CC4CCC(C3)C4CC3CCC4C(CCC5CC(C)CC54)C3)CC2C1",
+        "role": "elite",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -8.181492814274883,
+        "qed": 0.7081
+      },
+      {
+        "smiles": "O=C(Nc1cccc(C(=O)N2CCN(c3cccc(Cl)c3)CC2)c1)c1ccccc1",
+        "inchikey": "YVQASGLREDSGQQ-HXTKINSTNA-N",
+        "score": -11.4,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.00043436478954449355,
+        "scaffold": "O=C(Nc1cccc(C(=O)N2CCN(c3ccccc3)CC2)c1)c1ccccc1",
+        "generic_scaffold": "CC(CC1CCCC(C(C)C2CCC(C3CCCCC3)CC2)C1)C1CCCCC1",
+        "role": "elite",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -8.142964577498358,
+        "qed": 0.6743
+      },
+      {
+        "smiles": "Cc1ccc2c(c1)C1CN(C)CCC1N2C(=O)c1cccc(S(=O)(=O)N2CC(C)CC(C)C2)c1",
+        "inchikey": "LYXSFLCWFCQCPE-UHFFFAOYNA-N",
+        "score": -11.4,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.00043436478954449355,
+        "scaffold": "O=C(c1cccc(S(=O)(=O)N2CCCCC2)c1)N1c2ccccc2C2CNCCC21",
+        "generic_scaffold": "CC(C1CCCC(C(C)(C)C2CCCCC2)C1)C1C2CCCCC2C2CCCCC21",
+        "role": "elite",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -8.020503973659117,
+        "qed": 0.6621
+      },
+      {
+        "smiles": "CC1Cc2ccccc2N1S(=O)(=O)c1cccc(C(=O)N2CC(=O)Nc3ccccc32)c1",
+        "inchikey": "CLUXJUOMRLSLJV-LNNLXFCONA-N",
+        "score": -11.1,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.001341533730540073,
+        "scaffold": "O=C1CN(C(=O)c2cccc(S(=O)(=O)N3CCc4ccccc43)c2)c2ccccc2N1",
+        "generic_scaffold": "CC1CC2CCCCC2C(C(C)C2CCCC(C(C)(C)C3CCC4CCCCC43)C2)C1",
+        "role": "elite",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -7.765672956908865,
+        "qed": 0.6666
+      },
+      {
+        "smiles": "Cc1cccc(NC(=O)c2ccc(F)c(S(=O)(=O)N3CCN(c4ccc(F)cc4)CC3)c2)c1",
+        "inchikey": "SSNBJEZIHHQGRA-LELJVTLKNA-N",
+        "score": -11.6,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.0002191043628675764,
+        "scaffold": "O=C(Nc1ccccc1)c1cccc(S(=O)(=O)N2CCN(c3ccccc3)CC2)c1",
+        "generic_scaffold": "CC(CC1CCCCC1)C1CCCC(C(C)(C)C2CCC(C3CCCCC3)CC2)C1",
+        "role": "elite",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -7.700257133516255,
+        "qed": 0.61
+      },
+      {
+        "smiles": "O=C(c1cccc(S(=O)(=O)N2CCN(c3ccccc3)CC2)c1)N1CCCC(C(F)(F)F)C1",
+        "inchikey": "NSMCFAULWLTYSX-UHFFFAOYNA-N",
+        "score": -11.0,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.0017874303286565443,
+        "scaffold": "O=C(c1cccc(S(=O)(=O)N2CCN(c3ccccc3)CC2)c1)N1CCCCC1",
+        "generic_scaffold": "CC(C1CCCCC1)C1CCCC(C(C)(C)C2CCC(C3CCCCC3)CC2)C1",
+        "role": "elite",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -7.696104229365147,
+        "qed": 0.6696
+      }
+    ],
+    "diverse": [
+      {
+        "smiles": "CN1C(=O)[C@]2(N=C1N)c1cc(-c3cncc(Cl)c3)ccc1O[C@H]1CCOC[C@@H]12",
+        "inchikey": "VCJJWRHVWDIJCQ-ZDYOWXDJNA-N",
+        "score": -10.5,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.008322121852777245,
+        "scaffold": "O=C1NC=NC12c1cc(-c3cccnc3)ccc1OC1CCOCC12",
+        "generic_scaffold": "CC1CCCC12C1CCCCC1CC1CCC(C3CCCCC3)CC12",
+        "role": "diverse",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -8.447197344244305,
+        "qed": 0.7947
+      },
+      {
+        "smiles": "c1cc(C2CCCCC2)ccc1Oc1nc(N2CCOCC2)nc(N2CCOCC2)n1",
+        "inchikey": "MNVZOHVARDDHIX-UHFFFAOYNA-N",
+        "score": -10.3,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.014034211032096866,
+        "scaffold": "c1cc(C2CCCCC2)ccc1Oc1nc(N2CCOCC2)nc(N2CCOCC2)n1",
+        "generic_scaffold": "C1CCC(C2CCC(CC3CC(C4CCCCC4)CC(C4CCCCC4)C3)CC2)CC1",
+        "role": "diverse",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -7.519202500785402,
+        "qed": 0.7219
+      },
+      {
+        "smiles": "Cc1cc(N)nc(CCc2cc(C#N)cc(CCc3cc(C)cc(N)n3)c2)c1",
+        "inchikey": "IXUSJKAERUMZME-NBNNRKRINA-N",
+        "score": -10.2,
+        "score_source": "dockstring_dataset",
+        "top_fraction": 0.018324043820872573,
+        "scaffold": "c1ccc(CCc2cccc(CCc3ccccn3)c2)nc1",
+        "generic_scaffold": "C1CCC(CCC2CCCC(CCC3CCCCC3)C2)CC1",
+        "role": "diverse",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": false,
+        "objective_score": -7.077431163275893,
+        "qed": 0.6877
+      }
+    ]
+  },
+  "parameters": {
+    "n_elite": 12,
+    "n_diverse": 3,
+    "elite_max_similarity": 0.55,
+    "diverse_max_similarity": 0.4,
+    "max_per_generic_scaffold": 1,
+    "live_score_floor": -10.5,
+    "run_id_prefix": "team_f2_qed_pen",
+    "accept": "team_limits_mw0_2000_ha150_rot50",
+    "limits": {
+      "min_mw": 0.0,
+      "max_mw": 2000.0,
+      "max_heavy_atoms": 150,
+      "max_rotatable_bonds": 50
+    },
+    "fingerprint": {
+      "radius": 2,
+      "bits": 2048,
+      "include_chirality": true
+    }
+  },
+  "pools": {
+    "live_candidates": {
+      "size": 5,
+      "score_threshold": -10.5
+    }
+  },
+  "dataset": {
+    "path": "/mnt/c/Users/yenat/OneDrive/Documents/GitHub/Merck_Therapeutic_Potency_Project/data/dockstring-dataset.tsv",
+    "note": "Elites prefer live multi-run docks (1 Murcko each) scoped by run_id_prefix; shortfall + diverse from Dockstring re-ranked by optimization_metric."
+  },
+  "warnings": [
+    "Refreshed for multi-lineage: 12 elites / 12 Murckos; 3 diverse; live floor -10.5; metric=f2_qed_pen; prefix=team_f2_qed_pen."
+  ]
+}

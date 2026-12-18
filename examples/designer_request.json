@@ -1,0 +1,36 @@
+{
+  "round_id": "r001",
+  "goal": {
+    "target": "F2",
+    "direction": "lower_dock",
+    "soft_threshold": -9.4,
+    "notes": "Prefer drug-like thrombin binder analogs."
+  },
+  "global_constraints": {
+    "mw": [250, 550],
+    "avoid_smarts": ["[N+](=O)[O-]"],
+    "avoid_elements": [],
+    "notes": null
+  },
+  "seed": {
+    "seed_id": "E1",
+    "mode": "local",
+    "smiles": "CC(=O)Nc1ccc(cc1)C(=O)NCCN",
+    "instruction": "Make small SAR edits around the amide linker; keep the aniline core.",
+    "keep_smarts": ["c1ccccc1N", "C(=O)N"],
+    "avoid_smarts": ["[N+](=O)[O-]"],
+    "sim_to_parent": [0.4, 0.85],
+    "dock": null,
+    "chemprop": null
+  },
+  "n_for_this_seed": 3,
+  "lineage": [
+    {
+      "note": "prior: shortened linker",
+      "smiles": "CC(=O)Nc1ccc(cc1)C(=O)NCC",
+      "dock": null,
+      "chemprop": null
+    }
+  ],
+  "retrieved_neighbors": []
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "target": "F2",
+  "docking_seed": 974528263,
+  "objective": "minimize F2 + 10*(1-QED)",
+  "optimization_metric": {
+    "kind": "f2_qed_pen",
+    "weight": 10.0,
+    "direction": "minimize",
+    "endpoint": "F2_qed_pen",
+    "units": "kcal/mol_eq"
+  },
+  "roles": {
+    "elite": [
+      {
+        "smiles": "CC1=NC(NC(=O)c2cc(F)cc(C34C=CC=C3C(C)=C(C)C4=O)c2)=NC(=O)C1",
+        "inchikey": "UZCXKFKQKLSKCT-UHFFFAOYSA-N",
+        "score": -11.107,
+        "score_source": "live_dockstring_redock:scripts/outputs/molopt_live_redock",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "O=C1CC=NC(NC(=O)c2cccc(C34C=CC=C3C=CC4=O)c2)=N1",
+        "generic_scaffold": "CC1CCCC(CC(C)C2CCCC(C34CCCC3CCC4C)C2)C1",
+        "role": "elite",
+        "top_fraction": null,
+        "objective_score": -11.107,
+        "qed": 0.8407,
+        "dock_score": -12.7
+      },
+      {
+        "smiles": "Cc1cc(C2=NC3(C=CC4=CN=CNC4=C3)NN=C2)cc(C2N=c3ccccc3=N2)c1",
+        "inchikey": "FDJQSQUQAKTWOX-UHFFFAOYSA-N",
+        "score": -11.107,
+        "score_source": "live_dockstring_redock:scripts/outputs/molopt_live_redock",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "C1=CC2(C=C3NC=NC=C13)N=C(c1cccc(C3N=c4ccccc4=N3)c1)C=NN2",
+        "generic_scaffold": "C1CCC2CC3(CCCC(C4CCCC(C5CC6CCCCC6C5)C4)C3)CCC2C1",
+        "role": "elite",
+        "top_fraction": null,
+        "objective_score": -11.107,
+        "qed": 0.8007,
+        "dock_score": -13.1
+      },
+      {
+        "smiles": "CC1=CC2(c3cccc(C(=O)NC4=NC(=O)CC(F)=N4)c3)CC(F)=CC2C=C1",
+        "inchikey": "JWEZLVCNINLNSJ-UHFFFAOYSA-N",
+        "score": -11.086,
+        "score_source": "live_dockstring_redock:scripts/outputs/molopt_live_redock",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "O=C1CC=NC(NC(=O)c2cccc(C34C=CC=CC3C=CC4)c2)=N1",
+        "generic_scaffold": "CC1CCCC(CC(C)C2CCCC(C34CCCCC3CCC4)C2)C1",
+        "role": "elite",
+        "top_fraction": null,
+        "objective_score": -11.086,
+        "qed": 0.8486,
+        "dock_score": -12.6
+      },
+      {
+        "smiles": "CC1C(F)=CC2(c3cccc(C(=O)NC4=NC(=O)CC(F)=N4)c3)C=C(F)C(C)C1C2",
+        "inchikey": "CUZANWRAFACBLU-UHFFFAOYSA-N",
+        "score": -11.014999999999999,
+        "score_source": "live_dockstring_redock:scripts/outputs/molopt_live_redock",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "O=C1CC=NC(NC(=O)c2cccc(C34C=CCC(CC=C3)C4)c2)=N1",
+        "generic_scaffold": "CC1CCCC(CC(C)C2CCCC(C34CCCC(CCC3)C4)C2)C1",
+        "role": "elite",
+        "top_fraction": null,
+        "objective_score": -11.014999999999999,
+        "qed": 0.7815,
+        "dock_score": -13.2
+      },
+      {
+        "smiles": "CC1=CC2(c3cccc(C(=O)NC4=NC(=O)CC(F)=N4)c3)CC(=O)C=CC2C=C1",
+        "inchikey": "AQZFDUPGQYRWPH-UHFFFAOYSA-N",
+        "score": -11.007,
+        "score_source": "live_dockstring_redock:scripts/outputs/molopt_live_redock",
+        "score_metric": "f2_qed_pen",
+        "score_is_objective": true,
+        "scaffold": "O=C1C=CC2C=CC=CC2(c2cccc(C(=O)NC3=NC(=O)CC=N3)c2)C1",
+        "generic_scaffold": "CC1CCCC(CC(C)C2CCCC(C34CCCCC3CCC(C)C4)C2)C1",
+        "role": "elite",
+        "top_fraction": null,
+        "objective_score": -11.007,
+        "qed": 0.8407,
+        "dock_score": -12.6
+      }
+    ],
+    "diverse": [],
+    "murcko": []
+  },
+  "parameters": {
+    "n_elite": 12,
+    "n_diverse": 3,
+    "elite_max_similarity": 0.55,
+    "diverse_max_similarity": 0.4,
+    "max_per_generic_scaffold": 1,
+    "live_score_floor": -9.5,
+    "run_id_prefix": "team_f2_qed_pen",
+    "accept": "team_limits_mw0_2000_ha150_rot50",
+    "limits": {
+      "min_mw": 0.0,
+      "max_mw": 2000.0,
+      "max_heavy_atoms": 150,
+      "max_rotatable_bonds": 50
+    },
+    "fingerprint": {
+      "radius": 2,
+      "bits": 2048,
+      "include_chirality": true
+    }
+  },
+  "pools": {
+    "live_focus": {
+      "selected": 5,
+      "threshold": -11.5
+    }
+  },
+  "dataset": {
+    "path": "/mnt/c/Users/yenat/OneDrive/Documents/GitHub/Merck_Therapeutic_Potency_Project/data/dockstring-dataset.tsv",
+    "note": "Elites prefer live multi-run docks (1 Murcko each) scoped by run_id_prefix; shortfall + diverse from Dockstring re-ranked by optimization_metric."
+  },
+  "warnings": [
+    "Focused to top 5 LIVE-redocked MolOpt elites for local SAR toward -11.5."
+  ]
+}

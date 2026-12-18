@@ -1,0 +1,133 @@
+{
+  "mode": "team",
+  "round": {
+    "run_id": "team_f2_argatroban",
+    "round_id": 1,
+    "target": "F2",
+    "max_proposals": 50,
+    "docking_budget": 10,
+    "docking_batch_size": 10,
+    "seed": 974528263,
+    "dock_seed_baseline": false,
+    "docking_budget_scope": "round",
+    "seeds_file": "argatroban-seed.json"
+  },
+  "output_root": "../runs",
+  "limits": {
+    "min_mw": 200,
+    "max_mw": 550,
+    "max_heavy_atoms": 40,
+    "max_rotatable_bonds": 12
+  },
+  "generation": {
+    "model": "qwen3-small",
+    "search_mode": "diverse",
+    "max_attempts": 2,
+    "max_output_tokens": 6000,
+    "temperature": 0.8
+  },
+  "scoring": {
+    "model_path": "../models/chemprop_f2_full_cluster.ckpt",
+    "metadata_path": "../models/chemprop_f2_metadata.json",
+    "prediction_column": "F2",
+    "timeout_seconds": 300
+  },
+  "docking": {
+    "pH": 7.4,
+    "num_cpus": 2,
+    "timeout_seconds": 300
+  },
+  "selection": {
+    "weights": {
+      "potency": 0.6,
+      "diversity": 0.25,
+      "novelty": 0.15
+    },
+    "max_similarity": 0.85,
+    "max_per_scaffold": 2,
+    "mode_allocation": {
+      "local": 0.5,
+      "diverse": 0.3,
+      "explore": 0.2
+    },
+    "exclude_reference_members": true,
+    "require_dockable": true,
+    "check_embedding": true
+  },
+  "dockstring_dataset": {
+    "path": "../data/dockstring-dataset.tsv",
+    "cluster_split_path": "../data/cluster_split.tsv",
+    "basin_index_path": "../data/f2_cluster_basins.jsonl",
+    "use_as_reference": true,
+    "reference_top_n": 20000
+  },
+  "analysis": {
+    "elite_size": 10,
+    "niche_similarity": 0.7,
+    "elite_dataset_top_fraction": 0.01,
+    "success_score_threshold": -9.4,
+    "require_parent_improvement": false,
+    "require_novel": true,
+    "improvement_epsilon": 0.0
+  },
+  "potency": {
+    "model_dir": "../models/f2_pic50/experiment_v1"
+  },
+  "evaluation": {
+    "method": "exploratory_pareto",
+    "critic_scorecard": {
+      "scorecard": "highlight",
+      "worst_k": 3,
+      "failed_k": 3,
+      "negative_vs_seed_k": 2
+    },
+    "context": {
+      "history_rounds": 2,
+      "neighbors_per_molecule": 3,
+      "max_chars": 40000,
+      "dataset_dir": "../models/f2_pic50/dataset_v1",
+      "documents": [
+        "../docs/critic-project-context.md"
+      ],
+      "assay_snapshot_dir": "../models/f2_pic50_data_audit"
+    },
+    "critic": {
+      "model": "qwen3-small",
+      "repair_model": "qwen3-small",
+      "max_attempts": 2,
+      "enable_thinking": false,
+      "reasoning_effort": "medium",
+      "max_output_tokens": 6000
+    },
+    "investigation": {
+      "max_hops": 1,
+      "max_total_tokens": 800000,
+      "max_hop_output_tokens": 2000,
+      "max_input_bytes": 100000,
+      "max_audit_input_bytes": 150000,
+      "critic_timeout_seconds": 600,
+      "audit_timeout_seconds": 600,
+      "auditor": {
+        "model": "qwen3-small",
+        "repair_model": "qwen3-small",
+        "max_attempts": 2,
+        "enable_thinking": false,
+        "reasoning_effort": "low",
+        "max_output_tokens": 6000
+      }
+    }
+  },
+  "planner": {
+    "enabled": true,
+    "model": "qwen3",
+    "reasoning_effort": "medium",
+    "enable_thinking": true,
+    "max_attempts": 2,
+    "use_llm": true,
+    "max_rounds": 100,
+    "soft_threshold": -14.0,
+    "use_previous_critic": true,
+    "plateau_reseed": false,
+    "use_experiment_memory": true
+  }
+}

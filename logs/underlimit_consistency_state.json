@@ -1,0 +1,26 @@
+{
+  "streak": 0,
+  "policy": 1,
+  "runs": [
+    {
+      "run_id": "team_f2_dockstring_underlimit_v1_b53ed013bf02",
+      "counts": false,
+      "last_round": 100,
+      "best": -13.3
+    },
+    {
+      "run_id": "team_f2_dockstring_underlimit_v1_0c052ff4799c",
+      "counts": true,
+      "round_seed": 201666548,
+      "early_cap_window": 8,
+      "last_round": 100,
+      "best": -12.9
+    }
+  ],
+  "active": {
+    "run_id": "team_f2_dockstring_underlimit_v1_bf43c217f96f",
+    "counts": true,
+    "round_seed": 1061405207,
+    "early_cap_window": 16
+  }
+}

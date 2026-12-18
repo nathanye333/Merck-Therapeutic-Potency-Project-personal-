@@ -1,0 +1,14 @@
+{
+  "mode": "live",
+  "round": {
+    "run_id": "part4_f2_nrp", "round_id": 1, "target": "F2", "max_proposals": 20,
+    "docking_budget": 3, "docking_batch_size": 3, "seed": 42,
+    "seeds": ["COc1cccc(Nc2ncnc3ccccc23)c1"]
+  },
+  "model_dir": "../../merck-f2-week1/results/n10000_seed42",
+  "output_root": "../runs",
+  "limits": {"min_mw": 200, "max_mw": 500, "max_heavy_atoms": 36, "max_rotatable_bonds": 8},
+  "max_similarity": 0.85,
+  "generation": {"model": "qwen3-small", "max_output_tokens": 6000, "temperature": 0.8},
+  "docking": {"pH": 7.4, "num_cpus": 2, "timeout_seconds": 300}
+}

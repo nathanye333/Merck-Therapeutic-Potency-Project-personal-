@@ -1,0 +1,283 @@
+{
+  "config": {
+    "direction": "minimize",
+    "eviction": "replace_worst_when_full",
+    "max_per_scaffold": 1,
+    "max_similarity": 0.55,
+    "max_size": 320,
+    "score_threshold": -11.0
+  },
+  "members": [
+    {
+      "candidate_id": "mol_6eac8d99145f1f4a29e41625",
+      "first_seen_round": 2,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1nc2c3ccccc3nc(-c3ccccc3)n2n1)N1CCC(c2ccc3cc(-c4ccccc4)cc(-c4nn5c(-c6ccccc6)nc(=O)n5s4)c3c2)CC1",
+      "score": -15.0,
+      "smiles": "Cc1cc(F)cc(-c2cc3ccc(C4CCN(C(=O)Nc5nc6c7ccc(F)cc7nc(-c7cc(F)cc(C)c7F)n6n5)CC4)cc3c(-c3nn4c(-c5ccc(F)cc5)nc(=O)n4s3)c2C)c1F",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_f9bf9ed64738ecb43663dd93",
+      "first_seen_round": 13,
+      "last_seen_round": 54,
+      "scaffold": "O=C(CN1CCC(c2ccc3cc(-c4ccccc4)cc(-c4nn5c(-c6ccccc6)nc(=O)n5s4)c3c2)CC1)c1nc2c3ccccc3nc(-c3ccccc3)n2n1",
+      "score": -14.8,
+      "smiles": "Cc1cc(F)cc(-c2cc3ccc(C4CCN(CC(=O)c5nc6c7cc(F)c(Cl)cc7nc(-c7cc(Cl)cc(C(F)(F)F)c7Cl)n6n5)CC4)cc3c(-c3nn4c(-c5ccc(F)cc5F)nc(=O)n4s3)c2C)c1O",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_5e68f84a87ae881d106a7d18",
+      "first_seen_round": 24,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccccc1)N1CCC(c2ccc3cc(-c4ccccc4)cc(-c4nn5c(-c6ccccc6)nc(=O)n5s4)c3c2)CC1",
+      "score": -14.0,
+      "smiles": "Cc1cc(F)cc(-c2cc3ccc(C4CCN(C(=O)c5ccc(F)c(C(F)(F)F)c5F)CC4)cc3c(-c3nn4c(-c5ccc(F)cc5F)nc(=O)n4s3)c2C)c1Br",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_79ff032f5d2bd2ac45680bca",
+      "first_seen_round": 1,
+      "last_seen_round": 54,
+      "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccc(OCC5CCCCC5)cc34)sn12",
+      "score": -13.9,
+      "smiles": "Cc1cc2c(F)c(-c3cc(F)cc(C)c3F)cc(-c3nn4c(-c5ccc(F)cc5)nc(=O)n4s3)c2cc1OCC1CCCCC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_28c0ada4195116c22471cb96",
+      "first_seen_round": 46,
+      "last_seen_round": 54,
+      "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccc(C5CCN(C(=S)Nc6nc7n(n6)C(c6ccccc6)=NOc6ccccc6-7)CC5)cc34)sn12",
+      "score": -13.6,
+      "smiles": "Cc1cc(F)cc(C2=NOc3cc(F)ccc3-c3nc(NC(=S)N4CCC(c5ccc6cc(-c7cc(F)c(Cl)cc7F)c(C)c(-c7nn8c(-c9ccc(F)cc9)nc(=O)n8s7)c6c5)CC4)nn32)c1O",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_fcb569c18eea64fb9e56cc5c",
+      "first_seen_round": 27,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1ccccc1)NN1CCN(COc2ccc3cc(-c4ccccc4)cc(-c4nn5c(-c6ccccc6)nc(=O)n5s4)c3c2)CC1",
+      "score": -13.6,
+      "smiles": "Cc1cc2c(F)c(-c3cc(F)cc(C)c3F)cc(-c3nn4c(-c5ccc(F)cc5F)nc(=O)n4s3)c2cc1OCN1CCN(NC(=O)Nc2ccc(F)c(C)c2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_d9b36ad4e67fdae47bfd6bfe",
+      "first_seen_round": 18,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1ccccc1)N1CCN(COc2ccc3cc(-c4ccccc4)cc(C4=NN5C(c6ccccc6)=NC=CN5S4)c3c2)CC1",
+      "score": -13.4,
+      "smiles": "CC1=C(C)N2SC(c3cc(-c4cc(F)cc(C)c4F)c(F)c4cc(C)c(OCN5CCN(C(=O)Nc6ccc(F)c(C)c6F)CC5)cc34)=NN2C(c2ccc(F)cc2)=N1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_ef38747f2b5599df3eb3672c",
+      "first_seen_round": 6,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1ccccc1)N1CCN(CCc2ccc3cc(-c4ccccc4)cc(-c4nn5c(-c6ccccc6)nc(=O)n5s4)c3c2)CC1",
+      "score": -13.4,
+      "smiles": "Cc1cc2c(F)c(-c3cc(F)cc(C)c3F)cc(-c3nn4c(-c5cc(F)cc(C(F)(F)F)c5)nc(=O)n4s3)c2cc1CCN1CCN(C(=O)Nc2ccc(F)c(C)c2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_d28f7ee7cc7994fe9722e797",
+      "first_seen_round": 13,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1ccc2c(-c3ccc(C4CCN(C(=O)c5ccccc5)CC4)cc3)nc(-c3ccccc3)nc2c1)c1ccccc1",
+      "score": -12.7,
+      "smiles": "O=C(Nc1ccc2c(-c3ccc(C4CCN(C(=O)c5ccc(F)c(F)c5)CC4)cc3)nc(-c3ccccc3Cl)nc2c1)c1ccc(F)cc1F",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_1c919190a310a5e6aee58e4a",
+      "first_seen_round": 11,
+      "last_seen_round": 54,
+      "scaffold": "O=C(NC1CCN(C(=O)c2ccccc2)CC1)c1ccc(-c2ccc3oc(=O)c4ccccc4c3c2)cc1",
+      "score": -12.3,
+      "smiles": "O=C(NC1CCN(C(=O)c2ccc(F)c(C(F)(F)F)c2F)CC1)c1ccc(-c2cc3c(cc2F)oc(=O)c2ccccc23)cc1F",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_2690450577623441bb43a1fc",
+      "first_seen_round": 16,
+      "last_seen_round": 54,
+      "scaffold": "O=C(NC1CCN(C(=O)c2ccccc2)CC1)c1cccc(-c2nc(-c3ccccc3)nc(=O)n2-c2ccccc2)c1",
+      "score": -11.9,
+      "smiles": "O=C(NC1CCN(C(=O)c2ccc(F)c(C(F)(F)F)c2F)CC1)c1cc(-c2nc(-c3ccc(F)cc3F)nc(=O)n2-c2ccc(F)cc2)ccc1F",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_b3f6128ef0e6eddd6f7486b1",
+      "first_seen_round": 38,
+      "last_seen_round": 54,
+      "scaffold": "O=c1nc(-c2ccccc2)n2nc(-c3cc(-c4ccccc4)cc4ccc(C5CCNCC5)cc34)sn12",
+      "score": -11.9,
+      "smiles": "Cc1cc2c(F)c(-c3cc(F)c(C(C)C)cc3F)cc(-c3nn4c(-c5ccc(F)cc5)nc(=O)n4s3)c2cc1C1CCNCC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_8688efd39a67b3ac7ac7650a",
+      "first_seen_round": 25,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccc(-c2nc(-c3ccccc3)sc2-c2ccccc2)cc1)N1CCC(c2ccccc2)CC1",
+      "score": -11.7,
+      "smiles": "CC1(c2ccc(C(F)(F)F)cc2O)CCN(C(=O)c2ccc(-c3nc(-c4ccccc4Cl)sc3-c3ccccc3Br)cc2Cl)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_4219017c7529368aa6d32f10",
+      "first_seen_round": 29,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1ccc2c(C3CCN(C(=O)c4ccccc4)CC3)nc(-c3ccccc3)nc2c1)c1ccccc1",
+      "score": -11.6,
+      "smiles": "O=C(Nc1ccc2c(C3CCN(C(=O)c4ccc(F)c(F)c4F)CC3)nc(-c3ccc(F)cc3F)nc2c1F)c1cc(F)ccc1F",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_6c18b6a27865ada909f92168",
+      "first_seen_round": 44,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccc(-c2nc(-c3ccccc3)nc(N3CCC(c4ccccc4)CC3)n2)cc1)N1CCNCC1",
+      "score": -11.6,
+      "smiles": "CC(=O)N1CCN(C(=O)c2ccc(-c3nc(-c4ccc(F)cc4)nc(N4CCC(c5ccc(F)cc5)CC4)n3)cc2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_e86587aafcf8ad21a6656046",
+      "first_seen_round": 48,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccc(-c2ccccc2)cc1-c1ccccc1)N1CCN(Cc2ccccc2)CC1",
+      "score": -11.5,
+      "smiles": "O=C(c1ccc(-c2ccc(Cl)cc2)cc1-c1ccc(F)cc1F)N1CCN(Cc2ccc(F)cc2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_68af60d10a4948b500db7b64",
+      "first_seen_round": 42,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1ccccc1)c1cc(-c2ccccc2)cc(-c2nc(NC(=O)c3ccccc3)sc2-c2ccccc2)c1",
+      "score": -11.4,
+      "smiles": "O=C(Nc1nc(-c2cc(-c3ccc(C(F)(F)F)cc3)cc(C(=O)Nc3ccc(F)cc3F)c2F)c(-c2ccc(F)cc2F)s1)c1ccc(F)cc1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_70c079497ebaa0f9fb01f676",
+      "first_seen_round": 41,
+      "last_seen_round": 54,
+      "scaffold": "c1ccc(-c2nc(-c3ccccc3)nc(N3CCC(c4ccccc4)CC3)n2)cc1",
+      "score": -11.4,
+      "smiles": "Cc1cc(-c2nc(-c3ccc(F)cc3F)nc(N3CCC(c4ccc(F)cc4)CC3)n2)ccc1F",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_3e8680d99be1bd7c5bcd1c7e",
+      "first_seen_round": 47,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1ccc(C2CCN(CCc3nc4c5ccccc5nc(-c5ccccc5)n4n3)CC2)cc1)c1ccccc1",
+      "score": -11.3,
+      "smiles": "Cc1cc(F)cc(-c2nc3cc(Cl)c(F)cc3c3nc(CCN4CCC(c5ccc(NC(=O)c6ccc(F)cc6F)cc5)CC4)nn23)c1F",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_ab16cf3d7202e769bba8cead",
+      "first_seen_round": 39,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccccc1)N1CCN(c2nc(-c3ccccc3)c3cc4c(C5=NN6C(c7ccccc7)=NCN6CC5)cccc4cc3n2)CC1",
+      "score": -11.3,
+      "smiles": "CC1(C)N=C(c2ccccc2Cl)N2N=C(c3cc(F)cc4cc5nc(N6CCN(C(=O)c7ccc(F)c(C(F)(F)F)c7F)CC6)nc(-c6ccc(F)cc6F)c5cc34)CCN21",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_f0b6839fe8357aa1294839d5",
+      "first_seen_round": 25,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccc(-c2nc(-c3ccccc3)sc2-c2ccccc2)cc1)N1CCC(c2ccc(Oc3ccccc3)cc2)CC1",
+      "score": -11.3,
+      "smiles": "CC1(c2cc(F)c(Oc3cccc(Cl)c3)cc2Cl)CCN(C(=O)c2ccc(-c3nc(-c4ccccc4F)sc3-c3ccccc3Cl)cc2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_fecace311507c742a68c9554",
+      "first_seen_round": 28,
+      "last_seen_round": 54,
+      "scaffold": "O=C(Nc1ccc(-c2nc(-c3ccccc3)sc2-c2ccccc2)cc1)N1CCN(C(=O)c2ccccc2)CC1",
+      "score": -11.3,
+      "smiles": "O=C(Nc1ccc(-c2nc(-c3ccccc3F)sc2-c2ccccc2Cl)cc1)N1CCN(C(=O)c2ccc(F)c(F)c2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_0fae5d550e873fea52339b2c",
+      "first_seen_round": 42,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1nc2c3ccccc3nc(-c3ccccc3)n2n1)N1CCC(c2ccc(-c3ccccc3)cc2)CC1",
+      "score": -11.2,
+      "smiles": "Cc1cc(F)cc(-c2ccc(C3CCN(C(=O)c4nc5c6cc(F)ccc6nc(-c6ccc(F)cc6)n5n4)CC3)cc2)c1F",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_3b39c6a55722ab77dacf07e3",
+      "first_seen_round": 13,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccc(-c2nc3ccccc3nc2-c2ccccc2)cc1)N1CCC(c2ccccc2)CC1",
+      "score": -11.2,
+      "smiles": "CC1(c2ccc(F)cc2OC(F)(F)F)CCN(C(=O)c2ccc(-c3nc4ccccc4nc3-c3ccc(F)cc3)cc2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_8450cd34e51b9773052a708e",
+      "first_seen_round": 43,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccccc1)N1CCN(S(=O)(=O)c2cc3c(c4ccccc24)Sc2ccccc2N3C(=O)c2ccccc2)CC1",
+      "score": -11.2,
+      "smiles": "Cc1c2c(c3cc(F)ccc3c1S(=O)(=O)N1CCN(C(=O)c3ccc(Cl)cc3)CC1)Sc1ccccc1N2C(=O)c1ccc(F)cc1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_8ce8ad8ffb36a90564dc87f1",
+      "first_seen_round": 29,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccccc1)N1CCN(C(=O)c2cccc(-c3nc(-c4ccccc4)sc3-c3ccccc3)c2)CC1",
+      "score": -11.2,
+      "smiles": "O=C(c1ccc(F)cc1)N1CCN(C(=O)c2cc(-c3nc(-c4cccc(F)c4)sc3-c3ccccc3Cl)ccc2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_caac8775e248847452fa38f5",
+      "first_seen_round": 26,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1cccc(-c2nc(-c3ccccc3)sc2-c2ccccc2)c1)N1CCC(c2ccccc2)CC1",
+      "score": -11.2,
+      "smiles": "CC1(c2ccc(F)cc2F)CCN(C(=O)c2cc(-c3nc(-c4ccccc4F)sc3-c3ccc(F)cc3)ccc2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_b926880c50bab7c5ec895d9d",
+      "first_seen_round": 14,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccccc1)N1CCC(c2ccc(-c3ccc4ccc(C5CCN(C(=O)c6ccccc6)CC5)cc4c3)cc2)CC1",
+      "score": -11.1,
+      "smiles": "CC1(c2ccc(-c3cc4cc(C5CCN(C(=O)c6ccccc6)CC5)ccc4cc3F)cc2OC(F)(F)F)CCN(C(=O)c2ccc(F)c(F)c2F)CC1",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_8fcc42658b1be574521eb003",
+      "first_seen_round": 9,
+      "last_seen_round": 54,
+      "scaffold": "O=C(CNc1nc2c3ccccc3nc(-c3cccc4ccccc34)n2n1)N1CCC(c2ccc3cc(-c4ccccc4)cc(-c4nn5c(-c6ccccc6)nc(=O)n5s4)c3c2)CC1",
+      "score": -11.0,
+      "smiles": "COc1c(C)cc(Cl)cc1-c1cc2ccc(C3CCN(C(=O)CNc4nc5c6ccc(Cl)cc6nc(-c6cccc7ccccc67)n5n4)CC3)cc2c(-c2nn3c(-c4ccc(Cl)cc4Cl)nc(=O)n3s2)c1C",
+      "source": "prior_run"
+    },
+    {
+      "candidate_id": "mol_e54fc591a16846f89cf5561a",
+      "first_seen_round": 4,
+      "last_seen_round": 54,
+      "scaffold": "O=C(c1ccccc1)N1CCC(c2cccc(-c3ccc4c(c3)c3ccccc3c(=O)n4C(=O)c3ccccc3)c2)CC1",
+      "score": -11.0,
+      "smiles": "COc1cc(F)c(-c2cc3c4cc(Cl)ccc4c(=O)n(C(=O)c4ccc(F)cc4)c3cc2F)cc1C1CCN(C(=O)c2ccc(F)cc2)CC1",
+      "source": "prior_run"
+    }
+  ],
+  "updated_round": 54
+}

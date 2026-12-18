@@ -1,0 +1,35 @@
+{
+  "round_id": "r1",
+  "round_index": 0,
+  "human_objective": {
+    "target": "F2",
+    "goal": "lower dockstring score",
+    "soft_threshold": -9.4,
+    "constraints": {"mw": [200, 500]}
+  },
+  "budgets": {
+    "max_propose": 50,
+    "max_dock_k": 8,
+    "max_rounds": 10,
+    "rounds_remaining": 10
+  },
+  "last_scorecard": null,
+  "last_critique": null,
+  "elite_pool": [
+    {
+      "seed_id": "mol_starter",
+      "smiles": "COc1cccc(Nc2ncnc3ccccc23)c1",
+      "dock": null,
+      "chemprop": null,
+      "short_label": "starter"
+    }
+  ],
+  "digest": {
+    "avoid_smarts": [],
+    "hypotheses": [],
+    "calibration_notes": [],
+    "rounds_since_improvement": 0,
+    "best_dock_so_far": null
+  },
+  "optional_trajectory_hint": null
+}
